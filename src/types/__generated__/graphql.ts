@@ -1399,6 +1399,10 @@ export type EmailPasswordLogInMutation = {
   } | null
 }
 
+export type LogoutMutationVariables = Exact<{ [key: string]: never }>
+
+export type LogoutMutation = { logout?: { message?: string | null } | null }
+
 export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never }>
 
 export type GetCurrentUserQuery = {
@@ -1436,6 +1440,13 @@ export const EmailPasswordLogInDocument = gql`
     }
   }
   ${UserFragmentFragmentDoc}
+`
+export const LogoutDocument = gql`
+  mutation Logout {
+    logout {
+      message
+    }
+  }
 `
 export const GetCurrentUserDocument = gql`
   query GetCurrentUser {
@@ -1486,6 +1497,24 @@ export function getSdk(
             signal,
           }),
         'EmailPasswordLogIn',
+        'mutation',
+        variables,
+      )
+    },
+    Logout(
+      variables?: LogoutMutationVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<LogoutMutation> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<LogoutMutation>({
+            document: LogoutDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'Logout',
         'mutation',
         variables,
       )

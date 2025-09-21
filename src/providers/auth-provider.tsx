@@ -16,6 +16,7 @@ import type { UserFragmentFragment } from '@/types/__generated__/graphql'
 import Storage from '@/lib/storage'
 import { currentUserQueryOptions } from '@/modules/auth/hooks/use-current-user-query'
 import useLoginMutation from '@/modules/auth/hooks/use-login-mutation'
+import useLogoutMutation from '@/modules/auth/hooks/use-logout-mutation'
 
 type AuthProviderProps = {
   children: ReactNode
@@ -31,6 +32,7 @@ type AuthState =
 
 export type AuthContext = AuthState & {
   login: (data: { email: string; password: string }) => Promise<void>
+  logout: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContext | null>(null)
@@ -44,6 +46,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const [state, setState] = useState(initialState)
   const queryClient = useQueryClient()
   const loginMutation = useLoginMutation()
+  const logoutMutation = useLogoutMutation()
 
   useEffect(() => {
     ;(async () => {
@@ -63,7 +66,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           user: getCurrentUser,
         }))
       } catch {
-        queryClient.clear()
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
         setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
@@ -86,16 +88,29 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         Storage.set('refreshToken', refreshToken)
         setState(prev => ({ ...prev, status: 'authenticated', user }))
       } catch {
-        queryClient.clear()
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
         setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
       }
     },
-    [loginMutation, queryClient],
+    [loginMutation],
   )
 
-  const value = useMemo(() => ({ ...state, login }), [state, login])
+  const logout: AuthContext['logout'] = useCallback(async () => {
+    try {
+      await logoutMutation.mutateAsync()
+    } finally {
+      queryClient.clear()
+      Storage.remove('accessToken')
+      Storage.remove('refreshToken')
+      setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
+    }
+  }, [queryClient, logoutMutation])
+
+  const value = useMemo(
+    () => ({ ...state, login, logout }),
+    [state, login, logout],
+  )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
