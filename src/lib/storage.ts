@@ -2,8 +2,7 @@ import type { ZodSchema } from 'zod'
 
 import { getParsedData } from './utils'
 
-const keys = ['accessToken', 'refreshToken'] as const
-type ItemKey = (typeof keys)[number] | 'theme'
+type ItemKey = 'theme' | 'accessToken' | 'refreshToken'
 
 class Storage {
   static get<T>(key: ItemKey, schema: ZodSchema<T>): T | null {
@@ -21,10 +20,6 @@ class Storage {
 
   static remove(key: ItemKey) {
     localStorage.removeItem(key)
-  }
-
-  static clear() {
-    keys.forEach(Storage.remove)
   }
 }
 

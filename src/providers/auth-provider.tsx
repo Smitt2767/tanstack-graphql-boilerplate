@@ -64,7 +64,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         }))
       } catch {
         queryClient.clear()
-        Storage.clear()
+        Storage.remove('accessToken')
+        Storage.remove('refreshToken')
         setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
       }
     })()
@@ -86,7 +87,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         setState(prev => ({ ...prev, status: 'authenticated', user }))
       } catch {
         queryClient.clear()
-        Storage.clear()
+        Storage.remove('accessToken')
+        Storage.remove('refreshToken')
         setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
       }
     },

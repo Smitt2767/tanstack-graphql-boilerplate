@@ -1405,6 +1405,14 @@ export type GetCurrentUserQuery = {
   getCurrentUser?: UserFragmentFragment | null
 }
 
+export type RefreshTokenQueryVariables = Exact<{
+  data: RefreshTokenInput
+}>
+
+export type RefreshTokenQuery = {
+  refreshToken?: { token?: string | null } | null
+}
+
 export const UserFragmentFragmentDoc = gql`
   fragment UserFragment on User {
     id
@@ -1436,6 +1444,13 @@ export const GetCurrentUserDocument = gql`
     }
   }
   ${UserFragmentFragmentDoc}
+`
+export const RefreshTokenDocument = gql`
+  query RefreshToken($data: RefreshTokenInput!) {
+    refreshToken(data: $data) {
+      token
+    }
+  }
 `
 
 export type SdkFunctionWrapper = <T>(
@@ -1489,6 +1504,24 @@ export function getSdk(
             signal,
           }),
         'GetCurrentUser',
+        'query',
+        variables,
+      )
+    },
+    RefreshToken(
+      variables: RefreshTokenQueryVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<RefreshTokenQuery> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<RefreshTokenQuery>({
+            document: RefreshTokenDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'RefreshToken',
         'query',
         variables,
       )

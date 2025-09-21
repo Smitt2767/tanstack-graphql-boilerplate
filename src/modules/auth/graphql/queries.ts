@@ -10,3 +10,11 @@ export const GET_CURRENT_USER = gql`
     }
   }
 `
+
+export const REFRESH_TOKEN = gql`
+  query RefreshToken($data: RefreshTokenInput!) {
+    refreshToken(data: $data) {
+      token
+    }
+  }
+`
