@@ -9,12 +9,15 @@ import { routeTree } from '@/routeTree.gen'
 import '@/styles.css'
 
 import Providers from '@/providers/index.tsx'
+import { queryClient } from '@/providers/query-provider'
 import reportWebVitals from '@/reportWebVitals.ts'
 
 // Create a new router instance
 const router = createRouter({
   routeTree,
-  context: {},
+  context: {
+    queryClient,
+  },
   defaultPreload: 'intent',
   scrollRestoration: true,
   defaultStructuralSharing: true,

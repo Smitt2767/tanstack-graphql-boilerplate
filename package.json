@@ -19,7 +19,6 @@
     "type-check": "tsc --noEmit",
     "check": "pnpm format && pnpm lint:fix && pnpm type-check",
     "codegen:compile": "graphql-codegen && prettier --write ./src/types/__generated__",
-    "codegen:watch": "graphql-codegen -w && prettier --write ./src/types/__generated__",
     "prepare": "husky"
   },
   "dependencies": {

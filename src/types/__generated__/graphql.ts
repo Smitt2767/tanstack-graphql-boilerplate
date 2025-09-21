@@ -1,7 +1,4 @@
-import type { RequestOptions } from 'graphql-request'
-
-import { GraphQLClient } from 'graphql-request'
-import gql from 'graphql-tag'
+import { GraphQLClient, RequestOptions } from 'graphql-request'
 
 export type Maybe<T> = T | null
 export type InputMaybe<T> = Maybe<T>
@@ -1450,33 +1447,6 @@ export type WatchListMovieResponse = {
   watchList?: Maybe<WatchList>
 }
 
-export type EmailPasswordLogInMutationVariables = Exact<{
-  data: EmailPasswordLogInData
-}>
-
-export type EmailPasswordLogInMutation = {
-  __typename?: 'Mutation'
-  emailPasswordLogIn?: {
-    __typename?: 'EmailPasswordLogInResponse'
-    data?: {
-      __typename?: 'EmailPasswordLogInResponseData'
-      token?: string | null
-      refreshToken?: string | null
-    } | null
-  } | null
-}
-
-export const EmailPasswordLogInDocument = gql`
-  mutation EmailPasswordLogIn($data: EmailPasswordLogInData!) {
-    emailPasswordLogIn(data: $data) {
-      data {
-        token
-        refreshToken
-      }
-    }
-  }
-`
-
 export type SdkFunctionWrapper = <T>(
   action: (requestHeaders?: Record<string, string>) => Promise<T>,
   operationName: string,
@@ -1495,25 +1465,6 @@ export function getSdk(
   client: GraphQLClient,
   withWrapper: SdkFunctionWrapper = defaultWrapper,
 ) {
-  return {
-    EmailPasswordLogIn(
-      variables: EmailPasswordLogInMutationVariables,
-      requestHeaders?: GraphQLClientRequestHeaders,
-      signal?: RequestInit['signal'],
-    ): Promise<EmailPasswordLogInMutation> {
-      return withWrapper(
-        wrappedRequestHeaders =>
-          client.request<EmailPasswordLogInMutation>({
-            document: EmailPasswordLogInDocument,
-            variables,
-            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
-            signal,
-          }),
-        'EmailPasswordLogIn',
-        'mutation',
-        variables,
-      )
-    },
-  }
+  return {}
 }
 export type Sdk = ReturnType<typeof getSdk>
