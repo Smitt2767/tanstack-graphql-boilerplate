@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import pluginRouter from '@tanstack/eslint-plugin-router'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactPlugin from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -11,6 +12,7 @@ export default [
   reactPlugin.configs.flat.recommended,
   reactPlugin.configs.flat['jsx-runtime'],
   jsxA11y.flatConfigs.recommended,
+  ...pluginRouter.configs['flat/recommended'],
   {
     plugins: {
       'react-hooks': reactHooks,
