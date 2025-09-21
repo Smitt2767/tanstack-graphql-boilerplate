@@ -21,7 +21,7 @@ type AuthProviderProps = {
   children: ReactNode
 }
 
-type AuthProviderState =
+type AuthState =
   | {
       status: 'loading'
       user: null
@@ -29,13 +29,13 @@ type AuthProviderState =
   | { status: 'authenticated'; user: UserFragmentFragment }
   | { status: 'unauthenticated'; user: null }
 
-export type AuthContext = AuthProviderState & {
+export type AuthContext = AuthState & {
   login: (data: { email: string; password: string }) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContext | null>(null)
 
-const initialState: AuthProviderState = {
+const initialState: AuthState = {
   status: 'loading',
   user: null,
 }

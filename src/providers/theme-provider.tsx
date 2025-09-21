@@ -16,12 +16,12 @@ type ThemeProviderProps = {
   storageKey?: string
 }
 
-type ThemeProviderState = {
+type ThemeState = {
   theme: Theme
   setTheme: (theme: Theme) => void
 }
 
-const ThemeProviderContext = createContext<null | ThemeProviderState>(null)
+const ThemeContext = createContext<null | ThemeState>(null)
 
 export default function ThemeProvider({
   children,
@@ -57,15 +57,11 @@ export default function ThemeProvider({
     },
   }
 
-  return (
-    <ThemeProviderContext.Provider value={value}>
-      {children}
-    </ThemeProviderContext.Provider>
-  )
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
 export const useTheme = () => {
-  const context = useContext(ThemeProviderContext)
+  const context = useContext(ThemeContext)
 
   if (!context) throw new Error('useTheme must be used within a ThemeProvider')
 
