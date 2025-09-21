@@ -1,4 +1,7 @@
-import { GraphQLClient, RequestOptions } from 'graphql-request'
+import type { RequestOptions } from 'graphql-request'
+
+import { GraphQLClient } from 'graphql-request'
+import gql from 'graphql-tag'
 
 export type Maybe<T> = T | null
 export type InputMaybe<T> = Maybe<T>
@@ -34,7 +37,6 @@ export type Scalars = {
 }
 
 export type CastAndCrew = {
-  __typename?: 'CastAndCrew'
   adult?: Maybe<Scalars['Boolean']['output']>
   alsoKnownAs?: Maybe<Scalars['String']['output']>
   biography?: Maybe<Scalars['String']['output']>
@@ -68,7 +70,6 @@ export enum CharacterGender {
 }
 
 export type CommonMessageResponse = {
-  __typename?: 'CommonMessageResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
@@ -79,20 +80,17 @@ export type CountriesFilter = {
 }
 
 export type CountriesResponse = {
-  __typename?: 'CountriesResponse'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Country>>>
 }
 
 export type Country = {
-  __typename?: 'Country'
   countryCode?: Maybe<Scalars['String']['output']>
   englishName?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
 }
 
 export type CreateCollectionResponse = {
-  __typename?: 'CreateCollectionResponse'
   collection?: Maybe<CollectionData>
   message: Scalars['String']['output']
 }
@@ -102,7 +100,6 @@ export type CreateEpisodeInput = {
 }
 
 export type CreatePersonResponse = {
-  __typename?: 'CreatePersonResponse'
   data?: Maybe<Person>
   message?: Maybe<Scalars['String']['output']>
 }
@@ -112,25 +109,21 @@ export type CreateSeasonInput = {
 }
 
 export type CreateTvEpisodeResponse = {
-  __typename?: 'CreateTvEpisodeResponse'
   data?: Maybe<Array<Maybe<Episode>>>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type CreateTvResponse = {
-  __typename?: 'CreateTvResponse'
   data?: Maybe<Tv>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type CreateTvSeasonResponse = {
-  __typename?: 'CreateTvSeasonResponse'
   data?: Maybe<Array<Maybe<Season>>>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type CreateUpdateGenreResponse = {
-  __typename?: 'CreateUpdateGenreResponse'
   genre?: Maybe<GenreData>
   message?: Maybe<Scalars['String']['output']>
 }
@@ -170,7 +163,6 @@ export enum CreditType {
 }
 
 export type Credits = {
-  __typename?: 'Credits'
   character?: Maybe<Scalars['String']['output']>
   characterAdult?: Maybe<Scalars['Boolean']['output']>
   characterGender?: Maybe<CharacterGender>
@@ -186,7 +178,6 @@ export type Credits = {
 }
 
 export type Data = {
-  __typename?: 'Data'
   backdropData?: Maybe<Scalars['String']['output']>
   collections?: Maybe<Array<Maybe<Scalars['String']['output']>>>
   companies?: Maybe<Array<Maybe<Scalars['String']['output']>>>
@@ -209,19 +200,16 @@ export type DataToUpdate = {
 }
 
 export type DeleteEpisodeResponse = {
-  __typename?: 'DeleteEpisodeResponse'
   data?: Maybe<Tv>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type DeleteSeasonResponse = {
-  __typename?: 'DeleteSeasonResponse'
   data?: Maybe<Tv>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type DeleteTvResponse = {
-  __typename?: 'DeleteTvResponse'
   data?: Maybe<Tv>
   message?: Maybe<Scalars['String']['output']>
 }
@@ -231,13 +219,11 @@ export type EmailPasswordForgotPasswordData = {
 }
 
 export type EmailPasswordForgotPasswordResponse = {
-  __typename?: 'EmailPasswordForgotPasswordResponse'
   data?: Maybe<EmailPasswordForgotPasswordResponseData>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type EmailPasswordForgotPasswordResponseData = {
-  __typename?: 'EmailPasswordForgotPasswordResponseData'
   token?: Maybe<Scalars['String']['output']>
 }
 
@@ -247,13 +233,11 @@ export type EmailPasswordLogInData = {
 }
 
 export type EmailPasswordLogInResponse = {
-  __typename?: 'EmailPasswordLogInResponse'
   data?: Maybe<EmailPasswordLogInResponseData>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type EmailPasswordLogInResponseData = {
-  __typename?: 'EmailPasswordLogInResponseData'
   refreshToken?: Maybe<Scalars['String']['output']>
   token?: Maybe<Scalars['String']['output']>
   user?: Maybe<User>
@@ -273,7 +257,6 @@ export type EmailPasswordSignUpData = {
 }
 
 export type EmailPasswordSignUpResponse = {
-  __typename?: 'EmailPasswordSignUpResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
@@ -282,18 +265,15 @@ export type EmailPasswordVerifyResetTokenData = {
 }
 
 export type EmailPasswordVerifyResetTokenResponse = {
-  __typename?: 'EmailPasswordVerifyResetTokenResponse'
   data?: Maybe<EmailPasswordVerifyResetTokenResponseData>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type EmailPasswordVerifyResetTokenResponseData = {
-  __typename?: 'EmailPasswordVerifyResetTokenResponseData'
   isValidToken?: Maybe<Scalars['Boolean']['output']>
 }
 
 export type Episode = {
-  __typename?: 'Episode'
   airDate?: Maybe<Scalars['DateTime']['output']>
   episodeNumber?: Maybe<Scalars['Int']['output']>
   id?: Maybe<Scalars['ID']['output']>
@@ -323,7 +303,6 @@ export type EpisodeInput = {
 }
 
 export type Favorite = {
-  __typename?: 'Favorite'
   accountId?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   movie?: Maybe<Movie>
@@ -339,7 +318,6 @@ export enum GenderType {
 }
 
 export type Genre = {
-  __typename?: 'Genre'
   id?: Maybe<Scalars['ID']['output']>
   name?: Maybe<Scalars['String']['output']>
 }
@@ -350,7 +328,6 @@ export type GenreInput = {
 }
 
 export type GetCollectionResponse = {
-  __typename?: 'GetCollectionResponse'
   backdropPath?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   name?: Maybe<Scalars['String']['output']>
@@ -367,7 +344,6 @@ export enum ImageType {
 }
 
 export type Images = {
-  __typename?: 'Images'
   aspectRatio: Scalars['Float']['output']
   collectionId: Scalars['ID']['output']
   filePath: Scalars['String']['output']
@@ -384,7 +360,6 @@ export type Images = {
 }
 
 export type Language = {
-  __typename?: 'Language'
   englishName?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   languageCode?: Maybe<Scalars['String']['output']>
@@ -397,7 +372,6 @@ export type LanguagesFilter = {
 }
 
 export type LanguagesResponse = {
-  __typename?: 'LanguagesResponse'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Language>>>
 }
@@ -447,7 +421,6 @@ export enum ListPersonsSortFields {
 }
 
 export type ListProductionCompanyResponse = {
-  __typename?: 'ListProductionCompanyResponse'
   count: Scalars['Int']['output']
   data?: Maybe<Array<ProductionCompany>>
   message: Scalars['String']['output']
@@ -479,7 +452,6 @@ export enum MediaType {
 }
 
 export type Movie = {
-  __typename?: 'Movie'
   adult?: Maybe<Scalars['Boolean']['output']>
   budget?: Maybe<Scalars['Int']['output']>
   castAndCrew?: Maybe<Array<Maybe<CastAndCrew>>>
@@ -541,19 +513,16 @@ export type MovieRatingInput = {
 }
 
 export type MovieResponse = {
-  __typename?: 'MovieResponse'
   data?: Maybe<Movie>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type MovieSuccessResponse = {
-  __typename?: 'MovieSuccessResponse'
   data?: Maybe<Data>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type MovieSuccessResponseList = {
-  __typename?: 'MovieSuccessResponseList'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Movie>>>
   message?: Maybe<Scalars['String']['output']>
@@ -575,7 +544,6 @@ export type MoviesFilter = {
 }
 
 export type MoviesResponseList = {
-  __typename?: 'MoviesResponseList'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Movie>>>
   message?: Maybe<Scalars['String']['output']>
@@ -587,7 +555,6 @@ export type MoviesSignedPutUrlDataInput = {
 }
 
 export type Mutation = {
-  __typename?: 'Mutation'
   createCollection?: Maybe<CreateCollectionResponse>
   createEpisode?: Maybe<CreateTvEpisodeResponse>
   createFavoriteMovie: FavoriteMovieResponse
@@ -800,7 +767,6 @@ export type MutationVerifyLoginOtpArgs = {
 }
 
 export type Person = {
-  __typename?: 'Person'
   adult?: Maybe<Scalars['Boolean']['output']>
   alsoKnownAs?: Maybe<Array<Maybe<Scalars['String']['output']>>>
   biography?: Maybe<Scalars['String']['output']>
@@ -839,20 +805,17 @@ export type PersonInput = {
 }
 
 export type PersonResponse = {
-  __typename?: 'PersonResponse'
   data?: Maybe<Person>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type PersonsResponseList = {
-  __typename?: 'PersonsResponseList'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Person>>>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type ProductionCompany = {
-  __typename?: 'ProductionCompany'
   description?: Maybe<Scalars['String']['output']>
   headquarters?: Maybe<Scalars['String']['output']>
   homepage?: Maybe<Scalars['String']['output']>
@@ -875,13 +838,11 @@ export type ProductionCompanyInput = {
 }
 
 export type ProductionCompanyResponse = {
-  __typename?: 'ProductionCompanyResponse'
   data: ProductionCompany
   message: Scalars['String']['output']
 }
 
 export type Query = {
-  __typename?: 'Query'
   countries?: Maybe<CountriesResponse>
   getCollection?: Maybe<GetCollectionResponse>
   getCurrentUser?: Maybe<User>
@@ -994,7 +955,6 @@ export type QueryTvSeriesDetailsArgs = {
 }
 
 export type Rating = {
-  __typename?: 'Rating'
   accountId?: Maybe<Scalars['String']['output']>
   movie?: Maybe<Movie>
   rate?: Maybe<Scalars['Float']['output']>
@@ -1004,7 +964,6 @@ export type Rating = {
 }
 
 export type RecommandedResponse = {
-  __typename?: 'RecommandedResponse'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Scalars['JSON']['output']>
 }
@@ -1024,13 +983,11 @@ export type RefreshTokenInput = {
 }
 
 export type RefreshTokenRes = {
-  __typename?: 'RefreshTokenRes'
   token?: Maybe<Scalars['String']['output']>
   user?: Maybe<User>
 }
 
 export type Season = {
-  __typename?: 'Season'
   airDate?: Maybe<Scalars['DateTime']['output']>
   id?: Maybe<Scalars['ID']['output']>
   name?: Maybe<Scalars['String']['output']>
@@ -1053,18 +1010,15 @@ export type SeasonInput = {
 }
 
 export type SendLoginOtpResponse = {
-  __typename?: 'SendLoginOtpResponse'
   data?: Maybe<SendLoginOtpResponseData>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type SendLoginOtpResponseData = {
-  __typename?: 'SendLoginOtpResponseData'
   otp?: Maybe<Scalars['Int']['output']>
 }
 
 export type SignedUrlType = {
-  __typename?: 'SignedUrlType'
   key?: Maybe<Scalars['String']['output']>
   signedUrl?: Maybe<Scalars['String']['output']>
 }
@@ -1075,7 +1029,6 @@ export enum SortOrder {
 }
 
 export type Tv = {
-  __typename?: 'Tv'
   castAndCrew?: Maybe<Array<Maybe<CastAndCrew>>>
   createdAt?: Maybe<Scalars['DateTime']['output']>
   episodeRunTime?: Maybe<Scalars['Float']['output']>
@@ -1163,14 +1116,12 @@ export type TvUpdateInput = {
 }
 
 export type TvsResponseList = {
-  __typename?: 'TvsResponseList'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Tv>>>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type UpdateAccountResponse = {
-  __typename?: 'UpdateAccountResponse'
   link?: Maybe<Scalars['String']['output']>
   message?: Maybe<Scalars['String']['output']>
 }
@@ -1184,13 +1135,11 @@ export type UpdateCurrentUserInput = {
 }
 
 export type UpdateCurrentUserResponse = {
-  __typename?: 'UpdateCurrentUserResponse'
   data?: Maybe<User>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type UpdateDeleteCollectionResponse = {
-  __typename?: 'UpdateDeleteCollectionResponse'
   message: Scalars['String']['output']
 }
 
@@ -1232,13 +1181,11 @@ export type UpdatePersonInput = {
 }
 
 export type UpdateTvEpisodeResponse = {
-  __typename?: 'UpdateTvEpisodeResponse'
   data?: Maybe<Episode>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type UpdateTvSeasonResponse = {
-  __typename?: 'UpdateTvSeasonResponse'
   data?: Maybe<Season>
   message?: Maybe<Scalars['String']['output']>
 }
@@ -1258,7 +1205,6 @@ export type UpdteSeasonInput = {
 }
 
 export type User = {
-  __typename?: 'User'
   email?: Maybe<Scalars['String']['output']>
   firstName?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
@@ -1268,12 +1214,10 @@ export type User = {
 }
 
 export type VerifyAccountResponse = {
-  __typename?: 'VerifyAccountResponse'
   token?: Maybe<Scalars['String']['output']>
 }
 
 export type VerifyLoginOtpData = {
-  __typename?: 'VerifyLoginOtpData'
   refreshToken?: Maybe<Scalars['String']['output']>
   token?: Maybe<Scalars['String']['output']>
   user?: Maybe<User>
@@ -1285,13 +1229,11 @@ export type VerifyLoginOtpInput = {
 }
 
 export type VerifyLoginOtpResponse = {
-  __typename?: 'VerifyLoginOtpResponse'
   data?: Maybe<VerifyLoginOtpData>
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type Video = {
-  __typename?: 'Video'
   countryCode?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   languageCode?: Maybe<Scalars['String']['output']>
@@ -1304,7 +1246,6 @@ export type Video = {
 }
 
 export type WatchList = {
-  __typename?: 'WatchList'
   accountId?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   movie?: Maybe<Movie>
@@ -1314,7 +1255,6 @@ export type WatchList = {
 }
 
 export type CollectionData = {
-  __typename?: 'collectionData'
   backdropPath?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
   name?: Maybe<Scalars['String']['output']>
@@ -1342,22 +1282,18 @@ export type CollectionInputData = {
 }
 
 export type DeleteFavoriteMovieResponse = {
-  __typename?: 'deleteFavoriteMovieResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type DeleteMovieRatingResponse = {
-  __typename?: 'deleteMovieRatingResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type DeletePersonResponse = {
-  __typename?: 'deletePersonResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
 export type DeleteWatchListMovieResponse = {
-  __typename?: 'deleteWatchListMovieResponse'
   message?: Maybe<Scalars['String']['output']>
 }
 
@@ -1367,25 +1303,21 @@ export type FavoriteMovieInput = {
 }
 
 export type FavoriteMovieResponse = {
-  __typename?: 'favoriteMovieResponse'
   favorite?: Maybe<Array<Maybe<Favorite>>>
   message: Scalars['String']['output']
 }
 
 export type GenreData = {
-  __typename?: 'genreData'
   id?: Maybe<Scalars['ID']['output']>
   name?: Maybe<Scalars['String']['output']>
 }
 
 export type GetCastCrewResponse = {
-  __typename?: 'getCastCrewResponse'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Credits>>>
 }
 
 export type GetPersonMovieResponse = {
-  __typename?: 'getPersonMovieResponse'
   count?: Maybe<Scalars['Int']['output']>
   data?: Maybe<Array<Maybe<Movie>>>
 }
@@ -1407,7 +1339,6 @@ export type ImageUpdateData = {
 }
 
 export type MovieData = {
-  __typename?: 'movieData'
   adult?: Maybe<Scalars['Boolean']['output']>
   backdropPath?: Maybe<Array<Maybe<Scalars['ID']['output']>>>
   budget?: Maybe<Scalars['Int']['output']>
@@ -1431,7 +1362,6 @@ export type MovieData = {
 }
 
 export type MovieRatingResponse = {
-  __typename?: 'movieRatingResponse'
   message: Scalars['String']['output']
   rating?: Maybe<Rating>
 }
@@ -1442,10 +1372,57 @@ export type WatchListMovieInput = {
 }
 
 export type WatchListMovieResponse = {
-  __typename?: 'watchListMovieResponse'
   message: Scalars['String']['output']
   watchList?: Maybe<WatchList>
 }
+
+export type UserFragmentFragment = {
+  id?: string | null
+  firstName?: string | null
+  email?: string | null
+  lastName?: string | null
+  name?: string | null
+  profileImage?: string | null
+}
+
+export type EmailPasswordLogInMutationVariables = Exact<{
+  data: EmailPasswordLogInData
+}>
+
+export type EmailPasswordLogInMutation = {
+  emailPasswordLogIn?: {
+    data?: {
+      token?: string | null
+      refreshToken?: string | null
+      user?: UserFragmentFragment | null
+    } | null
+  } | null
+}
+
+export const UserFragmentFragmentDoc = gql`
+  fragment UserFragment on User {
+    id
+    firstName
+    email
+    lastName
+    name
+    profileImage
+  }
+`
+export const EmailPasswordLogInDocument = gql`
+  mutation EmailPasswordLogIn($data: EmailPasswordLogInData!) {
+    emailPasswordLogIn(data: $data) {
+      data {
+        token
+        refreshToken
+        user {
+          ...UserFragment
+        }
+      }
+    }
+  }
+  ${UserFragmentFragmentDoc}
+`
 
 export type SdkFunctionWrapper = <T>(
   action: (requestHeaders?: Record<string, string>) => Promise<T>,
@@ -1465,6 +1442,25 @@ export function getSdk(
   client: GraphQLClient,
   withWrapper: SdkFunctionWrapper = defaultWrapper,
 ) {
-  return {}
+  return {
+    EmailPasswordLogIn(
+      variables: EmailPasswordLogInMutationVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<EmailPasswordLogInMutation> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<EmailPasswordLogInMutation>({
+            document: EmailPasswordLogInDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'EmailPasswordLogIn',
+        'mutation',
+        variables,
+      )
+    },
+  }
 }
 export type Sdk = ReturnType<typeof getSdk>

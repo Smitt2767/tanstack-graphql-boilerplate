@@ -2,7 +2,13 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 import type { ReactNode } from 'react'
 
-type Theme = 'dark' | 'light' | 'system'
+import z from 'zod'
+
+import Storage from '@/lib/storage'
+
+const themes = ['dark', 'light', 'system'] as const
+
+type Theme = (typeof themes)[number]
 
 type ThemeProviderProps = {
   children: ReactNode
@@ -15,21 +21,14 @@ type ThemeProviderState = {
   setTheme: (theme: Theme) => void
 }
 
-const initialState: ThemeProviderState = {
-  theme: 'system',
-  setTheme: () => null,
-}
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
+const ThemeProviderContext = createContext<null | ThemeProviderState>(null)
 
 export default function ThemeProvider({
   children,
   defaultTheme = 'system',
-  storageKey = 'theme',
-  ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+    () => Storage.get('theme', z.enum(themes)) || defaultTheme,
   )
 
   useEffect(() => {
@@ -53,13 +52,13 @@ export default function ThemeProvider({
   const value = {
     theme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
+      Storage.set('theme', theme)
       setTheme(theme)
     },
   }
 
   return (
-    <ThemeProviderContext.Provider {...props} value={value}>
+    <ThemeProviderContext.Provider value={value}>
       {children}
     </ThemeProviderContext.Provider>
   )

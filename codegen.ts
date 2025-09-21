@@ -17,7 +17,7 @@ export default {
       config: {
         rawRequest: false,
         inlineFragmentTypes: 'combine',
-        skipTypename: false,
+        skipTypename: true,
         exportFragmentSpreadSubTypes: true,
         dedupeFragments: true,
         preResolveTypes: true,
