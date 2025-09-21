@@ -8,6 +8,7 @@ import { routeTree } from './routeTree.gen'
 
 import './styles.css'
 
+import Providers from './providers/index.tsx'
 import reportWebVitals from './reportWebVitals.ts'
 
 // Create a new router instance
@@ -34,7 +35,9 @@ if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <Providers>
+        <RouterProvider router={router} />
+      </Providers>
     </StrictMode>,
   )
 }
