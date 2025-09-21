@@ -52,7 +52,7 @@ export default [
       'no-var': 'error',
       'object-shorthand': 'error',
       'prefer-template': 'error',
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-console': 'error',
 
       // TypeScript rules
       '@typescript-eslint/no-unused-vars': [
