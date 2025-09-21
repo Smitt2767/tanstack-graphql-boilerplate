@@ -46,9 +46,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globDirectory: 'dist/',
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        globIgnores: ['**/node_modules/**/*', '**/sw*', '**/workbox-*'],
+        globIgnores: ['**/node_modules/**', '**/sw*', '**/workbox-*'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/, /^\/assets\/.*\.json$/],
         cleanupOutdatedCaches: true,
@@ -81,7 +80,7 @@ export default defineConfig({
         ],
       },
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
     }),
   ],

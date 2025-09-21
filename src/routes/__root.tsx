@@ -19,6 +19,7 @@ function RootLayout() {
         },
         duration: Infinity,
         position: 'top-center',
+        id: 'app-new-version-available',
       })
     },
   })
