@@ -94,6 +94,7 @@ export default [
       'coverage/**',
       '*.min.js',
       'public/**',
+      'src/types/__generated__/*',
     ],
   },
 ]

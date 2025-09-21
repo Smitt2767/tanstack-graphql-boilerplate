@@ -4,12 +4,12 @@ import ReactDOM from 'react-dom/client'
 import { createRouter, RouterProvider } from '@tanstack/react-router'
 
 // Import the generated route tree
-import { routeTree } from './routeTree.gen'
+import { routeTree } from '@/routeTree.gen'
 
-import './styles.css'
+import '@/styles.css'
 
-import Providers from './providers/index.tsx'
-import reportWebVitals from './reportWebVitals.ts'
+import Providers from '@/providers/index.tsx'
+import reportWebVitals from '@/reportWebVitals.ts'
 
 // Create a new router instance
 const router = createRouter({

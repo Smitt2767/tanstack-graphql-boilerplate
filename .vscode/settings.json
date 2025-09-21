@@ -16,6 +16,5 @@
     "**/.next": true,
     "**/routeTree.gen.ts": true
   },
-  "typescript.preferences.importModuleSpecifier": "relative",
   "typescript.tsdk": "node_modules/typescript/lib"
 }
