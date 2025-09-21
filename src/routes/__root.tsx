@@ -34,7 +34,11 @@ function RootLayout() {
   return (
     <>
       <HeadContent />
-      <Outlet />
+      <div className='flex min-h-screen flex-col'>
+        <main className='container mx-auto flex grow flex-col p-4'>
+          <Outlet />
+        </main>
+      </div>
       <Toaster />
       <TanstackDevtools
         config={{

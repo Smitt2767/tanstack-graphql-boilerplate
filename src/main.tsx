@@ -12,6 +12,9 @@ import Providers from '@/providers/index.tsx'
 import { queryClient } from '@/providers/query-provider'
 import reportWebVitals from '@/reportWebVitals.ts'
 
+import Error from './components/error'
+import Loader from './components/loader'
+import NotFound from './components/not-found'
 import { useAuth } from './providers/auth-provider'
 
 // Create a new router instance
@@ -25,6 +28,10 @@ const router = createRouter({
   scrollRestoration: true,
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
+
+  defaultPendingComponent: Loader,
+  defaultNotFoundComponent: NotFound,
+  defaultErrorComponent: Error,
 })
 
 // Register the router instance for type safety
