@@ -12,11 +12,14 @@ import Providers from '@/providers/index.tsx'
 import { queryClient } from '@/providers/query-provider'
 import reportWebVitals from '@/reportWebVitals.ts'
 
+import { useAuth } from './providers/auth-provider'
+
 // Create a new router instance
 const router = createRouter({
   routeTree,
   context: {
     queryClient,
+    auth: undefined!,
   },
   defaultPreload: 'intent',
   scrollRestoration: true,
@@ -34,12 +37,17 @@ declare module '@tanstack/react-router' {
 // Render the app
 const rootElement = document.getElementById('app')
 
+function InnerApp() {
+  const auth = useAuth()
+  return <RouterProvider router={router} context={{ auth }} />
+}
+
 if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
       <Providers>
-        <RouterProvider router={router} />
+        <InnerApp />
       </Providers>
     </StrictMode>,
   )

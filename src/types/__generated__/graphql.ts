@@ -1399,6 +1399,12 @@ export type EmailPasswordLogInMutation = {
   } | null
 }
 
+export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never }>
+
+export type GetCurrentUserQuery = {
+  getCurrentUser?: UserFragmentFragment | null
+}
+
 export const UserFragmentFragmentDoc = gql`
   fragment UserFragment on User {
     id
@@ -1419,6 +1425,14 @@ export const EmailPasswordLogInDocument = gql`
           ...UserFragment
         }
       }
+    }
+  }
+  ${UserFragmentFragmentDoc}
+`
+export const GetCurrentUserDocument = gql`
+  query GetCurrentUser {
+    getCurrentUser {
+      ...UserFragment
     }
   }
   ${UserFragmentFragmentDoc}
@@ -1458,6 +1472,24 @@ export function getSdk(
           }),
         'EmailPasswordLogIn',
         'mutation',
+        variables,
+      )
+    },
+    GetCurrentUser(
+      variables?: GetCurrentUserQueryVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<GetCurrentUserQuery> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<GetCurrentUserQuery>({
+            document: GetCurrentUserDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'GetCurrentUser',
+        'query',
         variables,
       )
     },

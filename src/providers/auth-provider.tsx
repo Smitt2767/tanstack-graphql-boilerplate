@@ -2,14 +2,19 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from 'react'
 
 import type { ReactNode } from 'react'
 
+import { useQueryClient } from '@tanstack/react-query'
+import z from 'zod'
+
 import type { UserFragmentFragment } from '@/types/__generated__/graphql'
 import Storage from '@/lib/storage'
+import { currentUserQueryOptions } from '@/modules/auth/hooks/use-current-user-query'
 import useLoginMutation from '@/modules/auth/hooks/use-login-mutation'
 
 type AuthProviderProps = {
@@ -24,11 +29,11 @@ type AuthProviderState =
   | { status: 'authenticated'; user: UserFragmentFragment }
   | { status: 'unauthenticated'; user: null }
 
-type AuthProviderContextValue = AuthProviderState & {
+export type AuthContext = AuthProviderState & {
   login: (data: { email: string; password: string }) => Promise<void>
 }
 
-const AuthProviderContext = createContext<AuthProviderContextValue | null>(null)
+const AuthContext = createContext<AuthContext | null>(null)
 
 const initialState: AuthProviderState = {
   status: 'loading',
@@ -37,10 +42,35 @@ const initialState: AuthProviderState = {
 
 export default function AuthProvider({ children }: AuthProviderProps) {
   const [state, setState] = useState(initialState)
-
+  const queryClient = useQueryClient()
   const loginMutation = useLoginMutation()
 
-  const login: AuthProviderContextValue['login'] = useCallback(
+  useEffect(() => {
+    ;(async () => {
+      try {
+        const accessToken = Storage.get('accessToken', z.string())
+        if (!accessToken) throw new Error()
+
+        const { getCurrentUser } = await queryClient.fetchQuery(
+          currentUserQueryOptions,
+        )
+
+        if (!getCurrentUser) throw new Error()
+
+        setState(prev => ({
+          ...prev,
+          status: 'authenticated',
+          user: getCurrentUser,
+        }))
+      } catch {
+        queryClient.clear()
+        Storage.clear()
+        setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
+      }
+    })()
+  }, [queryClient])
+
+  const login: AuthContext['login'] = useCallback(
     async data => {
       try {
         const { emailPasswordLogIn } = await loginMutation.mutateAsync(data)
@@ -55,24 +85,21 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         Storage.set('refreshToken', refreshToken)
         setState(prev => ({ ...prev, status: 'authenticated', user }))
       } catch {
+        queryClient.clear()
         Storage.clear()
         setState(prev => ({ ...prev, status: 'unauthenticated', user: null }))
       }
     },
-    [loginMutation],
+    [loginMutation, queryClient],
   )
 
   const value = useMemo(() => ({ ...state, login }), [state, login])
 
-  return (
-    <AuthProviderContext.Provider value={value}>
-      {children}
-    </AuthProviderContext.Provider>
-  )
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export const useAuth = () => {
-  const context = useContext(AuthProviderContext)
+  const context = useContext(AuthContext)
 
   if (!context) throw new Error('useAuth must be used within a AuthProvider')
 
