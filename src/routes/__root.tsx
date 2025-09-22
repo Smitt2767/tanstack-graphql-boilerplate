@@ -7,19 +7,21 @@ import {
   Outlet,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { useTranslation } from 'react-i18next'
 import { toast, Toaster } from 'sonner'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 
 import type { AuthContext } from '@/providers/auth-provider'
-import { APP_INFO } from '@/constants'
+import en from '@/locales/en.json'
 
 function RootLayout() {
+  const { t: tHook } = useTranslation()
   const { updateServiceWorker } = useRegisterSW({
     onNeedRefresh() {
-      toast('New version is available!', {
-        description: 'Click Reload to get the latest version.',
+      toast(tHook('app.serviceWorker.newVersionTitle'), {
+        description: tHook('app.serviceWorker.newVersionDescription'),
         action: {
-          label: 'Reload',
+          label: tHook('app.serviceWorker.reloadLabel'),
           onClick: () => {
             updateServiceWorker(true)
           },
@@ -66,14 +68,38 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       meta: [
         {
           name: 'description',
-          content: APP_INFO.description,
+          content: en.app.description,
         },
         {
-          title: APP_INFO.title,
+          title: en.app.title,
         },
         {
           name: 'apple-mobile-web-app-title',
-          content: APP_INFO.title,
+          content: en.app.shortName,
+        },
+        {
+          property: 'og:title',
+          content: en.app.title,
+        },
+        {
+          property: 'og:description',
+          content: en.app.description,
+        },
+        {
+          property: 'og:type',
+          content: 'website',
+        },
+        {
+          name: 'twitter:card',
+          content: 'summary_large_image',
+        },
+        {
+          name: 'twitter:title',
+          content: en.app.title,
+        },
+        {
+          name: 'twitter:description',
+          content: en.app.description,
         },
       ],
       links: [

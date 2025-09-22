@@ -72,6 +72,27 @@ export default [
           disallowTypeAnnotations: false,
         },
       ],
+
+      // Lodash import rules - enforce specific imports for better tree shaking
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'lodash',
+              message:
+                'Import specific lodash functions instead. Use "lodash/functionName" for better tree shaking.',
+            },
+          ],
+          patterns: [
+            {
+              group: ['lodash.*', '!lodash/*'],
+              message:
+                'Import specific lodash functions using "lodash/functionName" pattern.',
+            },
+          ],
+        },
+      ],
     },
   },
   {
