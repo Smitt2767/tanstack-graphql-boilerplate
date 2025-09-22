@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 
 import type { ReactNode } from 'react'
 
@@ -49,13 +56,18 @@ export default function ThemeProvider({
     root.classList.add(theme)
   }, [theme])
 
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      Storage.set('theme', theme)
-      setTheme(theme)
-    },
-  }
+  const handleSetTheme = useCallback((theme: Theme) => {
+    Storage.set('theme', theme)
+    setTheme(theme)
+  }, [])
+
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme: handleSetTheme,
+    }),
+    [theme, handleSetTheme],
+  )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
