@@ -5,6 +5,7 @@ import { createRouter, RouterProvider } from '@tanstack/react-router'
 // Import the generated route tree
 import { routeTree } from '@/routeTree.gen'
 
+import '@/lib/i18n'
 import '@/styles.css'
 
 import Providers from '@/providers/index.tsx'

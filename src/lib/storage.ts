@@ -2,7 +2,7 @@ import type { ZodSchema } from 'zod'
 
 import { getParsedData } from './utils'
 
-type ItemKey = 'theme' | 'accessToken' | 'refreshToken'
+type ItemKey = 'theme' | 'accessToken' | 'refreshToken' | 'language'
 
 class Storage {
   static get<T>(key: ItemKey, schema: ZodSchema<T>): T | null {

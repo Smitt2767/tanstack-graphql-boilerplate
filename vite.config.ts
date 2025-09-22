@@ -6,7 +6,7 @@ import viteReact from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-import { APP_INFO } from './src/constants'
+import enTranslations from './src/locales/en.json'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,9 +18,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'favicon.svg'],
       manifest: {
-        name: APP_INFO.title,
-        short_name: APP_INFO.shortName,
-        description: APP_INFO.description,
+        name: enTranslations.app.title,
+        short_name: enTranslations.app.shortName,
+        description: enTranslations.app.description,
         theme_color: '#8b5cf6',
         background_color: '#fefefe',
         display: 'standalone',
