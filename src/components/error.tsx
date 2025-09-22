@@ -7,6 +7,8 @@ import { Link, useRouter } from '@tanstack/react-router'
 import { AlertTriangleIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { env } from '@/lib/env'
+
 import {
   Accordion,
   AccordionContent,
@@ -19,7 +21,7 @@ import { Button } from './ui/button'
 function Error({ error }: ErrorComponentProps) {
   const { t } = useTranslation()
   const router = useRouter()
-  const isDev = process.env.NODE_ENV !== 'production'
+  const isDev = env.VITE_NODE_ENV !== 'production'
 
   const queryClientErrorBoundary = useQueryErrorResetBoundary()
 

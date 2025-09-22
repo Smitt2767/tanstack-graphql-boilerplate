@@ -5,6 +5,7 @@ export const env = createEnv({
   clientPrefix: 'VITE_',
   client: {
     VITE_GRAPHQL_SERVER_URL: z.string().url(),
+    VITE_NODE_ENV: z.enum(['development', 'production']).default('development'),
   },
   runtimeEnv: import.meta.env,
   emptyStringAsUndefined: true,
