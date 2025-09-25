@@ -35,7 +35,7 @@ function RootLayout() {
     <>
       <HeadContent />
       <div className='flex min-h-screen flex-col'>
-        <main className='grow p-4'>
+        <main className='grid grow p-4'>
           <Outlet />
         </main>
       </div>
