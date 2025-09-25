@@ -11,15 +11,11 @@ import type { ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import z from 'zod'
 
-import type {
-  RolePermission,
-  UserFragmentFragment,
-} from '@/types/__generated__/graphql'
+import type { UserFragmentFragment } from '@/types/__generated__/graphql'
 import Storage from '@/lib/storage'
 import { currentUserQueryOptions } from '@/modules/auth/hooks/use-current-user-query'
 import useLoginMutation from '@/modules/auth/hooks/use-login-mutation'
 import useLogoutMutation from '@/modules/auth/hooks/use-logout-mutation'
-import { userPermissionsQueryOptions } from '@/modules/auth/hooks/use-user-permissions'
 
 type AuthProviderProps = {
   children: ReactNode
@@ -29,14 +25,12 @@ type AuthState =
   | {
       status: 'loading'
       user: null
-      userPermissions: null
     }
   | {
       status: 'authenticated'
       user: UserFragmentFragment
-      userPermissions: (RolePermission | null)[]
     }
-  | { status: 'unauthenticated'; user: null; userPermissions: null }
+  | { status: 'unauthenticated'; user: null }
 
 export type AuthContext = AuthState & {
   login: (data: { email: string; password: string }) => Promise<void>
@@ -49,7 +43,6 @@ const AuthContext = createContext<AuthContext | null>(null)
 const initialState: AuthState = {
   status: 'loading',
   user: null,
-  userPermissions: null,
 }
 
 export default function AuthProvider({ children }: AuthProviderProps) {
@@ -64,16 +57,13 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const accessToken = Storage.get('accessToken', z.string())
         if (!accessToken) throw new Error()
 
-        const { me, rolePermissions } = await queryClient.fetchQuery(
-          currentUserQueryOptions,
-        )
+        const { me } = await queryClient.fetchQuery(currentUserQueryOptions)
 
         if (!me) throw new Error()
 
         const authenticatedState: AuthState = {
           status: 'authenticated',
           user: me,
-          userPermissions: rolePermissions ?? [],
         }
 
         setState(authenticatedState)
@@ -84,7 +74,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const unauthenticatedState: AuthState = {
           status: 'unauthenticated',
           user: null,
-          userPermissions: null,
         }
         setState(unauthenticatedState)
         return unauthenticatedState
@@ -105,15 +94,10 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         Storage.set('accessToken', token)
         Storage.set('refreshToken', refreshToken)
 
-        const { rolePermissions } = await queryClient.fetchQuery(
-          userPermissionsQueryOptions,
-        )
-
         setState(prev => ({
           ...prev,
           status: 'authenticated',
           user,
-          userPermissions: rolePermissions ?? [],
         }))
       } catch {
         Storage.remove('accessToken')
@@ -122,11 +106,10 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           ...prev,
           status: 'unauthenticated',
           user: null,
-          userPermissions: null,
         }))
       }
     },
-    [loginMutation, queryClient],
+    [loginMutation],
   )
 
   const logout: AuthContext['logout'] = useCallback(async () => {
@@ -140,7 +123,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         ...prev,
         status: 'unauthenticated',
         user: null,
-        userPermissions: null,
       }))
     }
   }, [queryClient, logoutMutation])

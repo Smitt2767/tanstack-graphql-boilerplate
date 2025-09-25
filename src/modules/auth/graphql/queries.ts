@@ -8,24 +8,5 @@ export const GET_CURRENT_USER = gql`
     me {
       ...UserFragment
     }
-    rolePermissions(filter: $filter) {
-      config
-      id
-      key
-      name
-      type
-    }
-  }
-`
-
-export const GET_ROLE_PERMISSIONS = gql`
-  query RolePermissions($filter: RolePermissionsFilterInput!) {
-    rolePermissions(filter: $filter) {
-      config
-      id
-      key
-      name
-      type
-    }
   }
 `
