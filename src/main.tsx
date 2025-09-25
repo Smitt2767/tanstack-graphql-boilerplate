@@ -11,8 +11,8 @@ import Providers from '@/providers/index.tsx'
 import reportWebVitals from '@/reportWebVitals.ts'
 
 import Loader from './components/loader'
+import { router } from './lib/router'
 import { useAuth } from './providers/auth-provider'
-import { router } from './router'
 
 // Render the app
 const rootElement = document.getElementById('app')

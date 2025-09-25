@@ -13,11 +13,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import z from 'zod'
 
 import type { UserFragmentFragment } from '@/types/__generated__/graphql'
+import { router } from '@/lib/router'
 import Storage from '@/lib/storage'
 import { currentUserQueryOptions } from '@/modules/auth/hooks/use-current-user-query'
 import useLoginMutation from '@/modules/auth/hooks/use-login-mutation'
 import useLogoutMutation from '@/modules/auth/hooks/use-logout-mutation'
-import { router } from '@/router'
 
 type AuthProviderProps = {
   children: ReactNode
