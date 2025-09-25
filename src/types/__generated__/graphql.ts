@@ -1329,9 +1329,7 @@ export type RefreshTokenMutation = {
   refreshToken?: { accessToken?: string | null } | null
 }
 
-export type MeQueryVariables = Exact<{
-  filter: RolePermissionsFilterInput
-}>
+export type MeQueryVariables = Exact<{ [key: string]: never }>
 
 export type MeQuery = { me?: UserFragmentFragment | null }
 
@@ -1373,7 +1371,7 @@ export const RefreshTokenDocument = gql`
   }
 `
 export const MeDocument = gql`
-  query Me($filter: RolePermissionsFilterInput!) {
+  query Me {
     me {
       ...UserFragment
     }
@@ -1455,7 +1453,7 @@ export function getSdk(
       )
     },
     Me(
-      variables: MeQueryVariables,
+      variables?: MeQueryVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
       signal?: RequestInit['signal'],
     ): Promise<MeQuery> {

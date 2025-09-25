@@ -8,14 +8,7 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-  const { status, user, login, logout } = useAuth()
-
-  const handleLogin = () => {
-    login({
-      email: 'admin@boilerplate.com',
-      password: 'admin@boilerplate',
-    })
-  }
+  const { status, user, logout } = useAuth()
 
   const handleLogout = () => {
     logout()
@@ -27,13 +20,11 @@ function HomePage() {
 
       {status === 'loading' && <p>Loading...</p>}
 
-      {status === 'authenticated' ? (
+      {status === 'authenticated' && (
         <div>
           <p className='mb-4'>Welcome, {user?.email}!</p>
           <Button onClick={handleLogout}>Logout</Button>
         </div>
-      ) : (
-        <Button onClick={handleLogin}>Login</Button>
       )}
     </div>
   )
