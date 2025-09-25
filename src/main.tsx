@@ -28,6 +28,7 @@ const router = createRouter({
   scrollRestoration: true,
   defaultStructuralSharing: true,
   defaultPreloadStaleTime: 0,
+  defaultPendingMs: 0,
 
   defaultPendingComponent: Loader,
   defaultNotFoundComponent: NotFound,

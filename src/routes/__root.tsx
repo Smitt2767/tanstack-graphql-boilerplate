@@ -63,6 +63,10 @@ type RouterContext = {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  async loader(ctx) {
+    await ctx.context.auth.initializeAuth()
+  },
+  component: RootLayout,
   head() {
     return {
       meta: [
@@ -134,5 +138,4 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       ],
     }
   },
-  component: RootLayout,
 })

@@ -1329,9 +1329,34 @@ export type RefreshTokenMutation = {
   refreshToken?: { accessToken?: string | null } | null
 }
 
-export type MeQueryVariables = Exact<{ [key: string]: never }>
+export type MeQueryVariables = Exact<{
+  filter: RolePermissionsFilterInput
+}>
 
-export type MeQuery = { me?: UserFragmentFragment | null }
+export type MeQuery = {
+  me?: UserFragmentFragment | null
+  rolePermissions?: Array<{
+    config?: any | null
+    id?: string | null
+    key?: string | null
+    name?: string | null
+    type?: string | null
+  } | null> | null
+}
+
+export type RolePermissionsQueryVariables = Exact<{
+  filter: RolePermissionsFilterInput
+}>
+
+export type RolePermissionsQuery = {
+  rolePermissions?: Array<{
+    config?: any | null
+    id?: string | null
+    key?: string | null
+    name?: string | null
+    type?: string | null
+  } | null> | null
+}
 
 export const UserFragmentFragmentDoc = gql`
   fragment UserFragment on User {
@@ -1371,12 +1396,30 @@ export const RefreshTokenDocument = gql`
   }
 `
 export const MeDocument = gql`
-  query Me {
+  query Me($filter: RolePermissionsFilterInput!) {
     me {
       ...UserFragment
     }
+    rolePermissions(filter: $filter) {
+      config
+      id
+      key
+      name
+      type
+    }
   }
   ${UserFragmentFragmentDoc}
+`
+export const RolePermissionsDocument = gql`
+  query RolePermissions($filter: RolePermissionsFilterInput!) {
+    rolePermissions(filter: $filter) {
+      config
+      id
+      key
+      name
+      type
+    }
+  }
 `
 
 export type SdkFunctionWrapper = <T>(
@@ -1453,7 +1496,7 @@ export function getSdk(
       )
     },
     Me(
-      variables?: MeQueryVariables,
+      variables: MeQueryVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
       signal?: RequestInit['signal'],
     ): Promise<MeQuery> {
@@ -1466,6 +1509,24 @@ export function getSdk(
             signal,
           }),
         'Me',
+        'query',
+        variables,
+      )
+    },
+    RolePermissions(
+      variables: RolePermissionsQueryVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<RolePermissionsQuery> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<RolePermissionsQuery>({
+            document: RolePermissionsDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'RolePermissions',
         'query',
         variables,
       )
