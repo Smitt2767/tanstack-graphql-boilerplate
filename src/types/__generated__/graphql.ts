@@ -31,994 +31,981 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean }
   Int: { input: number; output: number }
   Float: { input: number; output: number }
-  Date: { input: any; output: any }
   DateTime: { input: any; output: any }
   JSON: { input: any; output: any }
+  Limit: { input: any; output: any }
 }
 
-export type CastAndCrew = {
-  adult?: Maybe<Scalars['Boolean']['output']>
-  alsoKnownAs?: Maybe<Scalars['String']['output']>
-  biography?: Maybe<Scalars['String']['output']>
-  birthday?: Maybe<Scalars['DateTime']['output']>
-  character?: Maybe<Scalars['String']['output']>
-  characterAdult?: Maybe<Scalars['Boolean']['output']>
-  characterGender?: Maybe<Scalars['String']['output']>
-  createdAt?: Maybe<Scalars['DateTime']['output']>
-  creditType?: Maybe<Scalars['String']['output']>
-  deathday?: Maybe<Scalars['DateTime']['output']>
-  deletedAt?: Maybe<Scalars['DateTime']['output']>
-  department?: Maybe<Scalars['String']['output']>
-  gender?: Maybe<Scalars['String']['output']>
-  homePage?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  job?: Maybe<Scalars['String']['output']>
-  knownForDepartment?: Maybe<Scalars['String']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  order?: Maybe<Scalars['Int']['output']>
-  placeOfBirth?: Maybe<Scalars['String']['output']>
-  popularity?: Maybe<Scalars['Float']['output']>
-  profilePath?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['ID']['output']>
-  updatedAt?: Maybe<Scalars['DateTime']['output']>
+export enum AdminSortOnEnum {
+  CreatedAt = 'createdAt',
+  FirstName = 'firstName',
 }
 
-export enum CharacterGender {
-  Female = 'FEMALE',
-  Male = 'MALE',
-  Other = 'OTHER',
+export type AdminUserResponse = {
+  message?: Maybe<Scalars['String']['output']>
+  user?: Maybe<User>
+}
+
+export enum AdminUserRoleEnum {
+  Admin = 'ADMIN',
+  SuperAdmin = 'SUPER_ADMIN',
+}
+
+export type AdminsFilterInput = {
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  limit?: InputMaybe<Scalars['Int']['input']>
+  roles?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+}
+
+export type AdminsResponse = {
+  count?: Maybe<Scalars['Int']['output']>
+  data?: Maybe<Array<Maybe<User>>>
+}
+
+export type AdminsSortInput = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn?: InputMaybe<AdminSortOnEnum>
+}
+
+export type BulkUpdateDataInput = {
+  isActive: Scalars['Boolean']['input']
+}
+
+export type BulkUpdateInput = {
+  ids: Array<InputMaybe<Scalars['ID']['input']>>
+}
+
+export type ChangePasswordInput = {
+  newPassword: Scalars['String']['input']
+  oldPassword: Scalars['String']['input']
 }
 
 export type CommonMessageResponse = {
   message?: Maybe<Scalars['String']['output']>
 }
 
-export type CountriesFilter = {
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type CountriesResponse = {
-  count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Country>>>
-}
-
-export type Country = {
-  countryCode?: Maybe<Scalars['String']['output']>
-  englishName?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-}
-
-export type CreateCollectionResponse = {
-  collection?: Maybe<CollectionData>
-  message: Scalars['String']['output']
-}
-
-export type CreateEpisodeInput = {
-  episodes?: InputMaybe<Array<InputMaybe<EpisodeInput>>>
-}
-
-export type CreatePersonResponse = {
-  data?: Maybe<Person>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type CreateSeasonInput = {
-  seasons?: InputMaybe<Array<InputMaybe<SeasonInput>>>
-}
-
-export type CreateTvEpisodeResponse = {
-  data?: Maybe<Array<Maybe<Episode>>>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type CreateTvResponse = {
-  data?: Maybe<Tv>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type CreateTvSeasonResponse = {
-  data?: Maybe<Array<Maybe<Season>>>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type CreateUpdateGenreResponse = {
-  genre?: Maybe<GenreData>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type CreditInput = {
-  character?: InputMaybe<Scalars['String']['input']>
-  characterAdult?: InputMaybe<Scalars['Boolean']['input']>
-  characterGender?: InputMaybe<CharacterGender>
-  creditType?: InputMaybe<MovieCreditType>
-  department?: InputMaybe<Scalars['String']['input']>
-  id?: InputMaybe<Scalars['ID']['input']>
-  job?: InputMaybe<Scalars['String']['input']>
-  person: CreditPersonInput
-}
-
-export type CreditPersonInput = {
-  adult?: InputMaybe<Scalars['Boolean']['input']>
-  alsoKnownAs?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
-  biography?: InputMaybe<Scalars['String']['input']>
-  birthday?: InputMaybe<Scalars['DateTime']['input']>
-  deathday?: InputMaybe<Scalars['String']['input']>
-  gender?: InputMaybe<Scalars['Int']['input']>
-  homePage?: InputMaybe<Scalars['String']['input']>
-  id?: InputMaybe<Scalars['ID']['input']>
-  knownForDepartment?: InputMaybe<Scalars['String']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  placeOfBirth?: InputMaybe<Scalars['String']['input']>
-  popularity?: InputMaybe<Scalars['Float']['input']>
-  profilePath?: InputMaybe<Scalars['String']['input']>
-  tmdbId?: InputMaybe<Scalars['String']['input']>
-}
-
-export enum CreditType {
-  Cast = 'CAST',
-  Crew = 'CREW',
-  GuestStar = 'GUEST_STAR',
-}
-
-export type Credits = {
-  character?: Maybe<Scalars['String']['output']>
-  characterAdult?: Maybe<Scalars['Boolean']['output']>
-  characterGender?: Maybe<CharacterGender>
-  creditType?: Maybe<CreditType>
-  department?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  job?: Maybe<Scalars['String']['output']>
-  mediaId?: Maybe<Scalars['String']['output']>
-  mediaType?: Maybe<MediaType>
-  order?: Maybe<Scalars['Int']['output']>
-  person?: Maybe<Person>
-  tmdbId?: Maybe<Scalars['String']['output']>
-}
-
-export type Data = {
-  backdropData?: Maybe<Scalars['String']['output']>
-  collections?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  companies?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  countries?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  credits?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  genres?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  languages?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  movie?: Maybe<Movie>
-  posterData?: Maybe<Scalars['String']['output']>
-}
-
-export type DataToUpdate = {
-  description?: InputMaybe<Scalars['String']['input']>
-  headquarters?: InputMaybe<Scalars['String']['input']>
-  homepage?: InputMaybe<Scalars['String']['input']>
-  logoPath?: InputMaybe<Scalars['String']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  originCountry?: InputMaybe<Scalars['String']['input']>
-  parentCompany?: InputMaybe<Scalars['String']['input']>
-}
-
-export type DeleteEpisodeResponse = {
-  data?: Maybe<Tv>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type DeleteSeasonResponse = {
-  data?: Maybe<Tv>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type DeleteTvResponse = {
-  data?: Maybe<Tv>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordForgotPasswordData = {
-  email: Scalars['String']['input']
-}
-
-export type EmailPasswordForgotPasswordResponse = {
-  data?: Maybe<EmailPasswordForgotPasswordResponseData>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordForgotPasswordResponseData = {
-  token?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordLogInData = {
-  email: Scalars['String']['input']
-  password: Scalars['String']['input']
-}
-
-export type EmailPasswordLogInResponse = {
-  data?: Maybe<EmailPasswordLogInResponseData>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordLogInResponseData = {
-  refreshToken?: Maybe<Scalars['String']['output']>
-  token?: Maybe<Scalars['String']['output']>
-  user?: Maybe<User>
-}
-
-export type EmailPasswordResetPasswordData = {
-  newPassword: Scalars['String']['input']
-  token: Scalars['String']['input']
-}
-
-export type EmailPasswordSignUpData = {
-  email: Scalars['String']['input']
-  firstName?: InputMaybe<Scalars['String']['input']>
-  lastName?: InputMaybe<Scalars['String']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  password: Scalars['String']['input']
-}
-
-export type EmailPasswordSignUpResponse = {
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordVerifyResetTokenData = {
-  token: Scalars['String']['input']
-}
-
-export type EmailPasswordVerifyResetTokenResponse = {
-  data?: Maybe<EmailPasswordVerifyResetTokenResponseData>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type EmailPasswordVerifyResetTokenResponseData = {
-  isValidToken?: Maybe<Scalars['Boolean']['output']>
-}
-
-export type Episode = {
-  airDate?: Maybe<Scalars['DateTime']['output']>
-  episodeNumber?: Maybe<Scalars['Int']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  productionCode?: Maybe<Scalars['String']['output']>
-  seasonId?: Maybe<Scalars['Int']['output']>
-  stillPath?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['ID']['output']>
-  tvId?: Maybe<Scalars['ID']['output']>
-  voteAverage?: Maybe<Scalars['String']['output']>
-  voteCount?: Maybe<Scalars['Int']['output']>
-}
-
-export type EpisodeInput = {
-  airDate?: InputMaybe<Scalars['DateTime']['input']>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  episodeId?: InputMaybe<Scalars['ID']['input']>
-  episodeNumber?: InputMaybe<Scalars['Int']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  overview?: InputMaybe<Scalars['String']['input']>
-  productionCode?: InputMaybe<Scalars['String']['input']>
-  stillPath?: InputMaybe<Scalars['String']['input']>
-  tmdbId?: InputMaybe<Scalars['ID']['input']>
-  voteAverage?: InputMaybe<Scalars['String']['input']>
-  voteCount?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type Favorite = {
-  accountId?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  movie?: Maybe<Movie>
-  reference?: Maybe<Reference>
-  referenceId?: Maybe<Scalars['String']['output']>
-  tv?: Maybe<Tv>
-}
-
-export enum GenderType {
-  Female = 'FEMALE',
-  Male = 'MALE',
-  Other = 'OTHER',
-}
-
-export type Genre = {
-  id?: Maybe<Scalars['ID']['output']>
-  name?: Maybe<Scalars['String']['output']>
-}
-
-export type GenreInput = {
-  id?: InputMaybe<Scalars['ID']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-}
-
-export type GetCollectionResponse = {
-  backdropPath?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  parts?: Maybe<Array<Maybe<MovieData>>>
-  posterPath?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['Int']['output']>
-}
-
-export enum ImageType {
-  Backdrops = 'BACKDROPS',
-  Poster = 'POSTER',
-  Profiles = 'PROFILES',
-}
-
-export type Images = {
-  aspectRatio: Scalars['Float']['output']
-  collectionId: Scalars['ID']['output']
-  filePath: Scalars['String']['output']
-  height: Scalars['Int']['output']
-  id: Scalars['ID']['output']
-  imageType?: Maybe<ImageType>
-  languageCode: Scalars['String']['output']
-  mediaId: Scalars['ID']['output']
-  mediaType: MediaType
-  personId: Scalars['ID']['output']
-  voteAverage: Scalars['Float']['output']
-  voteCount: Scalars['Int']['output']
-  width: Scalars['Int']['output']
-}
-
-export type Language = {
-  englishName?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  languageCode?: Maybe<Scalars['String']['output']>
-}
-
-export type LanguagesFilter = {
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type LanguagesResponse = {
-  count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Language>>>
-}
-
-export type ListCreditMovieFilter = {
-  limit?: InputMaybe<Scalars['Int']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-  sortBy?: InputMaybe<Scalars['String']['input']>
-}
-
-export type ListMoviesFilter = {
-  category?: InputMaybe<MoviesCategory>
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type ListMoviesSort = {
-  field?: InputMaybe<ListMoviesSortFields>
-  order?: InputMaybe<SortOrder>
-}
-
-export enum ListMoviesSortFields {
-  CreatedAt = 'createdAt',
-  Popularity = 'popularity',
-  ReleaseDate = 'releaseDate',
-  UpdatedAt = 'updatedAt',
-  VoteAverage = 'voteAverage',
-}
-
-export type ListPersonsFilter = {
-  category?: InputMaybe<PersonCategory>
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type ListPersonsSort = {
-  field?: InputMaybe<ListPersonsSortFields>
-  order?: InputMaybe<SortOrder>
-}
-
-export enum ListPersonsSortFields {
-  CreatedAt = 'createdAt',
-  Name = 'name',
-  UpdatedAt = 'updatedAt',
-}
-
-export type ListProductionCompanyResponse = {
-  count: Scalars['Int']['output']
-  data?: Maybe<Array<ProductionCompany>>
-  message: Scalars['String']['output']
-}
-
-export type ListTvsFilter = {
-  category?: InputMaybe<TvSeriesCategory>
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type ListTvsSort = {
-  field?: InputMaybe<ListTvsSortFields>
-  order?: InputMaybe<SortOrder>
-}
-
-export enum ListTvsSortFields {
-  CreatedAt = 'createdAt',
-  Name = 'name',
-  UpdatedAt = 'updatedAt',
-}
-
-export enum MediaType {
-  Episode = 'EPISODE',
-  Movie = 'MOVIE',
-  Season = 'SEASON',
-  Tv = 'TV',
-}
-
-export type Movie = {
-  adult?: Maybe<Scalars['Boolean']['output']>
-  budget?: Maybe<Scalars['Int']['output']>
-  castAndCrew?: Maybe<Array<Maybe<CastAndCrew>>>
-  countries?: Maybe<Array<Maybe<Country>>>
+export type Config = {
   createdAt?: Maybe<Scalars['DateTime']['output']>
-  genres?: Maybe<Array<Maybe<Genre>>>
-  homePage?: Maybe<Scalars['String']['output']>
+  dataType?: Maybe<ConfigDataType>
   id?: Maybe<Scalars['ID']['output']>
-  imageUrl?: Maybe<Scalars['String']['output']>
-  languages?: Maybe<Array<Maybe<Language>>>
-  movieCollection?: Maybe<Array<Maybe<CollectionData>>>
-  movieImages?: Maybe<Array<Maybe<Images>>>
-  movieVideo?: Maybe<Array<Maybe<Video>>>
-  originalLanguage?: Maybe<Scalars['String']['output']>
-  originalTitle?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  popularity?: Maybe<Scalars['Float']['output']>
-  releaseDate?: Maybe<Scalars['Date']['output']>
-  revenue?: Maybe<Scalars['Int']['output']>
-  runtime?: Maybe<Scalars['Int']['output']>
-  status?: Maybe<Scalars['String']['output']>
-  streamingOn?: Maybe<Scalars['String']['output']>
-  tagline?: Maybe<Scalars['String']['output']>
-  title?: Maybe<Scalars['String']['output']>
-  video?: Maybe<Scalars['Boolean']['output']>
-  voteAverage?: Maybe<Scalars['Float']['output']>
-  voteCount?: Maybe<Scalars['Int']['output']>
+  isActive?: Maybe<Scalars['Boolean']['output']>
+  key?: Maybe<Scalars['String']['output']>
+  type?: Maybe<ConfigTypeEnum>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  value?: Maybe<Scalars['String']['output']>
 }
 
-export enum MovieCreditType {
-  Cast = 'CAST',
-  Crew = 'CREW',
+export enum ConfigDataType {
+  Boolean = 'BOOLEAN',
+  Integer = 'INTEGER',
+  String = 'STRING',
 }
 
-export type MovieInput = {
-  adult: Scalars['Boolean']['input']
-  budget: Scalars['Int']['input']
-  collections?: InputMaybe<Array<InputMaybe<CollectionInputData>>>
-  companies?: InputMaybe<Array<InputMaybe<ProductionCompanyInput>>>
-  countryIds?: InputMaybe<Array<Scalars['String']['input']>>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  genres?: InputMaybe<Array<InputMaybe<GenreInput>>>
-  languageIds?: InputMaybe<Array<Scalars['String']['input']>>
-  originalLanguage: Scalars['String']['input']
-  originalTitle: Scalars['String']['input']
-  overview: Scalars['String']['input']
-  releaseDate: Scalars['Date']['input']
-  revenue: Scalars['Int']['input']
-  runtime: Scalars['Int']['input']
-  status: Scalars['String']['input']
-  tagline: Scalars['String']['input']
+export type ConfigFilterInput = {
+  dataType?: InputMaybe<ConfigDataType>
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  limit?: InputMaybe<Scalars['Limit']['input']>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+  type?: InputMaybe<ConfigTypeEnum>
+}
+
+export type ConfigResponse = {
+  data?: Maybe<Config>
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export enum ConfigSortField {
+  CreatedAt = 'createdAt',
+  Key = 'key',
+  Type = 'type',
+  UpdatedAt = 'updatedAt',
+}
+
+export type ConfigSortInput = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn: ConfigSortField
+}
+
+export enum ConfigTypeEnum {
+  Private = 'PRIVATE',
+  Protected = 'PROTECTED',
+  Public = 'PUBLIC',
+}
+
+export type ConfigUniqueInput = {
+  id: Scalars['ID']['input']
+}
+
+export type ConfigsResponse = {
+  count?: Maybe<Scalars['Int']['output']>
+  data?: Maybe<Array<Maybe<Config>>>
+}
+
+export type CreateAdminUserDataInput = {
+  email: Scalars['String']['input']
+  firstName: Scalars['String']['input']
+  lastName: Scalars['String']['input']
+  profileImage?: InputMaybe<Scalars['String']['input']>
+  roles: Array<InputMaybe<Scalars['String']['input']>>
+}
+
+export type CreateConfigInput = {
+  dataType: ConfigDataType
+  key: Scalars['String']['input']
+  type: ConfigTypeEnum
+  value: Scalars['String']['input']
+}
+
+export type CreateConfigResponse = {
+  data?: Maybe<Config>
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type CreateEventInput = {
+  description: Scalars['String']['input']
+  eventDate: Scalars['DateTime']['input']
   title: Scalars['String']['input']
 }
 
-export type MovieRatingInput = {
-  rate?: InputMaybe<Scalars['Float']['input']>
-  reference?: InputMaybe<Reference>
-  referenceId?: InputMaybe<Scalars['String']['input']>
-}
-
-export type MovieResponse = {
-  data?: Maybe<Movie>
+export type CreateEventResponse = {
+  data?: Maybe<Event>
   message?: Maybe<Scalars['String']['output']>
 }
 
-export type MovieSuccessResponse = {
-  data?: Maybe<Data>
+export type CreateRoleInput = {
+  description?: InputMaybe<Scalars['String']['input']>
+  name: Scalars['String']['input']
+  permissions: Array<PermissionInput>
+  type: UserTypeEnum
+}
+
+export type CreateRoleResponse = {
+  data?: Maybe<Role>
   message?: Maybe<Scalars['String']['output']>
 }
 
-export type MovieSuccessResponseList = {
-  count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Movie>>>
+export type CreateUiLabelInput = {
+  description: Scalars['String']['input']
+  key: Scalars['String']['input']
+  labelType: UiLabelType
+  type: Scalars['String']['input']
+  value: Array<ValuesData>
+}
+
+export type CreateUiLabelResponse = {
+  data?: Maybe<Array<Maybe<UiLabel>>>
   message?: Maybe<Scalars['String']['output']>
 }
 
-export enum MoviesCategory {
-  Latest = 'LATEST',
-  PlayingInTheaters = 'PLAYING_IN_THEATERS',
-  Popular = 'POPULAR',
-  TopRated = 'TOP_RATED',
+export type CreateUserInput = {
+  address1?: InputMaybe<Scalars['String']['input']>
+  address2?: InputMaybe<Scalars['String']['input']>
+  city?: InputMaybe<Scalars['String']['input']>
+  country?: InputMaybe<Scalars['String']['input']>
+  email: Scalars['String']['input']
+  firstName?: InputMaybe<Scalars['String']['input']>
+  lastName?: InputMaybe<Scalars['String']['input']>
+  mobileNo?: InputMaybe<Scalars['String']['input']>
+  profileImage?: InputMaybe<Scalars['String']['input']>
+  roles?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  state?: InputMaybe<Scalars['String']['input']>
+  timezone?: InputMaybe<Scalars['String']['input']>
+  zipcode?: InputMaybe<Scalars['String']['input']>
+}
+
+export type DateRange = {
+  fromDate: Scalars['DateTime']['input']
+  toDate: Scalars['DateTime']['input']
+}
+
+export type DateRangeInputFilter = {
+  from?: InputMaybe<Scalars['DateTime']['input']>
+  to?: InputMaybe<Scalars['DateTime']['input']>
+}
+
+export type DeleteEventUniqueInput = {
+  ids?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>
+}
+
+export type DeleteNotificationUniqueInput = {
+  ids?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>
+}
+
+export type DisableUserData = {
+  isActive: Scalars['Boolean']['input']
+}
+
+export type EmailOtpVerificationInput = {
+  email: Scalars['String']['input']
+  otp: Scalars['String']['input']
+}
+
+export type EmailVerificationAdminInput = {
+  password?: InputMaybe<Scalars['String']['input']>
+  token: Scalars['String']['input']
+  uid: Scalars['ID']['input']
+}
+
+export type EmailVerificationUserInput = {
+  password?: InputMaybe<Scalars['String']['input']>
+  token: Scalars['String']['input']
+  uid: Scalars['ID']['input']
+}
+
+export type Event = {
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  description?: Maybe<Scalars['String']['output']>
+  eventDate?: Maybe<Scalars['DateTime']['output']>
+  id?: Maybe<Scalars['ID']['output']>
+  inviteeStatus?: Maybe<InviteeStatus>
+  isOwnerEvent?: Maybe<Scalars['Boolean']['output']>
+  title?: Maybe<Scalars['String']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  user?: Maybe<User>
+  userId?: Maybe<Scalars['String']['output']>
+}
+
+export type EventFilters = {
+  dateRange?: InputMaybe<DateRangeInputFilter>
+  limit?: InputMaybe<Scalars['Limit']['input']>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+  type?: InputMaybe<EventType>
+}
+
+export type EventJoinRequest = {
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  creator?: Maybe<User>
+  event?: Maybe<Event>
+  id?: Maybe<Scalars['ID']['output']>
+  status?: Maybe<EventJoinRequestStatus>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  user?: Maybe<User>
+}
+
+export enum EventJoinRequestStatus {
+  Accepted = 'ACCEPTED',
+  Pending = 'PENDING',
+  Rejected = 'REJECTED',
+}
+
+export type EventResponse = {
+  data?: Maybe<Event>
+}
+
+export type EventSort = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn: EventSortField
+}
+
+export enum EventSortField {
+  CreatedAt = 'createdAt',
+  EventDate = 'eventDate',
+  Title = 'title',
+}
+
+export enum EventType {
+  All = 'ALL',
+  Past = 'PAST',
   Upcoming = 'UPCOMING',
 }
 
-export type MoviesFilter = {
-  category?: InputMaybe<MoviesCategory>
-  limit?: InputMaybe<Scalars['Int']['input']>
-  searchTerm?: InputMaybe<Scalars['String']['input']>
-  skip?: InputMaybe<Scalars['Int']['input']>
+export type EventUniqueInput = {
+  id?: InputMaybe<Scalars['ID']['input']>
 }
 
-export type MoviesResponseList = {
+export type EventsResponse = {
   count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Movie>>>
+  data?: Maybe<Array<Maybe<Event>>>
+}
+
+export type ExportRequestInput = {
+  dateRange?: InputMaybe<DateRange>
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  type: Scalars['String']['input']
+  userIds?: InputMaybe<Array<Scalars['ID']['input']>>
+}
+
+export type FirebaseLoginDataInput = {
+  token: Scalars['String']['input']
+}
+
+export type ForgotPasswordInput = {
+  email: Scalars['String']['input']
+}
+
+export type GetJobData = {
+  createdAt?: Maybe<Scalars['String']['output']>
+  filePath?: Maybe<Scalars['String']['output']>
+  fileUrl?: Maybe<Scalars['String']['output']>
+  filter?: Maybe<Scalars['JSON']['output']>
+  id?: Maybe<Scalars['ID']['output']>
+  jobType?: Maybe<Scalars['String']['output']>
+  requestedById?: Maybe<Scalars['ID']['output']>
+  resultFileUrl?: Maybe<Scalars['String']['output']>
+  status?: Maybe<Scalars['String']['output']>
+}
+
+export type GetJobDataFilter = {
+  jobType: JobtypeEnum
+  limit?: InputMaybe<Scalars['Int']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+  type: Scalars['String']['input']
+}
+
+export type GetJobDataResponse = {
+  count?: Maybe<Scalars['Int']['output']>
+  data?: Maybe<Array<Maybe<GetJobData>>>
+}
+
+export type GetJobDataSort = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn?: InputMaybe<GetJobDataSortOnEnum>
+}
+
+export enum GetJobDataSortOnEnum {
+  CreatedAt = 'createdAt',
+  Type = 'type',
+}
+
+export type GetProfileImageUploadSignedUrlInput = {
+  fileName: Scalars['String']['input']
+}
+
+export type ImportExportJobData = {
+  key: Scalars['String']['input']
+  type: Scalars['String']['input']
+  uid: Scalars['String']['input']
+}
+
+export type ImportExportJobResponse = {
+  jobId?: Maybe<Scalars['ID']['output']>
   message?: Maybe<Scalars['String']['output']>
 }
 
-export type MoviesSignedPutUrlDataInput = {
-  fileName: Scalars['String']['input']
-  movieId?: InputMaybe<Scalars['String']['input']>
+export type ImportSignedUrlResponse = {
+  key?: Maybe<Scalars['String']['output']>
+  signedUrl?: Maybe<Scalars['String']['output']>
+  uid?: Maybe<Scalars['String']['output']>
+}
+
+export enum InviteeStatus {
+  Accepted = 'ACCEPTED',
+  Invited = 'INVITED',
+  Join = 'JOIN',
+  Owner = 'OWNER',
+  Pending = 'PENDING',
+  Rejected = 'REJECTED',
+}
+
+export enum JobtypeEnum {
+  Export = 'EXPORT',
+  Import = 'IMPORT',
+}
+
+export type LoginResponse = {
+  accessToken?: Maybe<Scalars['String']['output']>
+  data?: Maybe<User>
+  message?: Maybe<Scalars['String']['output']>
+  refreshToken?: Maybe<Scalars['String']['output']>
+}
+
+export type LoginUserInput = {
+  email: Scalars['String']['input']
+  password: Scalars['String']['input']
+}
+
+export type LogoutResponse = {
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type MobileOtpVerificationInput = {
+  otp: Scalars['String']['input']
 }
 
 export type Mutation = {
-  createCollection?: Maybe<CreateCollectionResponse>
-  createEpisode?: Maybe<CreateTvEpisodeResponse>
-  createFavoriteMovie: FavoriteMovieResponse
-  createGenre?: Maybe<CreateUpdateGenreResponse>
-  createMovie?: Maybe<MovieSuccessResponse>
-  createMovieRating: MovieRatingResponse
-  createPerson?: Maybe<CreatePersonResponse>
-  createProductionCompany?: Maybe<ProductionCompanyResponse>
-  createTvSeason?: Maybe<CreateTvSeasonResponse>
-  createTvSeries?: Maybe<CreateTvResponse>
-  createWatchListMovie: WatchListMovieResponse
-  deleteCollection?: Maybe<UpdateDeleteCollectionResponse>
-  deleteEpisode?: Maybe<DeleteEpisodeResponse>
-  deleteFavoriteMovie: DeleteFavoriteMovieResponse
-  deleteGenre?: Maybe<CreateUpdateGenreResponse>
-  deleteMovie?: Maybe<MovieSuccessResponse>
-  deleteMovieRating: DeleteMovieRatingResponse
-  deletePerson?: Maybe<DeletePersonResponse>
-  deleteProductionCompany?: Maybe<ProductionCompanyResponse>
-  deleteTvSeason?: Maybe<DeleteSeasonResponse>
-  deleteTvSeries?: Maybe<DeleteTvResponse>
-  deleteWatchListMovie: DeleteWatchListMovieResponse
-  emailPasswordForgotPassword?: Maybe<EmailPasswordForgotPasswordResponse>
-  emailPasswordLogIn?: Maybe<EmailPasswordLogInResponse>
-  emailPasswordResetPassword?: Maybe<CommonMessageResponse>
-  emailPasswordSignUp?: Maybe<EmailPasswordSignUpResponse>
-  emailPasswordVerifyResetToken?: Maybe<EmailPasswordVerifyResetTokenResponse>
-  /** FIREBASE AUTH */
-  forgetPassword?: Maybe<UpdateAccountResponse>
-  logout?: Maybe<CommonMessageResponse>
-  /** CUSTOM AUTH */
-  sendLoginOtp?: Maybe<SendLoginOtpResponse>
-  updateCollection?: Maybe<UpdateDeleteCollectionResponse>
-  updateCurrentUser?: Maybe<UpdateCurrentUserResponse>
-  updateEpisode?: Maybe<UpdateTvEpisodeResponse>
-  updateGenre?: Maybe<CreateUpdateGenreResponse>
-  updateMovie?: Maybe<MovieSuccessResponse>
-  updatePassword?: Maybe<UpdateAccountResponse>
-  updatePerson?: Maybe<CreatePersonResponse>
-  updateProductionCompany?: Maybe<ProductionCompanyResponse>
-  updateTvSeason?: Maybe<UpdateTvSeasonResponse>
-  updateTvSeries?: Maybe<CreateTvResponse>
-  verifyLoginOtp?: Maybe<VerifyLoginOtpResponse>
+  bulkDeleteAdminUserAdmin?: Maybe<CommonMessageResponse>
+  bulkDeleteUserAdmin?: Maybe<CommonMessageResponse>
+  bulkUpdateAdminUserAdmin?: Maybe<CommonMessageResponse>
+  bulkUpdateUserAdmin?: Maybe<CommonMessageResponse>
+  changePassword?: Maybe<CommonMessageResponse>
+  changePasswordAdmin?: Maybe<CommonMessageResponse>
+  createAdminUserAdmin?: Maybe<CommonMessageResponse>
+  createConfig?: Maybe<CreateConfigResponse>
+  createEvent?: Maybe<CreateEventResponse>
+  createEventJoinRequest?: Maybe<CommonMessageResponse>
+  createImportJobAdmin?: Maybe<ImportExportJobResponse>
+  createRole?: Maybe<CreateRoleResponse>
+  createUiLabel?: Maybe<CreateUiLabelResponse>
+  createUserAdmin?: Maybe<CommonMessageResponse>
+  deleteConfig?: Maybe<CommonMessageResponse>
+  deleteEvent?: Maybe<CommonMessageResponse>
+  deleteNotification?: Maybe<CommonMessageResponse>
+  deleteRole?: Maybe<CommonMessageResponse>
+  deleteUiLabel?: Maybe<CommonMessageResponse>
+  deleteUser?: Maybe<CommonMessageResponse>
+  deleteUserAdmin?: Maybe<CommonMessageResponse>
+  disableAdminUserAdmin?: Maybe<CommonMessageResponse>
+  disableUser?: Maybe<CommonMessageResponse>
+  emailOTPVerification?: Maybe<CommonMessageResponse>
+  emailVerificationAdmin?: Maybe<CommonMessageResponse>
+  emailVerificationUser?: Maybe<CommonMessageResponse>
+  firebaseLogin?: Maybe<LoginResponse>
+  forgotPassword?: Maybe<CommonMessageResponse>
+  forgotPasswordAdmin?: Maybe<CommonMessageResponse>
+  invalidateUiLabelCache?: Maybe<CommonMessageResponse>
+  loginAdminUser?: Maybe<LoginResponse>
+  loginUser?: Maybe<LoginResponse>
+  logoutAdminUser?: Maybe<LogoutResponse>
+  logoutUser?: Maybe<LogoutResponse>
+  mobileOtpVerification?: Maybe<CommonMessageResponse>
+  refreshAdminToken?: Maybe<RefreshTokenResponse>
+  refreshToken?: Maybe<RefreshTokenResponse>
+  requestExportData?: Maybe<CommonMessageResponse>
+  resendOTPVerificationEmail?: Maybe<CommonMessageResponse>
+  resendVerificationEmailAdmin?: Maybe<CommonMessageResponse>
+  resendVerificationEmailUser?: Maybe<CommonMessageResponse>
+  sendDeleteUserAdminOtp?: Maybe<CommonMessageResponse>
+  sendDeleteUserOtp?: Maybe<CommonMessageResponse>
+  sendEventInvitation?: Maybe<CommonMessageResponse>
+  sendMobileVerifyOtp?: Maybe<CommonMessageResponse>
+  signUp?: Maybe<CommonMessageResponse>
+  syncSearchIndex?: Maybe<SyncSearchIndexResponse>
+  updateAdminUserAdmin?: Maybe<UpdateUserAdminResponse>
+  updateConfig?: Maybe<UpdateConfigResponse>
+  updateEvent?: Maybe<CreateEventResponse>
+  updateEventJoinRequest?: Maybe<CommonMessageResponse>
+  updatePassword?: Maybe<CommonMessageResponse>
+  updatePasswordAdmin?: Maybe<CommonMessageResponse>
+  updateRole?: Maybe<UpdateRoleResponse>
+  updateUiLabel?: Maybe<UpdateUiLabelResponse>
+  updateUser?: Maybe<UpdateUserResponse>
+  updateUserAdmin?: Maybe<CommonMessageResponse>
+  upsertUserAdminPreference?: Maybe<UpsertUserPreferenceResponse>
+  upsertUserPreference?: Maybe<UpsertUserPreferenceResponse>
+  verifyDeleteUserAdminOtp?: Maybe<CommonMessageResponse>
+  verifyDeleteUserOtp?: Maybe<CommonMessageResponse>
+  verifyEmailVerificationToken?: Maybe<CommonMessageResponse>
+  verifyEmailVerificationTokenAdmin?: Maybe<CommonMessageResponse>
+  verifyResetToken?: Maybe<CommonMessageResponse>
+  verifyResetTokenAdmin?: Maybe<CommonMessageResponse>
 }
 
-export type MutationCreateCollectionArgs = {
-  data: CollectionInputData
+export type MutationBulkDeleteAdminUserAdminArgs = {
+  where: BulkUpdateInput
 }
 
-export type MutationCreateEpisodeArgs = {
-  data: CreateEpisodeInput
-  seasonId: Scalars['ID']['input']
+export type MutationBulkDeleteUserAdminArgs = {
+  where: BulkUpdateInput
 }
 
-export type MutationCreateFavoriteMovieArgs = {
-  data: FavoriteMovieInput
+export type MutationBulkUpdateAdminUserAdminArgs = {
+  data: BulkUpdateDataInput
+  where: BulkUpdateInput
 }
 
-export type MutationCreateGenreArgs = {
-  name: Scalars['String']['input']
+export type MutationBulkUpdateUserAdminArgs = {
+  data: BulkUpdateDataInput
+  where: BulkUpdateInput
 }
 
-export type MutationCreateMovieArgs = {
-  data?: InputMaybe<MovieInput>
+export type MutationChangePasswordArgs = {
+  data: ChangePasswordInput
 }
 
-export type MutationCreateMovieRatingArgs = {
-  data: MovieRatingInput
+export type MutationChangePasswordAdminArgs = {
+  data: ChangePasswordInput
 }
 
-export type MutationCreatePersonArgs = {
-  data: PersonInput
+export type MutationCreateAdminUserAdminArgs = {
+  data: CreateAdminUserDataInput
 }
 
-export type MutationCreateProductionCompanyArgs = {
-  data: ProductionCompanyInput
+export type MutationCreateConfigArgs = {
+  data: CreateConfigInput
 }
 
-export type MutationCreateTvSeasonArgs = {
-  data: CreateSeasonInput
-  tvId: Scalars['ID']['input']
+export type MutationCreateEventArgs = {
+  data: CreateEventInput
 }
 
-export type MutationCreateTvSeriesArgs = {
-  data: TvInput
+export type MutationCreateEventJoinRequestArgs = {
+  where: EventUniqueInput
 }
 
-export type MutationCreateWatchListMovieArgs = {
-  data: WatchListMovieInput
+export type MutationCreateImportJobAdminArgs = {
+  data: ImportExportJobData
 }
 
-export type MutationDeleteCollectionArgs = {
-  id: Scalars['ID']['input']
+export type MutationCreateRoleArgs = {
+  data: CreateRoleInput
 }
 
-export type MutationDeleteEpisodeArgs = {
-  episodeId: Scalars['ID']['input']
+export type MutationCreateUiLabelArgs = {
+  data: CreateUiLabelInput
 }
 
-export type MutationDeleteFavoriteMovieArgs = {
-  id: Scalars['ID']['input']
+export type MutationCreateUserAdminArgs = {
+  data: CreateUserInput
 }
 
-export type MutationDeleteGenreArgs = {
-  id: Scalars['ID']['input']
+export type MutationDeleteConfigArgs = {
+  where: ConfigUniqueInput
 }
 
-export type MutationDeleteMovieArgs = {
-  id: Scalars['ID']['input']
+export type MutationDeleteEventArgs = {
+  where: DeleteEventUniqueInput
 }
 
-export type MutationDeleteMovieRatingArgs = {
-  id: Scalars['ID']['input']
+export type MutationDeleteNotificationArgs = {
+  where: DeleteNotificationUniqueInput
 }
 
-export type MutationDeletePersonArgs = {
-  id: Scalars['ID']['input']
+export type MutationDeleteRoleArgs = {
+  where: RoleUniqueInput
 }
 
-export type MutationDeleteProductionCompanyArgs = {
-  id: Scalars['ID']['input']
+export type MutationDeleteUiLabelArgs = {
+  where: UiLabelUniqueInput
 }
 
-export type MutationDeleteTvSeasonArgs = {
-  seasonId: Scalars['ID']['input']
+export type MutationDisableAdminUserAdminArgs = {
+  data: DisableUserData
+  where: UserWhereUniqueInput
 }
 
-export type MutationDeleteTvSeriesArgs = {
-  id: Scalars['ID']['input']
+export type MutationDisableUserArgs = {
+  data: DisableUserData
+  where: UserWhereUniqueInput
 }
 
-export type MutationDeleteWatchListMovieArgs = {
-  id: Scalars['ID']['input']
+export type MutationEmailOtpVerificationArgs = {
+  data: EmailOtpVerificationInput
 }
 
-export type MutationEmailPasswordForgotPasswordArgs = {
-  data: EmailPasswordForgotPasswordData
+export type MutationEmailVerificationAdminArgs = {
+  data: EmailVerificationAdminInput
 }
 
-export type MutationEmailPasswordLogInArgs = {
-  data: EmailPasswordLogInData
+export type MutationEmailVerificationUserArgs = {
+  data: EmailVerificationUserInput
 }
 
-export type MutationEmailPasswordResetPasswordArgs = {
-  data: EmailPasswordResetPasswordData
+export type MutationFirebaseLoginArgs = {
+  data: FirebaseLoginDataInput
 }
 
-export type MutationEmailPasswordSignUpArgs = {
-  data: EmailPasswordSignUpData
+export type MutationForgotPasswordArgs = {
+  data: ForgotPasswordInput
 }
 
-export type MutationEmailPasswordVerifyResetTokenArgs = {
-  data: EmailPasswordVerifyResetTokenData
+export type MutationForgotPasswordAdminArgs = {
+  data: ForgotPasswordInput
 }
 
-export type MutationForgetPasswordArgs = {
-  email: Scalars['String']['input']
+export type MutationLoginAdminUserArgs = {
+  data: LoginUserInput
 }
 
-export type MutationSendLoginOtpArgs = {
-  email: Scalars['String']['input']
+export type MutationLoginUserArgs = {
+  data: LoginUserInput
 }
 
-export type MutationUpdateCollectionArgs = {
-  data?: InputMaybe<CollectionDataToUpdate>
-  id: Scalars['ID']['input']
+export type MutationMobileOtpVerificationArgs = {
+  data: MobileOtpVerificationInput
 }
 
-export type MutationUpdateCurrentUserArgs = {
-  data: UpdateCurrentUserInput
-}
-
-export type MutationUpdateEpisodeArgs = {
-  data: UpdteEpisodeInput
-  episodeId: Scalars['ID']['input']
-}
-
-export type MutationUpdateGenreArgs = {
-  id: Scalars['ID']['input']
-  name?: InputMaybe<Scalars['String']['input']>
-}
-
-export type MutationUpdateMovieArgs = {
-  data?: InputMaybe<UpdateMovieInput>
-  id: Scalars['ID']['input']
-}
-
-export type MutationUpdatePersonArgs = {
-  data: UpdatePersonInput
-  id: Scalars['ID']['input']
-}
-
-export type MutationUpdateProductionCompanyArgs = {
-  data: DataToUpdate
-  id: Scalars['ID']['input']
-}
-
-export type MutationUpdateTvSeasonArgs = {
-  data: UpdteSeasonInput
-  seasonId: Scalars['ID']['input']
-}
-
-export type MutationUpdateTvSeriesArgs = {
-  data: TvUpdateInput
-  id: Scalars['ID']['input']
-}
-
-export type MutationVerifyLoginOtpArgs = {
-  data: VerifyLoginOtpInput
-}
-
-export type Person = {
-  adult?: Maybe<Scalars['Boolean']['output']>
-  alsoKnownAs?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  biography?: Maybe<Scalars['String']['output']>
-  birthday?: Maybe<Scalars['DateTime']['output']>
-  deathday?: Maybe<Scalars['DateTime']['output']>
-  gender?: Maybe<GenderType>
-  homePage?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  knownForDepartment?: Maybe<Scalars['String']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  placeOfBirth?: Maybe<Scalars['String']['output']>
-  popularity?: Maybe<Scalars['Float']['output']>
-  profilePath?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['String']['output']>
-}
-
-export enum PersonCategory {
-  Trending = 'TRENDING',
-  WhatsPopular = 'WHATS_POPULAR',
-}
-
-export type PersonInput = {
-  adult?: InputMaybe<Scalars['Boolean']['input']>
-  alsoKnownAs?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
-  biography?: InputMaybe<Scalars['String']['input']>
-  birthday?: InputMaybe<Scalars['DateTime']['input']>
-  deathday?: InputMaybe<Scalars['DateTime']['input']>
-  gender?: InputMaybe<GenderType>
-  homePage?: InputMaybe<Scalars['String']['input']>
-  knownForDepartment?: InputMaybe<Scalars['String']['input']>
-  name: Scalars['String']['input']
-  placeOfBirth?: InputMaybe<Scalars['String']['input']>
-  popularity?: InputMaybe<Scalars['Float']['input']>
-  profilePath?: InputMaybe<Scalars['String']['input']>
-  tmdbId?: InputMaybe<Scalars['String']['input']>
-}
-
-export type PersonResponse = {
-  data?: Maybe<Person>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type PersonsResponseList = {
-  count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Person>>>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type ProductionCompany = {
-  description?: Maybe<Scalars['String']['output']>
-  headquarters?: Maybe<Scalars['String']['output']>
-  homepage?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  logoPath?: Maybe<Scalars['String']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  originCountry?: Maybe<Scalars['String']['output']>
-  parentCompany?: Maybe<Scalars['String']['output']>
-}
-
-export type ProductionCompanyInput = {
-  description: Scalars['String']['input']
-  headquarters: Scalars['String']['input']
-  homepage: Scalars['String']['input']
-  id?: InputMaybe<Scalars['ID']['input']>
-  logoPath: Scalars['String']['input']
-  name: Scalars['String']['input']
-  originCountry: Scalars['String']['input']
-  parentCompany: Scalars['String']['input']
-}
-
-export type ProductionCompanyResponse = {
-  data: ProductionCompany
-  message: Scalars['String']['output']
-}
-
-export type Query = {
-  countries?: Maybe<CountriesResponse>
-  getCollection?: Maybe<GetCollectionResponse>
-  getCurrentUser?: Maybe<User>
-  getFavoriteMovies?: Maybe<Array<Maybe<Favorite>>>
-  getFavoriteTv?: Maybe<Array<Maybe<Favorite>>>
-  getMovieRatings?: Maybe<Array<Maybe<Rating>>>
-  getMoviesSignedPutUrl: SignedUrlType
-  getTvRatings?: Maybe<Array<Maybe<Rating>>>
-  getWatchListMovies?: Maybe<Array<Maybe<WatchList>>>
-  getWatchListTv?: Maybe<Array<Maybe<WatchList>>>
-  languages?: Maybe<LanguagesResponse>
-  listGenre?: Maybe<Array<Maybe<GenreData>>>
-  listMovieCredits: GetCastCrewResponse
-  listMovies?: Maybe<MovieSuccessResponseList>
-  listPersonMovieCredits?: Maybe<GetPersonMovieResponse>
-  listPersons?: Maybe<PersonsResponseList>
-  listProductionCompanies?: Maybe<ListProductionCompanyResponse>
-  listRecommended?: Maybe<RecommandedResponse>
-  listTvCredits: GetCastCrewResponse
-  listTvs?: Maybe<TvsResponseList>
-  movie?: Maybe<MovieResponse>
-  movies?: Maybe<MoviesResponseList>
-  person?: Maybe<PersonResponse>
-  /** CUSTOM AUTH */
-  refreshToken?: Maybe<RefreshTokenRes>
-  seasons?: Maybe<Tv>
-  tvSeasonDetails?: Maybe<Season>
-  tvSeriesDetails?: Maybe<Tv>
-  /** FIREBASE AUTH */
-  verifyAccount?: Maybe<VerifyAccountResponse>
-}
-
-export type QueryCountriesArgs = {
-  filter?: InputMaybe<CountriesFilter>
-}
-
-export type QueryGetCollectionArgs = {
-  id: Scalars['ID']['input']
-}
-
-export type QueryGetMoviesSignedPutUrlArgs = {
-  data: MoviesSignedPutUrlDataInput
-}
-
-export type QueryLanguagesArgs = {
-  filter?: InputMaybe<LanguagesFilter>
-}
-
-export type QueryListMovieCreditsArgs = {
-  filter?: InputMaybe<ListCreditMovieFilter>
-  id: Scalars['ID']['input']
-}
-
-export type QueryListMoviesArgs = {
-  filter?: InputMaybe<ListMoviesFilter>
-  sort?: InputMaybe<ListMoviesSort>
-}
-
-export type QueryListPersonMovieCreditsArgs = {
-  filter?: InputMaybe<ListCreditMovieFilter>
-  id: Scalars['ID']['input']
-}
-
-export type QueryListPersonsArgs = {
-  filter: ListPersonsFilter
-  sort: ListPersonsSort
-}
-
-export type QueryListRecommendedArgs = {
-  category?: InputMaybe<RecommendedCategry>
-}
-
-export type QueryListTvCreditsArgs = {
-  id: Scalars['ID']['input']
-}
-
-export type QueryListTvsArgs = {
-  filter: ListTvsFilter
-  sort: ListTvsSort
-}
-
-export type QueryMovieArgs = {
-  id: Scalars['ID']['input']
-}
-
-export type QueryMoviesArgs = {
-  filter: MoviesFilter
-  sort: ListMoviesSort
-}
-
-export type QueryPersonArgs = {
-  id: Scalars['ID']['input']
-}
-
-export type QueryRefreshTokenArgs = {
+export type MutationRefreshAdminTokenArgs = {
   data: RefreshTokenInput
 }
 
-export type QuerySeasonsArgs = {
-  id: Scalars['ID']['input']
+export type MutationRefreshTokenArgs = {
+  data: RefreshTokenInput
 }
 
-export type QueryTvSeasonDetailsArgs = {
-  id: Scalars['ID']['input']
-  seasonNumber?: InputMaybe<Scalars['Int']['input']>
+export type MutationRequestExportDataArgs = {
+  where: ExportRequestInput
 }
 
-export type QueryTvSeriesDetailsArgs = {
-  id: Scalars['ID']['input']
+export type MutationResendOtpVerificationEmailArgs = {
+  data: ResendOtpInput
 }
 
-export type Rating = {
-  accountId?: Maybe<Scalars['String']['output']>
-  movie?: Maybe<Movie>
-  rate?: Maybe<Scalars['Float']['output']>
-  reference?: Maybe<Reference>
-  referenceId?: Maybe<Scalars['String']['output']>
-  tv?: Maybe<Tv>
+export type MutationResendVerificationEmailAdminArgs = {
+  where: ResendVerificationEmailAdminWhereInput
 }
 
-export type RecommandedResponse = {
+export type MutationResendVerificationEmailUserArgs = {
+  where: ResendVerificationEmailUserWhereInput
+}
+
+export type MutationSendEventInvitationArgs = {
+  data?: InputMaybe<UserWhereUniqueInput>
+  where: EventUniqueInput
+}
+
+export type MutationSignUpArgs = {
+  data: SignUpInput
+}
+
+export type MutationSyncSearchIndexArgs = {
+  data: SyncSearchIndexInput
+}
+
+export type MutationUpdateAdminUserAdminArgs = {
+  data: UpdateUserAdminInput
+  where: UpdateUserUniqueInput
+}
+
+export type MutationUpdateConfigArgs = {
+  data: UpdateConfigInput
+  where: ConfigUniqueInput
+}
+
+export type MutationUpdateEventArgs = {
+  data: UpdateEventInput
+  where: EventUniqueInput
+}
+
+export type MutationUpdateEventJoinRequestArgs = {
+  data?: InputMaybe<UpdateEventJoinRequestInput>
+  where: EventUniqueInput
+}
+
+export type MutationUpdatePasswordArgs = {
+  data: UpdatePasswordInput
+}
+
+export type MutationUpdatePasswordAdminArgs = {
+  data: UpdatePasswordInput
+}
+
+export type MutationUpdateRoleArgs = {
+  data: UpdateRoleInput
+  where: RoleUniqueInput
+}
+
+export type MutationUpdateUiLabelArgs = {
+  data: UpdateUiLabelInput
+  where: UiLabelUniqueInput
+}
+
+export type MutationUpdateUserArgs = {
+  data: UpdateUserInput
+}
+
+export type MutationUpdateUserAdminArgs = {
+  data: UpdateUserInput
+  where: UpdateUserUniqueInput
+}
+
+export type MutationUpsertUserAdminPreferenceArgs = {
+  data: UpsertUserPreferenceInput
+}
+
+export type MutationUpsertUserPreferenceArgs = {
+  data: UpsertUserPreferenceInput
+}
+
+export type MutationVerifyDeleteUserAdminOtpArgs = {
+  data: VerifyDeleteUserOtpAdminData
+}
+
+export type MutationVerifyDeleteUserOtpArgs = {
+  data: VerifyDeleteUserOtpData
+}
+
+export type MutationVerifyEmailVerificationTokenArgs = {
+  data: VerifyEmailVerificationTokenInput
+}
+
+export type MutationVerifyEmailVerificationTokenAdminArgs = {
+  data: VerifyEmailVerificationTokenInput
+}
+
+export type MutationVerifyResetTokenArgs = {
+  data: VerifyResetTokenInput
+}
+
+export type MutationVerifyResetTokenAdminArgs = {
+  data: VerifyResetTokenInput
+}
+
+export type Notification = {
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  description?: Maybe<Scalars['String']['output']>
+  hasRead?: Maybe<Scalars['Boolean']['output']>
+  id?: Maybe<Scalars['ID']['output']>
+  receiverId?: Maybe<Scalars['ID']['output']>
+  refData?: Maybe<Scalars['JSON']['output']>
+  refType?: Maybe<Scalars['String']['output']>
+  senderId?: Maybe<Scalars['ID']['output']>
+  title?: Maybe<Scalars['String']['output']>
+  type?: Maybe<Scalars['String']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  url?: Maybe<Scalars['String']['output']>
+}
+
+export type NotificationFilterInput = {
+  hasRead?: InputMaybe<Scalars['Boolean']['input']>
+  limit?: InputMaybe<Scalars['Int']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+}
+
+export type NotificationPreferenceItem = {
+  email?: Maybe<Scalars['Boolean']['output']>
+  inApp?: Maybe<Scalars['Boolean']['output']>
+  key?: Maybe<Scalars['String']['output']>
+  push?: Maybe<Scalars['Boolean']['output']>
+  sms?: Maybe<Scalars['Boolean']['output']>
+}
+
+export type NotificationPreferenceItemInput = {
+  email: Scalars['Boolean']['input']
+  inApp: Scalars['Boolean']['input']
+  key: Scalars['String']['input']
+  push: Scalars['Boolean']['input']
+  sms: Scalars['Boolean']['input']
+}
+
+export type NotificationResponse = {
   count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Scalars['JSON']['output']>
+  data?: Maybe<Array<Maybe<Notification>>>
 }
 
-export enum RecommendedCategry {
-  Movie = 'MOVIE',
-  Tv = 'TV',
+export type NotificationSortInput = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn?: InputMaybe<NotificationSortOnEnum>
 }
 
-export enum Reference {
-  Movie = 'MOVIE',
-  Tv = 'TV',
+export enum NotificationSortOnEnum {
+  CreatedAt = 'createdAt',
+}
+
+export type PermissionInput = {
+  key?: InputMaybe<Scalars['String']['input']>
+  level?: InputMaybe<Scalars['String']['input']>
+}
+
+export type PublicConfigFilterInput = {
+  dataType?: InputMaybe<ConfigDataType>
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  limit?: InputMaybe<Scalars['Limit']['input']>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+}
+
+export type PublicConfigsResponse = {
+  count?: Maybe<Scalars['Int']['output']>
+  data?: Maybe<Array<Maybe<Config>>>
+}
+
+export type Query = {
+  admin?: Maybe<AdminUserResponse>
+  admins?: Maybe<AdminsResponse>
+  config?: Maybe<ConfigResponse>
+  configs?: Maybe<ConfigsResponse>
+  dynamicMessage?: Maybe<CommonMessageResponse>
+  event?: Maybe<EventResponse>
+  events?: Maybe<EventsResponse>
+  getImportUsersUploadSignedUrlAdmin?: Maybe<ImportSignedUrlResponse>
+  getJobDataAdmin?: Maybe<GetJobDataResponse>
+  getProfileImageUploadSignedUrl?: Maybe<SignedUrlResponse>
+  me?: Maybe<User>
+  notifications?: Maybe<NotificationResponse>
+  publicConfigs?: Maybe<PublicConfigsResponse>
+  role?: Maybe<Role>
+  rolePermissions?: Maybe<Array<Maybe<RolePermission>>>
+  roles?: Maybe<RolesRes>
+  uiLabel?: Maybe<UiLabel>
+  uiLabels?: Maybe<UiLabelsRes>
+  user?: Maybe<UserResponse>
+  userAdminPreference?: Maybe<UserPreference>
+  userKpiData?: Maybe<UserKpiData>
+  userPreference?: Maybe<UserPreference>
+  users?: Maybe<UsersResponse>
+}
+
+export type QueryAdminArgs = {
+  where: WhereAdminInput
+}
+
+export type QueryAdminsArgs = {
+  filter?: InputMaybe<AdminsFilterInput>
+  sort?: InputMaybe<Array<InputMaybe<AdminsSortInput>>>
+}
+
+export type QueryConfigArgs = {
+  where: ConfigUniqueInput
+}
+
+export type QueryConfigsArgs = {
+  filter?: InputMaybe<ConfigFilterInput>
+  sort?: InputMaybe<Array<InputMaybe<ConfigSortInput>>>
+}
+
+export type QueryDynamicMessageArgs = {
+  name?: InputMaybe<Scalars['String']['input']>
+}
+
+export type QueryEventArgs = {
+  where: EventUniqueInput
+}
+
+export type QueryEventsArgs = {
+  filter?: InputMaybe<EventFilters>
+  sort?: InputMaybe<Array<InputMaybe<EventSort>>>
+}
+
+export type QueryGetJobDataAdminArgs = {
+  filter: GetJobDataFilter
+  sort?: InputMaybe<Array<InputMaybe<GetJobDataSort>>>
+}
+
+export type QueryGetProfileImageUploadSignedUrlArgs = {
+  data: GetProfileImageUploadSignedUrlInput
+}
+
+export type QueryNotificationsArgs = {
+  filter?: InputMaybe<NotificationFilterInput>
+  sort?: InputMaybe<NotificationSortInput>
+}
+
+export type QueryPublicConfigsArgs = {
+  filter?: InputMaybe<PublicConfigFilterInput>
+  sort?: InputMaybe<Array<InputMaybe<ConfigSortInput>>>
+}
+
+export type QueryRoleArgs = {
+  where: RoleUniqueInput
+}
+
+export type QueryRolePermissionsArgs = {
+  filter: RolePermissionsFilterInput
+}
+
+export type QueryRolesArgs = {
+  filter: RolesFilters
+  sort?: InputMaybe<Array<RolesSort>>
+}
+
+export type QueryUiLabelArgs = {
+  where: UiLabelUniqueInput
+}
+
+export type QueryUiLabelsArgs = {
+  filter: UiLabelsFilters
+  sort?: InputMaybe<Array<UiLabelsSort>>
+}
+
+export type QueryUserArgs = {
+  where: WhereUserInput
+}
+
+export type QueryUserAdminPreferenceArgs = {
+  filter: UserAdminPreferenceFilterInput
+}
+
+export type QueryUserPreferenceArgs = {
+  filter: UserPreferenceFilterInput
+}
+
+export type QueryUsersArgs = {
+  filter?: InputMaybe<UserFilterInput>
+  sort?: InputMaybe<Array<InputMaybe<UsersSortInput>>>
 }
 
 export type RefreshTokenInput = {
   refreshToken: Scalars['String']['input']
 }
 
-export type RefreshTokenRes = {
-  token?: Maybe<Scalars['String']['output']>
+export type RefreshTokenResponse = {
+  accessToken?: Maybe<Scalars['String']['output']>
   user?: Maybe<User>
 }
 
-export type Season = {
-  airDate?: Maybe<Scalars['DateTime']['output']>
+export type ResendOtpInput = {
+  email: Scalars['String']['input']
+}
+
+export type ResendVerificationEmailAdminWhereInput = {
+  email: Scalars['String']['input']
+}
+
+export type ResendVerificationEmailUserWhereInput = {
+  email: Scalars['String']['input']
+}
+
+export type Role = {
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  description?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
+  key?: Maybe<Scalars['String']['output']>
   name?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  seasonEpisode?: Maybe<Array<Maybe<Episode>>>
-  seasonNumber?: Maybe<Scalars['Int']['output']>
-  tmdbId?: Maybe<Scalars['ID']['output']>
-  tvId?: Maybe<Scalars['ID']['output']>
+  permissions?: Maybe<Array<Maybe<Scalars['JSON']['output']>>>
+  type?: Maybe<Scalars['String']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
 }
 
-export type SeasonInput = {
-  airDate?: InputMaybe<Scalars['DateTime']['input']>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  name?: InputMaybe<Scalars['String']['input']>
-  overview?: InputMaybe<Scalars['String']['input']>
-  seasonEpisodes?: InputMaybe<Array<InputMaybe<EpisodeInput>>>
-  seasonId?: InputMaybe<Scalars['ID']['input']>
-  seasonNumber?: InputMaybe<Scalars['Int']['input']>
-  tmdbId?: InputMaybe<Scalars['ID']['input']>
+export type RolePermission = {
+  config?: Maybe<Scalars['JSON']['output']>
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  id?: Maybe<Scalars['ID']['output']>
+  key?: Maybe<Scalars['String']['output']>
+  name?: Maybe<Scalars['String']['output']>
+  type?: Maybe<Scalars['String']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
 }
 
-export type SendLoginOtpResponse = {
-  data?: Maybe<SendLoginOtpResponseData>
-  message?: Maybe<Scalars['String']['output']>
+export type RolePermissionsFilterInput = {
+  type: UserTypeEnum
 }
 
-export type SendLoginOtpResponseData = {
-  otp?: Maybe<Scalars['Int']['output']>
+export type RoleUniqueInput = {
+  id: Scalars['ID']['input']
 }
 
-export type SignedUrlType = {
+export type RolesFilters = {
+  limit?: InputMaybe<Scalars['Limit']['input']>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+  type: UserTypeEnum
+}
+
+export type RolesRes = {
+  count?: Maybe<Scalars['Int']['output']>
+  data?: Maybe<Array<Maybe<Role>>>
+}
+
+export type RolesSort = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn: RolesSortField
+}
+
+export enum RolesSortField {
+  CreatedAt = 'createdAt',
+  Name = 'name',
+}
+
+export type SignUpInput = {
+  address1?: InputMaybe<Scalars['String']['input']>
+  address2?: InputMaybe<Scalars['String']['input']>
+  city?: InputMaybe<Scalars['String']['input']>
+  country?: InputMaybe<Scalars['String']['input']>
+  email: Scalars['String']['input']
+  firstName?: InputMaybe<Scalars['String']['input']>
+  lastName?: InputMaybe<Scalars['String']['input']>
+  mobileNo?: InputMaybe<Scalars['String']['input']>
+  password: Scalars['String']['input']
+  state?: InputMaybe<Scalars['String']['input']>
+  timezone?: InputMaybe<Scalars['String']['input']>
+  zipcode?: InputMaybe<Scalars['String']['input']>
+}
+
+export type SignedUrlResponse = {
   key?: Maybe<Scalars['String']['output']>
   signedUrl?: Maybe<Scalars['String']['output']>
 }
@@ -1028,440 +1015,367 @@ export enum SortOrder {
   Desc = 'DESC',
 }
 
-export type Tv = {
-  castAndCrew?: Maybe<Array<Maybe<CastAndCrew>>>
+export type SyncSearchIndexInput = {
+  fields?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  ids?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  index: Scalars['String']['input']
+  maxLimit?: InputMaybe<Scalars['Int']['input']>
+  reSyncIndex?: InputMaybe<Scalars['Boolean']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+}
+
+export type SyncSearchIndexResponse = {
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type UiLabel = {
   createdAt?: Maybe<Scalars['DateTime']['output']>
-  episodeRunTime?: Maybe<Scalars['Float']['output']>
-  firstAirDate?: Maybe<Scalars['DateTime']['output']>
-  genres?: Maybe<Array<Maybe<Genre>>>
+  description?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
-  inProduction?: Maybe<Scalars['Boolean']['output']>
-  languages?: Maybe<Array<Maybe<Language>>>
-  lastAirDate?: Maybe<Scalars['DateTime']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  numberOfEpisodes?: Maybe<Scalars['Int']['output']>
-  numberOfSeasons?: Maybe<Scalars['Int']['output']>
-  originCountry?: Maybe<Array<Maybe<Scalars['String']['output']>>>
-  originalName?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  popularity?: Maybe<Scalars['Float']['output']>
-  seasonCount?: Maybe<Scalars['Int']['output']>
-  status?: Maybe<Scalars['String']['output']>
-  tagline?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['ID']['output']>
-  tvSeason?: Maybe<Array<Maybe<Season>>>
+  key?: Maybe<Scalars['String']['output']>
+  labelType?: Maybe<UiLabelType>
+  languageCode?: Maybe<Scalars['String']['output']>
+  referenceImageId?: Maybe<Scalars['String']['output']>
   type?: Maybe<Scalars['String']['output']>
-  voteAverage?: Maybe<Scalars['Float']['output']>
-  voteCount?: Maybe<Scalars['Int']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  value?: Maybe<Scalars['String']['output']>
 }
 
-export type TvInput = {
-  companies?: InputMaybe<Array<InputMaybe<ProductionCompanyInput>>>
-  countryIds?: InputMaybe<Array<Scalars['String']['input']>>
-  createdAt?: InputMaybe<Scalars['DateTime']['input']>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  episodeRunTime: Scalars['Float']['input']
-  firstAirDate: Scalars['DateTime']['input']
-  genres?: InputMaybe<Array<InputMaybe<GenreInput>>>
-  inProduction: Scalars['Boolean']['input']
-  languageIds?: InputMaybe<Array<Scalars['String']['input']>>
-  lastAirDate: Scalars['DateTime']['input']
-  name: Scalars['String']['input']
-  numberOfEpisodes: Scalars['Int']['input']
-  numberOfSeasons: Scalars['Int']['input']
-  originCountry: Array<InputMaybe<Scalars['String']['input']>>
-  originalName: Scalars['String']['input']
-  overview?: InputMaybe<Scalars['String']['input']>
-  popularity?: InputMaybe<Scalars['Float']['input']>
-  seasons?: InputMaybe<Array<InputMaybe<SeasonInput>>>
-  status?: InputMaybe<Scalars['String']['input']>
-  tagline?: InputMaybe<Scalars['String']['input']>
-  tmdbId?: InputMaybe<Scalars['ID']['input']>
-  type?: InputMaybe<Scalars['String']['input']>
-  voteAverage?: InputMaybe<Scalars['Float']['input']>
-  voteCount?: InputMaybe<Scalars['Int']['input']>
+export enum UiLabelType {
+  Message = 'MESSAGE',
+  Ui = 'UI',
 }
 
-export enum TvSeriesCategory {
-  AiringToday = 'AIRING_TODAY',
-  TopRated = 'TOP_RATED',
-  Trending = 'TRENDING',
-  WhatsPopular = 'WHATS_POPULAR',
+export type UiLabelUniqueInput = {
+  id: Scalars['ID']['input']
 }
 
-export type TvUpdateInput = {
-  companies?: InputMaybe<Array<InputMaybe<ProductionCompanyInput>>>
-  countryIds?: InputMaybe<Array<Scalars['String']['input']>>
-  createdAt?: InputMaybe<Scalars['DateTime']['input']>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  episodeRunTime?: InputMaybe<Scalars['Float']['input']>
-  firstAirDate?: InputMaybe<Scalars['DateTime']['input']>
-  genres?: InputMaybe<Array<InputMaybe<GenreInput>>>
-  inProduction?: InputMaybe<Scalars['Boolean']['input']>
-  languageIds?: InputMaybe<Array<Scalars['String']['input']>>
-  lastAirDate?: InputMaybe<Scalars['DateTime']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  numberOfEpisodes?: InputMaybe<Scalars['Int']['input']>
-  numberOfSeasons?: InputMaybe<Scalars['Int']['input']>
-  originCountry?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
-  originalName: Scalars['String']['input']
-  overview?: InputMaybe<Scalars['String']['input']>
-  popularity?: InputMaybe<Scalars['Float']['input']>
-  seasons?: InputMaybe<Array<InputMaybe<SeasonInput>>>
-  status?: InputMaybe<Scalars['String']['input']>
-  tagline?: InputMaybe<Scalars['String']['input']>
-  type?: InputMaybe<Scalars['String']['input']>
-  voteAverage?: InputMaybe<Scalars['Float']['input']>
-  voteCount?: InputMaybe<Scalars['Int']['input']>
+export type UiLabelsFilters = {
+  limit?: InputMaybe<Scalars['Limit']['input']>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
 }
 
-export type TvsResponseList = {
+export type UiLabelsRes = {
   count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Tv>>>
-  message?: Maybe<Scalars['String']['output']>
+  data?: Maybe<Array<Maybe<UiLabel>>>
 }
 
-export type UpdateAccountResponse = {
-  link?: Maybe<Scalars['String']['output']>
-  message?: Maybe<Scalars['String']['output']>
+export type UiLabelsSort = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn: UiLabelsSortField
 }
 
-export type UpdateCurrentUserInput = {
-  email?: InputMaybe<Scalars['String']['input']>
+export enum UiLabelsSortField {
+  CreatedAt = 'createdAt',
+  Key = 'key',
+}
+
+export type UpdateAdminProfileInput = {
   firstName?: InputMaybe<Scalars['String']['input']>
   lastName?: InputMaybe<Scalars['String']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
+  mobileNo?: InputMaybe<Scalars['String']['input']>
   profileImage?: InputMaybe<Scalars['String']['input']>
 }
 
-export type UpdateCurrentUserResponse = {
+export type UpdateConfigInput = {
+  dataType?: InputMaybe<ConfigDataType>
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  key?: InputMaybe<Scalars['String']['input']>
+  type?: InputMaybe<ConfigTypeEnum>
+  value?: InputMaybe<Scalars['String']['input']>
+}
+
+export type UpdateConfigResponse = {
+  data?: Maybe<Config>
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type UpdateEventInput = {
+  description?: InputMaybe<Scalars['String']['input']>
+  eventDate?: InputMaybe<Scalars['DateTime']['input']>
+  title?: InputMaybe<Scalars['String']['input']>
+}
+
+export type UpdateEventJoinRequestInput = {
+  status?: InputMaybe<EventJoinRequestStatus>
+}
+
+export type UpdatePasswordInput = {
+  password: Scalars['String']['input']
+  token: Scalars['String']['input']
+  uid: Scalars['ID']['input']
+}
+
+export type UpdateRoleInput = {
+  description?: InputMaybe<Scalars['String']['input']>
+  name: Scalars['String']['input']
+  permissions: Array<PermissionInput>
+}
+
+export type UpdateRoleResponse = {
+  data?: Maybe<Role>
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type UpdateUiLabelInput = {
+  description?: InputMaybe<Scalars['String']['input']>
+  referenceImageId?: InputMaybe<Scalars['String']['input']>
+  value?: InputMaybe<Scalars['String']['input']>
+}
+
+export type UpdateUiLabelResponse = {
+  data?: Maybe<UiLabel>
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type UpdateUserAdminInput = {
+  firstName?: InputMaybe<Scalars['String']['input']>
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  lastName?: InputMaybe<Scalars['String']['input']>
+  profileImage?: InputMaybe<Scalars['String']['input']>
+  roles?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+}
+
+export type UpdateUserAdminResponse = {
+  message?: Maybe<Scalars['String']['output']>
+}
+
+export type UpdateUserInput = {
+  address1?: InputMaybe<Scalars['String']['input']>
+  address2?: InputMaybe<Scalars['String']['input']>
+  city?: InputMaybe<Scalars['String']['input']>
+  country?: InputMaybe<Scalars['String']['input']>
+  firstName?: InputMaybe<Scalars['String']['input']>
+  lastName?: InputMaybe<Scalars['String']['input']>
+  mobileNo?: InputMaybe<Scalars['String']['input']>
+  profileImage?: InputMaybe<Scalars['String']['input']>
+  roles?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  state?: InputMaybe<Scalars['String']['input']>
+  zipcode?: InputMaybe<Scalars['String']['input']>
+}
+
+export type UpdateUserResponse = {
   data?: Maybe<User>
   message?: Maybe<Scalars['String']['output']>
 }
 
-export type UpdateDeleteCollectionResponse = {
-  message: Scalars['String']['output']
+export type UpdateUserUniqueInput = {
+  id: Scalars['ID']['input']
 }
 
-export type UpdateMovieInput = {
-  adult: Scalars['Boolean']['input']
-  budget: Scalars['Int']['input']
-  collections?: InputMaybe<Array<InputMaybe<CollectionInputData>>>
-  companies?: InputMaybe<Array<InputMaybe<ProductionCompanyInput>>>
-  countryIds?: InputMaybe<Array<Scalars['String']['input']>>
-  credits?: InputMaybe<Array<InputMaybe<CreditInput>>>
-  genres?: InputMaybe<Array<InputMaybe<GenreInput>>>
-  imageUrl?: InputMaybe<Scalars['String']['input']>
-  languageIds?: InputMaybe<Array<Scalars['String']['input']>>
-  originalLanguage: Scalars['String']['input']
-  originalTitle: Scalars['String']['input']
-  overview: Scalars['String']['input']
-  releaseDate: Scalars['Date']['input']
-  revenue: Scalars['Int']['input']
-  runtime: Scalars['Int']['input']
-  status: Scalars['String']['input']
-  tagline: Scalars['String']['input']
-  title: Scalars['String']['input']
+export type UpsertUserPreferenceInput = {
+  type: UserPreferenceType
+  value: Array<NotificationPreferenceItemInput>
 }
 
-export type UpdatePersonInput = {
-  adult?: InputMaybe<Scalars['Boolean']['input']>
-  alsoKnownAs?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
-  biography?: InputMaybe<Scalars['String']['input']>
-  birthday?: InputMaybe<Scalars['DateTime']['input']>
-  deathday?: InputMaybe<Scalars['DateTime']['input']>
-  gender?: InputMaybe<GenderType>
-  homePage?: InputMaybe<Scalars['String']['input']>
-  knownForDepartment?: InputMaybe<Scalars['String']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  placeOfBirth?: InputMaybe<Scalars['String']['input']>
-  popularity?: InputMaybe<Scalars['Float']['input']>
-  profilePath?: InputMaybe<Scalars['String']['input']>
-  tmdbId?: InputMaybe<Scalars['String']['input']>
-}
-
-export type UpdateTvEpisodeResponse = {
-  data?: Maybe<Episode>
+export type UpsertUserPreferenceResponse = {
+  data?: Maybe<UserPreference>
   message?: Maybe<Scalars['String']['output']>
-}
-
-export type UpdateTvSeasonResponse = {
-  data?: Maybe<Season>
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type UpdteEpisodeInput = {
-  airDate?: InputMaybe<Scalars['DateTime']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  overview?: InputMaybe<Scalars['String']['input']>
-  seasonNumber?: InputMaybe<Scalars['Int']['input']>
-}
-
-export type UpdteSeasonInput = {
-  airDate?: InputMaybe<Scalars['DateTime']['input']>
-  name?: InputMaybe<Scalars['String']['input']>
-  overview?: InputMaybe<Scalars['String']['input']>
-  seasonNumber?: InputMaybe<Scalars['Int']['input']>
 }
 
 export type User = {
+  address1?: Maybe<Scalars['String']['output']>
+  address2?: Maybe<Scalars['String']['output']>
+  city?: Maybe<Scalars['String']['output']>
+  country?: Maybe<Scalars['String']['output']>
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  disabledAt?: Maybe<Scalars['DateTime']['output']>
+  disabledBy?: Maybe<Scalars['ID']['output']>
   email?: Maybe<Scalars['String']['output']>
   firstName?: Maybe<Scalars['String']['output']>
   id?: Maybe<Scalars['ID']['output']>
+  lastActiveOn?: Maybe<Scalars['DateTime']['output']>
   lastName?: Maybe<Scalars['String']['output']>
-  name?: Maybe<Scalars['String']['output']>
+  mobileNo?: Maybe<Scalars['String']['output']>
   profileImage?: Maybe<Scalars['String']['output']>
+  roles?: Maybe<Array<Maybe<Scalars['String']['output']>>>
+  state?: Maybe<Scalars['String']['output']>
+  unReadCount?: Maybe<Scalars['Int']['output']>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  zipcode?: Maybe<Scalars['String']['output']>
 }
 
-export type VerifyAccountResponse = {
-  token?: Maybe<Scalars['String']['output']>
+export type UserAdminPreferenceFilterInput = {
+  type: UserPreferenceType
 }
 
-export type VerifyLoginOtpData = {
-  refreshToken?: Maybe<Scalars['String']['output']>
-  token?: Maybe<Scalars['String']['output']>
+export type UserFilterInput = {
+  isActive?: InputMaybe<Scalars['Boolean']['input']>
+  limit?: InputMaybe<Scalars['Int']['input']>
+  roles?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
+  search?: InputMaybe<Scalars['String']['input']>
+  skip?: InputMaybe<Scalars['Int']['input']>
+}
+
+export type UserKpiData = {
+  activeUsers?: Maybe<Scalars['Int']['output']>
+  deactivatedUsers?: Maybe<Scalars['Int']['output']>
+  idleUsers?: Maybe<Scalars['Int']['output']>
+  totalUsers?: Maybe<Scalars['Int']['output']>
+}
+
+export type UserPreference = {
+  createdAt?: Maybe<Scalars['DateTime']['output']>
+  id?: Maybe<Scalars['ID']['output']>
+  type?: Maybe<UserPreferenceType>
+  updatedAt?: Maybe<Scalars['DateTime']['output']>
+  userId?: Maybe<Scalars['ID']['output']>
+  userType?: Maybe<UserTypeEnum>
+  value?: Maybe<Array<Maybe<NotificationPreferenceItem>>>
+}
+
+export type UserPreferenceFilterInput = {
+  type: UserPreferenceType
+}
+
+export enum UserPreferenceType {
+  Notification = 'NOTIFICATION',
+}
+
+export type UserResponse = {
+  message?: Maybe<Scalars['String']['output']>
   user?: Maybe<User>
 }
 
-export type VerifyLoginOtpInput = {
-  email: Scalars['String']['input']
-  otp: Scalars['Int']['input']
+export enum UserTypeEnum {
+  Admin = 'ADMIN',
+  User = 'USER',
 }
 
-export type VerifyLoginOtpResponse = {
-  data?: Maybe<VerifyLoginOtpData>
-  message?: Maybe<Scalars['String']['output']>
+export type UserWhereUniqueInput = {
+  id: Scalars['ID']['input']
 }
 
-export type Video = {
-  countryCode?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  languageCode?: Maybe<Scalars['String']['output']>
-  mediaId?: Maybe<Scalars['ID']['output']>
-  mediaType?: Maybe<MediaType>
-  official?: Maybe<Scalars['Boolean']['output']>
-  publishedAt?: Maybe<Scalars['DateTime']['output']>
-  site?: Maybe<Scalars['String']['output']>
-  size?: Maybe<Scalars['Int']['output']>
-}
-
-export type WatchList = {
-  accountId?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  movie?: Maybe<Movie>
-  reference?: Maybe<Reference>
-  referenceId?: Maybe<Scalars['String']['output']>
-  tv?: Maybe<Tv>
-}
-
-export type CollectionData = {
-  backdropPath?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  name?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  posterPath?: Maybe<Scalars['String']['output']>
-  tmdbId?: Maybe<Scalars['Int']['output']>
-}
-
-export type CollectionDataToUpdate = {
-  backdropData?: InputMaybe<ImageUpdateData>
-  moviesToAdd?: InputMaybe<Array<Scalars['ID']['input']>>
-  moviesToRemove?: InputMaybe<Array<Scalars['ID']['input']>>
-  name?: InputMaybe<Scalars['String']['input']>
-  overview?: InputMaybe<Scalars['String']['input']>
-  posterData?: InputMaybe<ImageUpdateData>
-}
-
-export type CollectionInputData = {
-  backdropData?: InputMaybe<ImageData>
-  id?: InputMaybe<Scalars['ID']['input']>
-  name: Scalars['String']['input']
-  overview: Scalars['String']['input']
-  posterData?: InputMaybe<ImageData>
-  tmdbId: Scalars['Int']['input']
-}
-
-export type DeleteFavoriteMovieResponse = {
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type DeleteMovieRatingResponse = {
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type DeletePersonResponse = {
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type DeleteWatchListMovieResponse = {
-  message?: Maybe<Scalars['String']['output']>
-}
-
-export type FavoriteMovieInput = {
-  reference?: InputMaybe<Reference>
-  referenceId?: InputMaybe<Scalars['String']['input']>
-}
-
-export type FavoriteMovieResponse = {
-  favorite?: Maybe<Array<Maybe<Favorite>>>
-  message: Scalars['String']['output']
-}
-
-export type GenreData = {
-  id?: Maybe<Scalars['ID']['output']>
-  name?: Maybe<Scalars['String']['output']>
-}
-
-export type GetCastCrewResponse = {
+export type UsersResponse = {
   count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Credits>>>
+  data?: Maybe<Array<Maybe<User>>>
 }
 
-export type GetPersonMovieResponse = {
-  count?: Maybe<Scalars['Int']['output']>
-  data?: Maybe<Array<Maybe<Movie>>>
+export type UsersSortInput = {
+  sortBy?: InputMaybe<SortOrder>
+  sortOn?: InputMaybe<UsersSortOnEnum>
 }
 
-export type ImageData = {
-  aspectRatio: Scalars['Float']['input']
-  filePath: Scalars['String']['input']
-  height: Scalars['Int']['input']
+export enum UsersSortOnEnum {
+  CreatedAt = 'createdAt',
+  Email = 'email',
+  FirstName = 'firstName',
+}
+
+export type ValuesData = {
   languageCode: Scalars['String']['input']
-  width: Scalars['Int']['input']
+  value: Scalars['String']['input']
 }
 
-export type ImageUpdateData = {
-  aspectRatio?: InputMaybe<Scalars['Float']['input']>
-  filePath?: InputMaybe<Scalars['String']['input']>
-  height?: InputMaybe<Scalars['Int']['input']>
-  languageCode?: InputMaybe<Scalars['String']['input']>
-  width?: InputMaybe<Scalars['Int']['input']>
+export type VerifyDeleteUserOtpAdminData = {
+  otp?: InputMaybe<Scalars['String']['input']>
 }
 
-export type MovieData = {
-  adult?: Maybe<Scalars['Boolean']['output']>
-  backdropPath?: Maybe<Array<Maybe<Scalars['ID']['output']>>>
-  budget?: Maybe<Scalars['Int']['output']>
-  genreIds?: Maybe<Array<Maybe<Scalars['ID']['output']>>>
-  homePage?: Maybe<Scalars['String']['output']>
-  id?: Maybe<Scalars['ID']['output']>
-  originalLanguage?: Maybe<Scalars['String']['output']>
-  originalTitle?: Maybe<Scalars['String']['output']>
-  overview?: Maybe<Scalars['String']['output']>
-  popularity?: Maybe<Scalars['Float']['output']>
-  posterPath?: Maybe<Array<Maybe<Scalars['ID']['output']>>>
-  releaseDate?: Maybe<Scalars['String']['output']>
-  revenue?: Maybe<Scalars['Int']['output']>
-  runtime?: Maybe<Scalars['Int']['output']>
-  status?: Maybe<Scalars['String']['output']>
-  tagline?: Maybe<Scalars['String']['output']>
-  title?: Maybe<Scalars['String']['output']>
-  video?: Maybe<Scalars['Boolean']['output']>
-  voteAverage?: Maybe<Scalars['Float']['output']>
-  voteCount?: Maybe<Scalars['Int']['output']>
+export type VerifyDeleteUserOtpData = {
+  otp?: InputMaybe<Scalars['String']['input']>
 }
 
-export type MovieRatingResponse = {
-  message: Scalars['String']['output']
-  rating?: Maybe<Rating>
+export type VerifyEmailVerificationTokenInput = {
+  token: Scalars['String']['input']
+  uid: Scalars['ID']['input']
 }
 
-export type WatchListMovieInput = {
-  reference?: InputMaybe<Reference>
-  referenceId?: InputMaybe<Scalars['String']['input']>
+export type VerifyResetTokenInput = {
+  token: Scalars['String']['input']
+  uid: Scalars['ID']['input']
 }
 
-export type WatchListMovieResponse = {
-  message: Scalars['String']['output']
-  watchList?: Maybe<WatchList>
+export type WhereAdminInput = {
+  id: Scalars['ID']['input']
+}
+
+export type WhereUserInput = {
+  id: Scalars['ID']['input']
 }
 
 export type UserFragmentFragment = {
   id?: string | null
   firstName?: string | null
-  email?: string | null
   lastName?: string | null
-  name?: string | null
+  email?: string | null
   profileImage?: string | null
 }
 
-export type EmailPasswordLogInMutationVariables = Exact<{
-  data: EmailPasswordLogInData
+export type LoginAdminUserMutationVariables = Exact<{
+  data: LoginUserInput
 }>
 
-export type EmailPasswordLogInMutation = {
-  emailPasswordLogIn?: {
-    data?: {
-      token?: string | null
-      refreshToken?: string | null
-      user?: UserFragmentFragment | null
-    } | null
+export type LoginAdminUserMutation = {
+  loginAdminUser?: {
+    message?: string | null
+    accessToken?: string | null
+    refreshToken?: string | null
+    data?: UserFragmentFragment | null
   } | null
 }
 
-export type LogoutMutationVariables = Exact<{ [key: string]: never }>
+export type LogoutAdminUserMutationVariables = Exact<{ [key: string]: never }>
 
-export type LogoutMutation = { logout?: { message?: string | null } | null }
-
-export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never }>
-
-export type GetCurrentUserQuery = {
-  getCurrentUser?: UserFragmentFragment | null
+export type LogoutAdminUserMutation = {
+  logoutAdminUser?: { message?: string | null } | null
 }
 
-export type RefreshTokenQueryVariables = Exact<{
+export type RefreshTokenMutationVariables = Exact<{
   data: RefreshTokenInput
 }>
 
-export type RefreshTokenQuery = {
-  refreshToken?: { token?: string | null } | null
+export type RefreshTokenMutation = {
+  refreshToken?: { accessToken?: string | null } | null
 }
+
+export type MeQueryVariables = Exact<{ [key: string]: never }>
+
+export type MeQuery = { me?: UserFragmentFragment | null }
 
 export const UserFragmentFragmentDoc = gql`
   fragment UserFragment on User {
     id
     firstName
-    email
     lastName
-    name
+    email
     profileImage
   }
 `
-export const EmailPasswordLogInDocument = gql`
-  mutation EmailPasswordLogIn($data: EmailPasswordLogInData!) {
-    emailPasswordLogIn(data: $data) {
+export const LoginAdminUserDocument = gql`
+  mutation LoginAdminUser($data: LoginUserInput!) {
+    loginAdminUser(data: $data) {
       data {
-        token
-        refreshToken
-        user {
-          ...UserFragment
-        }
+        ...UserFragment
       }
+      message
+      accessToken
+      refreshToken
     }
   }
   ${UserFragmentFragmentDoc}
 `
-export const LogoutDocument = gql`
-  mutation Logout {
-    logout {
+export const LogoutAdminUserDocument = gql`
+  mutation LogoutAdminUser {
+    logoutAdminUser {
       message
     }
   }
 `
-export const GetCurrentUserDocument = gql`
-  query GetCurrentUser {
-    getCurrentUser {
+export const RefreshTokenDocument = gql`
+  mutation RefreshToken($data: RefreshTokenInput!) {
+    refreshToken(data: $data) {
+      accessToken
+    }
+  }
+`
+export const MeDocument = gql`
+  query Me {
+    me {
       ...UserFragment
     }
   }
   ${UserFragmentFragmentDoc}
-`
-export const RefreshTokenDocument = gql`
-  query RefreshToken($data: RefreshTokenInput!) {
-    refreshToken(data: $data) {
-      token
-    }
-  }
 `
 
 export type SdkFunctionWrapper = <T>(
@@ -1483,74 +1397,74 @@ export function getSdk(
   withWrapper: SdkFunctionWrapper = defaultWrapper,
 ) {
   return {
-    EmailPasswordLogIn(
-      variables: EmailPasswordLogInMutationVariables,
+    LoginAdminUser(
+      variables: LoginAdminUserMutationVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
       signal?: RequestInit['signal'],
-    ): Promise<EmailPasswordLogInMutation> {
+    ): Promise<LoginAdminUserMutation> {
       return withWrapper(
         wrappedRequestHeaders =>
-          client.request<EmailPasswordLogInMutation>({
-            document: EmailPasswordLogInDocument,
+          client.request<LoginAdminUserMutation>({
+            document: LoginAdminUserDocument,
             variables,
             requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
             signal,
           }),
-        'EmailPasswordLogIn',
+        'LoginAdminUser',
         'mutation',
         variables,
       )
     },
-    Logout(
-      variables?: LogoutMutationVariables,
+    LogoutAdminUser(
+      variables?: LogoutAdminUserMutationVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
       signal?: RequestInit['signal'],
-    ): Promise<LogoutMutation> {
+    ): Promise<LogoutAdminUserMutation> {
       return withWrapper(
         wrappedRequestHeaders =>
-          client.request<LogoutMutation>({
-            document: LogoutDocument,
+          client.request<LogoutAdminUserMutation>({
+            document: LogoutAdminUserDocument,
             variables,
             requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
             signal,
           }),
-        'Logout',
+        'LogoutAdminUser',
         'mutation',
-        variables,
-      )
-    },
-    GetCurrentUser(
-      variables?: GetCurrentUserQueryVariables,
-      requestHeaders?: GraphQLClientRequestHeaders,
-      signal?: RequestInit['signal'],
-    ): Promise<GetCurrentUserQuery> {
-      return withWrapper(
-        wrappedRequestHeaders =>
-          client.request<GetCurrentUserQuery>({
-            document: GetCurrentUserDocument,
-            variables,
-            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
-            signal,
-          }),
-        'GetCurrentUser',
-        'query',
         variables,
       )
     },
     RefreshToken(
-      variables: RefreshTokenQueryVariables,
+      variables: RefreshTokenMutationVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
       signal?: RequestInit['signal'],
-    ): Promise<RefreshTokenQuery> {
+    ): Promise<RefreshTokenMutation> {
       return withWrapper(
         wrappedRequestHeaders =>
-          client.request<RefreshTokenQuery>({
+          client.request<RefreshTokenMutation>({
             document: RefreshTokenDocument,
             variables,
             requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
             signal,
           }),
         'RefreshToken',
+        'mutation',
+        variables,
+      )
+    },
+    Me(
+      variables?: MeQueryVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<MeQuery> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<MeQuery>({
+            document: MeDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'Me',
         'query',
         variables,
       )

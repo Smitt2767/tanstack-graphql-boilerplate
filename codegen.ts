@@ -5,7 +5,14 @@ import { config } from 'dotenv'
 config({ path: '.env' })
 
 export default {
-  schema: process.env.VITE_GRAPHQL_SERVER_URL,
+  schema: {
+    [process.env.VITE_GRAPHQL_SERVER_URL!]: {
+      headers: {
+        'x-introspection-restriction-secret':
+          process.env.VITE_GRAPHQL_SERVER_INTROSPECTION_RESTRICTION_SECRET!,
+      },
+    },
+  },
   documents: ['src/graphql/**/*.ts', 'src/modules/**/graphql/**/*.ts'],
   generates: {
     'src/types/__generated__/graphql.ts': {

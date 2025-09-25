@@ -4,9 +4,8 @@ export const USER_FRAGMENT = gql`
   fragment UserFragment on User {
     id
     firstName
-    email
     lastName
-    name
+    email
     profileImage
   }
 `

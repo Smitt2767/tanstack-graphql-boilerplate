@@ -5,7 +5,7 @@ import { api } from '@/lib/graphql'
 export default function useLogoutMutation() {
   return useMutation({
     mutationFn() {
-      return api.Logout()
+      return api.LogoutAdminUser()
     },
   })
 }

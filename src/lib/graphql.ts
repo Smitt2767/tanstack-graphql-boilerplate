@@ -28,8 +28,8 @@ const refreshToken = () => {
         },
       })
 
-      if (!refreshToken?.token) throw new Error('Invalid token')
-      Storage.set('accessToken', refreshToken.token)
+      if (!refreshToken?.accessToken) throw new Error('Invalid token')
+      Storage.set('accessToken', refreshToken.accessToken)
     } finally {
       refreshTokenPromise = null
     }

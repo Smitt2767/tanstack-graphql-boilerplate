@@ -54,16 +54,14 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         const accessToken = Storage.get('accessToken', z.string())
         if (!accessToken) throw new Error()
 
-        const { getCurrentUser } = await queryClient.fetchQuery(
-          currentUserQueryOptions,
-        )
+        const { me } = await queryClient.fetchQuery(currentUserQueryOptions)
 
-        if (!getCurrentUser) throw new Error()
+        if (!me) throw new Error()
 
         setState(prev => ({
           ...prev,
           status: 'authenticated',
-          user: getCurrentUser,
+          user: me,
         }))
       } catch {
         Storage.remove('accessToken')
@@ -76,11 +74,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const login: AuthContext['login'] = useCallback(
     async data => {
       try {
-        const { emailPasswordLogIn } = await loginMutation.mutateAsync(data)
+        const { loginAdminUser } = await loginMutation.mutateAsync(data)
 
-        const user = emailPasswordLogIn?.data?.user
-        const token = emailPasswordLogIn?.data?.token
-        const refreshToken = emailPasswordLogIn?.data?.refreshToken
+        const user = loginAdminUser?.data
+        const token = loginAdminUser?.accessToken
+        const refreshToken = loginAdminUser?.refreshToken
 
         if (!user || !token || !refreshToken) throw new Error()
 

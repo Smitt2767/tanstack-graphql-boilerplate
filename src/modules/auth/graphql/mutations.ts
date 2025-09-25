@@ -4,23 +4,30 @@ import { USER_FRAGMENT } from './fragments'
 
 export const LOGIN = gql`
   ${USER_FRAGMENT}
-  mutation EmailPasswordLogIn($data: EmailPasswordLogInData!) {
-    emailPasswordLogIn(data: $data) {
+  mutation LoginAdminUser($data: LoginUserInput!) {
+    loginAdminUser(data: $data) {
       data {
-        token
-        refreshToken
-        user {
-          ...UserFragment
-        }
+        ...UserFragment
       }
+      message
+      accessToken
+      refreshToken
     }
   }
 `
 
 export const LOGOUT = gql`
-  mutation Logout {
-    logout {
+  mutation LogoutAdminUser {
+    logoutAdminUser {
       message
+    }
+  }
+`
+
+export const REFRESH_TOKEN = gql`
+  mutation RefreshToken($data: RefreshTokenInput!) {
+    refreshToken(data: $data) {
+      accessToken
     }
   }
 `

@@ -5,7 +5,7 @@ import { api } from '@/lib/graphql'
 export const currentUserQueryOptions = queryOptions({
   queryKey: ['current-user'],
   queryFn() {
-    return api.GetCurrentUser()
+    return api.Me()
   },
 })
 
