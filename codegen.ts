@@ -28,6 +28,7 @@ export default {
         exportFragmentSpreadSubTypes: true,
         dedupeFragments: true,
         preResolveTypes: true,
+        useTypeImports: true,
       },
     },
   },

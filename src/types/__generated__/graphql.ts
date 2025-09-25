@@ -1,6 +1,5 @@
-import type { RequestOptions } from 'graphql-request'
+import type { GraphQLClient, RequestOptions } from 'graphql-request'
 
-import { GraphQLClient } from 'graphql-request'
 import gql from 'graphql-tag'
 
 export type Maybe<T> = T | null
@@ -1300,6 +1299,7 @@ export type UserFragmentFragment = {
   lastName?: string | null
   email?: string | null
   profileImage?: string | null
+  roles?: Array<string | null> | null
 }
 
 export type LoginAdminUserMutationVariables = Exact<{
@@ -1340,6 +1340,7 @@ export const UserFragmentFragmentDoc = gql`
     lastName
     email
     profileImage
+    roles
   }
 `
 export const LoginAdminUserDocument = gql`
