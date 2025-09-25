@@ -1,5 +1,3 @@
-import type { QueryClient } from '@tanstack/react-query'
-
 import { TanstackDevtools } from '@tanstack/react-devtools'
 import {
   createRootRouteWithContext,
@@ -11,17 +9,17 @@ import { useTranslation } from 'react-i18next'
 import { toast, Toaster } from 'sonner'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 
-import type { AuthContext } from '@/providers/auth-provider'
+import type { RouterContext } from '@/types'
 import en from '@/locales/en.json'
 
 function RootLayout() {
-  const { t: tHook } = useTranslation()
+  const { t } = useTranslation()
   const { updateServiceWorker } = useRegisterSW({
     onNeedRefresh() {
-      toast(tHook('app.serviceWorker.newVersionTitle'), {
-        description: tHook('app.serviceWorker.newVersionDescription'),
+      toast(t('app.serviceWorker.newVersionTitle'), {
+        description: t('app.serviceWorker.newVersionDescription'),
         action: {
-          label: tHook('app.serviceWorker.reloadLabel'),
+          label: t('app.serviceWorker.reloadLabel'),
           onClick: () => {
             updateServiceWorker(true)
           },
@@ -57,15 +55,7 @@ function RootLayout() {
   )
 }
 
-type RouterContext = {
-  queryClient: QueryClient
-  auth: AuthContext
-}
-
 export const Route = createRootRouteWithContext<RouterContext>()({
-  async loader(ctx) {
-    await ctx.context.auth.initializeAuth()
-  },
   component: RootLayout,
   head() {
     return {

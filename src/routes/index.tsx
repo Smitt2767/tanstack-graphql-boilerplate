@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { requireAuth } from '@/lib/route-guards'
 import { useAuth } from '@/providers/auth-provider'
 import { Button } from '@/components/ui/button'
 
 export const Route = createFileRoute('/')({
+  beforeLoad: requireAuth(),
   component: HomePage,
 })
 

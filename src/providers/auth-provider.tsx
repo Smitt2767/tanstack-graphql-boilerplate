@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from 'react'
@@ -16,6 +17,7 @@ import Storage from '@/lib/storage'
 import { currentUserQueryOptions } from '@/modules/auth/hooks/use-current-user-query'
 import useLoginMutation from '@/modules/auth/hooks/use-login-mutation'
 import useLogoutMutation from '@/modules/auth/hooks/use-logout-mutation'
+import { router } from '@/router'
 
 type AuthProviderProps = {
   children: ReactNode
@@ -33,9 +35,12 @@ type AuthState =
   | { status: 'unauthenticated'; user: null }
 
 export type AuthContext = AuthState & {
-  login: (data: { email: string; password: string }) => Promise<void>
-  logout: () => Promise<void>
-  initializeAuth: () => Promise<AuthState>
+  login: (data: {
+    email: string
+    password: string
+    redirectTo?: string
+  }) => Promise<void>
+  logout: (data?: { redirectTo?: string }) => Promise<void>
 }
 
 const AuthContext = createContext<AuthContext | null>(null)
@@ -51,8 +56,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const loginMutation = useLoginMutation()
   const logoutMutation = useLogoutMutation()
 
-  const initializeAuth: AuthContext['initializeAuth'] =
-    useCallback(async () => {
+  useEffect(() => {
+    ;(async () => {
       try {
         const accessToken = Storage.get('accessToken', z.string())
         if (!accessToken) throw new Error()
@@ -61,24 +66,20 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
         if (!me) throw new Error()
 
-        const authenticatedState: AuthState = {
+        setState({
           status: 'authenticated',
           user: me,
-        }
-
-        setState(authenticatedState)
-        return authenticatedState
+        })
       } catch {
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
-        const unauthenticatedState: AuthState = {
+        setState({
           status: 'unauthenticated',
           user: null,
-        }
-        setState(unauthenticatedState)
-        return unauthenticatedState
+        })
       }
-    }, [queryClient])
+    })()
+  }, [queryClient])
 
   const login: AuthContext['login'] = useCallback(
     async data => {
@@ -99,6 +100,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           status: 'authenticated',
           user,
         }))
+
+        router.navigate({ to: data.redirectTo ?? '/' })
       } catch {
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
@@ -112,24 +115,29 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     [loginMutation],
   )
 
-  const logout: AuthContext['logout'] = useCallback(async () => {
-    try {
-      await logoutMutation.mutateAsync()
-    } finally {
-      queryClient.clear()
-      Storage.remove('accessToken')
-      Storage.remove('refreshToken')
-      setState(prev => ({
-        ...prev,
-        status: 'unauthenticated',
-        user: null,
-      }))
-    }
-  }, [queryClient, logoutMutation])
+  const logout: AuthContext['logout'] = useCallback(
+    async (data = {}) => {
+      try {
+        await logoutMutation.mutateAsync()
+      } finally {
+        queryClient.clear()
+        Storage.remove('accessToken')
+        Storage.remove('refreshToken')
+        setState(prev => ({
+          ...prev,
+          status: 'unauthenticated',
+          user: null,
+        }))
+
+        router.navigate({ to: data.redirectTo ?? '/login' })
+      }
+    },
+    [queryClient, logoutMutation],
+  )
 
   const value = useMemo(
-    () => ({ ...state, login, logout, initializeAuth }),
-    [state, login, logout, initializeAuth],
+    () => ({ ...state, login, logout }),
+    [state, login, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
