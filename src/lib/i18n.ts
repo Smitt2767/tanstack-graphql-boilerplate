@@ -67,14 +67,11 @@ i18n
   .init({
     lng: getStoredLanguage(),
     fallbackLng: 'en',
-    debug: true,
-
     // Load from backend first
     backend: {
       loadPath: '/translations/{{lng}}.json', // Using public folder for now
       // TO SWITCH TO REAL BACKEND: Change above to 'https://your-api.com/translations/{{lng}}.json'
       // and set crossDomain: true if different domain
-
       allowMultiLoading: false,
       crossDomain: false, // Set to true when using external API
       requestOptions: {
