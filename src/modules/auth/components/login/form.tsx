@@ -98,7 +98,7 @@ export default function LoginForm() {
           />
           <Button type='submit' className='w-full' disabled={isPending}>
             {isPending && <Spinner />}
-            Login
+            {t('pages.login.loginButton')}
           </Button>
         </div>
       </form>

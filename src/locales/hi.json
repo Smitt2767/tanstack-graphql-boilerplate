@@ -1,0 +1,86 @@
+{
+  "app": {
+    "title": "TanStack GraphQL Boilerplate",
+    "shortName": "TanStack GraphQL",
+    "description": "तेजी से एप्लिकेशन विकास के लिए GraphQL के साथ TanStack Router को एकीकृत करने वाला एक आधुनिक boilerplate",
+    "serviceWorker": {
+      "newVersionTitle": "नया संस्करण उपलब्ध है!",
+      "newVersionDescription": "नवीनतम संस्करण प्राप्त करने के लिए रीलोड पर क्लिक करें।",
+      "reloadLabel": "रीलोड करें"
+    }
+  },
+  "common": {
+    "form": {
+      "labels": {
+        "email": "ईमेल",
+        "password": "पासवर्ड"
+      },
+      "placeholders": {
+        "email": "अपना ईमेल दर्ज करें",
+        "password": "अपना पासवर्ड दर्ज करें"
+      },
+      "errors": {
+        "email": {
+          "required": "ईमेल आवश्यक है",
+          "invalid": "कृपया एक वैध ईमेल पता दर्ज करें"
+        },
+        "password": {
+          "required": "पासवर्ड आवश्यक है"
+        }
+      }
+    }
+  },
+  "pages": {
+    "login": {
+      "title": "अपने खाते में लॉगिन करें",
+      "description": "अपने खाते में लॉगिन करने के लिए नीचे अपना ईमेल दर्ज करें",
+      "forgotPasswordLink": "अपना पासवर्ड भूल गए?",
+      "loginButton": "लॉगिन करें",
+      "meta": {
+        "title": "लॉगिन",
+        "description": "अपने खाते तक पहुंचने के लिए लॉगिन पेज"
+      }
+    },
+    "forgotPassword": {
+      "title": "अपना पासवर्ड भूल गए?",
+      "description": "अपना पासवर्ड रीसेट करने के लिए नीचे अपना ईमेल दर्ज करें",
+      "backToLoginLink": "लॉगिन पर वापस जाएं",
+      "sendResetLinkButton": "रीसेट लिंक भेजें",
+      "meta": {
+        "title": "पासवर्ड भूल गए",
+        "description": "अपने खाते तक पुनः पहुंच प्राप्त करने के लिए अपना पासवर्ड रीसेट करें"
+      }
+    }
+  },
+  "components": {
+    "error": {
+      "title": "कुछ गलत हुआ!",
+      "description": "एक अप्रत्याशित त्रुटि हुई है। कृपया बाद में पुनः प्रयास करें।",
+      "tryAgain": "पुनः प्रयास करें",
+      "returnHome": "होमपेज पर वापस जाएं",
+      "viewDetails": "त्रुटि विवरण देखें",
+      "errorMessage": "त्रुटि संदेश:",
+      "stackTrace": "स्टैक ट्रेस:"
+    },
+    "loader": {
+      "loading": "लोड हो रहा है..."
+    },
+    "notFound": {
+      "title": "404",
+      "subtitle": "पेज नहीं मिला",
+      "description": "क्षमा करें, आप जो पेज खोज रहे हैं वह मौजूद नहीं है या स्थानांतरित हो गया है। कृपया URL में टाइपिंग त्रुटियों की जांच करें, या होमपेज पर वापस जाएं। यदि आपको लगता है कि यह एक त्रुटि है, तो कृपया सहायता से संपर्क करें।",
+      "goHome": "होम जाएं"
+    },
+    "theme": {
+      "toggle": "थीम बदलें",
+      "light": "लाइट",
+      "dark": "डार्क",
+      "system": "सिस्टम"
+    },
+    "language": {
+      "toggle": "भाषा बदलें",
+      "english": "English",
+      "hindi": "हिंदी"
+    }
+  }
+}

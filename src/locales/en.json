@@ -35,6 +35,7 @@
       "title": "Login to your account",
       "description": "Enter your email below to login to your account",
       "forgotPasswordLink": "Forgot your password?",
+      "loginButton": "Login",
       "meta": {
         "title": "Login",
         "description": "Login page for accessing your account"
@@ -44,6 +45,7 @@
       "title": "Forgot your password?",
       "description": "Enter your email below to reset your password",
       "backToLoginLink": "Back to login",
+      "sendResetLinkButton": "Send Reset Link",
       "meta": {
         "title": "Forgot Password",
         "description": "Reset your password to regain access to your account"
@@ -74,6 +76,11 @@
       "light": "Light",
       "dark": "Dark",
       "system": "System"
+    },
+    "language": {
+      "toggle": "Change language",
+      "english": "English",
+      "hindi": "हिंदी"
     }
   }
 }

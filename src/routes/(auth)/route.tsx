@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { LanguageToggle } from '@/components/language-toggle';
 import { ModeToggle } from '@/components/mode-toggle';
 import LogoFull from '@/assets/icons/logo-full.svg?react';
 import Logo from '@/assets/icons/logo.svg?react';
@@ -25,7 +26,10 @@ function RouteComponent() {
             </div>
             {t('app.title')}
           </div>
-          <ModeToggle />
+          <div className='flex gap-2'>
+            <LanguageToggle />
+            <ModeToggle />
+          </div>
         </div>
         <div className='flex flex-1 items-center justify-center'>
           <div className='w-full max-w-sm'>

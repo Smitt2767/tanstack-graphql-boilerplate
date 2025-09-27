@@ -79,7 +79,7 @@ export default function ForgotPasswordForm() {
             disabled={forgotPasswordMutation.isPending}
           >
             {forgotPasswordMutation.isPending && <Spinner />}
-            Send Reset Link
+            {t('pages.forgotPassword.sendResetLinkButton')}
           </Button>
           <div className='text-center'>
             <Link

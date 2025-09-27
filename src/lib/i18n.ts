@@ -3,16 +3,20 @@ import { initReactI18next } from 'react-i18next';
 import { z } from 'zod';
 
 import en from '../locales/en.json';
+import hi from '../locales/hi.json';
 import Storage from './storage';
 
 const resources = {
   en: {
     translation: en,
   },
+  hi: {
+    translation: hi,
+  },
 };
 
 // Language schema for validation
-export const languageSchema = z.enum(['en']);
+export const languageSchema = z.enum(['en', 'hi']);
 
 // Get stored language with fallback to default 'en'
 const getStoredLanguage = (): string => {
