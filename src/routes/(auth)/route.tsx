@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { LanguageToggle } from '@/components/language-toggle';
 import { ModeToggle } from '@/components/mode-toggle';
-import LogoFull from '@/assets/icons/logo-full.svg?react';
-import Logo from '@/assets/icons/logo.svg?react';
+import { Logo, LogoFull } from '@/assets/icons';
 
 export const Route = createFileRoute('/(auth)')({
   component: RouteComponent,

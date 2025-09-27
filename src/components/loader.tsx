@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import LogoFull from '@/assets/icons/logo-full.svg?react';
+import { LogoFull } from '@/assets/icons';
 
 export default function Loader() {
   const { t } = useTranslation();

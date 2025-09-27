@@ -17,7 +17,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@/components/ui/sidebar';
-import Logo from '@/assets/icons/logo.svg?react';
+import { Logo } from '@/assets/icons';
 import { APP_VERSION } from '@/constants';
 
 export function Sidebar({ ...props }: React.ComponentProps<typeof AppSidebar>) {
