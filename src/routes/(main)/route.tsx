@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-import { AppSidebar } from '@/components/app-sidebar';
 import Header from '@/components/layout/header';
+import { Sidebar } from '@/components/layout/sidebar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 export const Route = createFileRoute('/(main)')({
@@ -11,11 +11,10 @@ export const Route = createFileRoute('/(main)')({
 function RouteComponent() {
   return (
     <SidebarProvider>
-      <AppSidebar />
-
+      <Sidebar />
       <SidebarInset>
         <Header />
-        <div className='flex flex-1 flex-col gap-4 p-4 pt-0'>
+        <div className='flex flex-1 flex-col gap-4 p-4'>
           <Outlet />
         </div>
       </SidebarInset>

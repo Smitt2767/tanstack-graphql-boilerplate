@@ -8,5 +8,5 @@ export const Route = createFileRoute('/(main)/')({
 });
 
 function RouteComponent() {
-  return <div>Hello!</div>;
+  return null;
 }

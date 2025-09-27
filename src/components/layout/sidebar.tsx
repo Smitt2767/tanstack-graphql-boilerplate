@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { NavMain } from '@/components/layout/nav-main';
 import { NavUser } from '@/components/layout/nav-user';
 import {
-  Sidebar,
+  Sidebar as AppSidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
@@ -20,11 +20,11 @@ import {
 import Logo from '@/assets/icons/logo.svg?react';
 import { APP_VERSION } from '@/constants';
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function Sidebar({ ...props }: React.ComponentProps<typeof AppSidebar>) {
   const { t } = useTranslation();
 
   return (
-    <Sidebar collapsible='icon' {...props}>
+    <AppSidebar collapsible='icon' {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -55,6 +55,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavUser />
       </SidebarFooter>
       <SidebarRail />
-    </Sidebar>
+    </AppSidebar>
   );
 }
