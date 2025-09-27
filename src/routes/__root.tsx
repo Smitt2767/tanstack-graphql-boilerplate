@@ -10,16 +10,17 @@ import { toast, Toaster } from 'sonner'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 
 import type { RouterContext } from '@/types'
-import en from '@/locales/en.json'
+import { t } from '@/lib/i18n'
 
 function RootLayout() {
-  const { t } = useTranslation()
+  const { t: tComponent } = useTranslation()
+
   const { updateServiceWorker } = useRegisterSW({
     onNeedRefresh() {
-      toast(t('app.serviceWorker.newVersionTitle'), {
-        description: t('app.serviceWorker.newVersionDescription'),
+      toast(tComponent('app.serviceWorker.newVersionTitle'), {
+        description: tComponent('app.serviceWorker.newVersionDescription'),
         action: {
-          label: t('app.serviceWorker.reloadLabel'),
+          label: tComponent('app.serviceWorker.reloadLabel'),
           onClick: () => {
             updateServiceWorker(true)
           },
@@ -62,22 +63,22 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       meta: [
         {
           name: 'description',
-          content: en.app.description,
+          content: t('app.description'),
         },
         {
-          title: en.app.title,
+          title: t('app.title'),
         },
         {
           name: 'apple-mobile-web-app-title',
-          content: en.app.shortName,
+          content: t('app.shortName'),
         },
         {
           property: 'og:title',
-          content: en.app.title,
+          content: t('app.title'),
         },
         {
           property: 'og:description',
-          content: en.app.description,
+          content: t('app.description'),
         },
         {
           property: 'og:type',
@@ -89,11 +90,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         },
         {
           name: 'twitter:title',
-          content: en.app.title,
+          content: t('app.title'),
         },
         {
           name: 'twitter:description',
-          content: en.app.description,
+          content: t('app.description'),
         },
       ],
       links: [
