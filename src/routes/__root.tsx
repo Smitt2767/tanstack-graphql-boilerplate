@@ -36,7 +36,7 @@ function RootLayout() {
     <>
       <HeadContent />
       <div className='flex min-h-screen flex-col'>
-        <main className='grid grow p-4'>
+        <main className='grid grow'>
           <Outlet />
         </main>
       </div>
@@ -124,7 +124,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap',
         },
       ],
     };

@@ -33,13 +33,17 @@ function InnerApp() {
   return <RouterProvider router={router} context={{ auth, permissions }} />;
 }
 
-if (rootElement && !rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-  root.render(
+function App() {
+  return (
     <Providers>
       <InnerApp />
-    </Providers>,
+    </Providers>
   );
+}
+
+if (rootElement && !rootElement.innerHTML) {
+  const root = ReactDOM.createRoot(rootElement);
+  root.render(<App />);
 }
 
 reportWebVitals();

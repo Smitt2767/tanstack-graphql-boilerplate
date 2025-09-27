@@ -9,12 +9,35 @@
       "reloadLabel": "Reload"
     }
   },
+  "common": {
+    "form": {
+      "labels": {
+        "email": "Email",
+        "password": "Password"
+      },
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password"
+      },
+      "errors": {
+        "email": {
+          "required": "Email is required",
+          "invalid": "Please enter a valid email address"
+        },
+        "password": {
+          "required": "Password is required"
+        }
+      }
+    }
+  },
   "pages": {
-    "home": {
-      "title": "Welcome to TanStack GraphQL Boilerplate (Local)",
-      "subtitle": "Start building amazing apps today (Local)",
-      "localOnlyKey": "This text only exists in local translations!",
-      "footer": "Built with love (Local only)"
+    "login": {
+      "title": "Login to your account",
+      "description": "Enter your email below to login to your account",
+      "meta": {
+        "title": "Login",
+        "description": "Login page for accessing your account"
+      }
     }
   },
   "components": {

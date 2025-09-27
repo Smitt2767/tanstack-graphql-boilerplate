@@ -5,6 +5,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import svgr from 'vite-plugin-svgr';
 
 import enTranslations from './src/locales/en.json';
 
@@ -17,6 +18,7 @@ export default defineConfig({
       semicolons: true,
     }),
     viteReact(),
+    svgr(),
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
