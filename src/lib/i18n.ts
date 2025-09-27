@@ -12,7 +12,7 @@ const resources = {
 };
 
 // Language schema for validation
-const languageSchema = z.enum(['en']);
+export const languageSchema = z.enum(['en']);
 
 // Get stored language with fallback to default 'en'
 const getStoredLanguage = (): string => {
