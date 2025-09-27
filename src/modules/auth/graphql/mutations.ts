@@ -31,3 +31,11 @@ export const REFRESH_TOKEN = gql`
     }
   }
 `;
+
+export const FORGOT_PASSWORD = gql`
+  mutation ForgotPasswordAdmin($data: ForgotPasswordInput!) {
+    forgotPasswordAdmin(data: $data) {
+      message
+    }
+  }
+`;

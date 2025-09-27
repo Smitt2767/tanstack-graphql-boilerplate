@@ -10,4 +10,13 @@ export const loginSchema = z.object({
   password: z.string().min(1, t('common.form.errors.password.required')),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email(t('common.form.errors.email.invalid'))
+    .min(1, t('common.form.errors.email.required')),
+});
+
 export type LoginValues = z.infer<typeof loginSchema>;
+export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;

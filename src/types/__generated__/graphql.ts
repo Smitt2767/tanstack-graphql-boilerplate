@@ -1329,6 +1329,14 @@ export type RefreshTokenMutation = {
   refreshToken?: { accessToken?: string | null } | null;
 };
 
+export type ForgotPasswordAdminMutationVariables = Exact<{
+  data: ForgotPasswordInput;
+}>;
+
+export type ForgotPasswordAdminMutation = {
+  forgotPasswordAdmin?: { message?: string | null } | null;
+};
+
 export type MeQueryVariables = Exact<{ [key: string]: never }>;
 
 export type MeQuery = { me?: UserFragmentFragment | null };
@@ -1367,6 +1375,13 @@ export const RefreshTokenDocument = gql`
   mutation RefreshToken($data: RefreshTokenInput!) {
     refreshToken(data: $data) {
       accessToken
+    }
+  }
+`;
+export const ForgotPasswordAdminDocument = gql`
+  mutation ForgotPasswordAdmin($data: ForgotPasswordInput!) {
+    forgotPasswordAdmin(data: $data) {
+      message
     }
   }
 `;
@@ -1448,6 +1463,24 @@ export function getSdk(
             signal,
           }),
         'RefreshToken',
+        'mutation',
+        variables,
+      );
+    },
+    ForgotPasswordAdmin(
+      variables: ForgotPasswordAdminMutationVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<ForgotPasswordAdminMutation> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<ForgotPasswordAdminMutation>({
+            document: ForgotPasswordAdminDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'ForgotPasswordAdmin',
         'mutation',
         variables,
       );

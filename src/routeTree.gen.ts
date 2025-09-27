@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as authRouteRouteImport } from './routes/(auth)/route';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
+import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index';
 
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
@@ -27,27 +28,40 @@ const authLoginIndexRoute = authLoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => authRouteRoute,
 } as any);
+const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
+  id: '/forgot-password/',
+  path: '/forgot-password/',
+  getParentRoute: () => authRouteRoute,
+} as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof authRouteRouteWithChildren;
+  '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof authRouteRouteWithChildren;
+  '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/(auth)': typeof authRouteRouteWithChildren;
+  '/(auth)/forgot-password/': typeof authForgotPasswordIndexRoute;
   '/(auth)/login/': typeof authLoginIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/login';
+  fullPaths: '/' | '/forgot-password' | '/login';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/login';
-  id: '__root__' | '/' | '/(auth)' | '/(auth)/login/';
+  to: '/' | '/forgot-password' | '/login';
+  id:
+    | '__root__'
+    | '/'
+    | '/(auth)'
+    | '/(auth)/forgot-password/'
+    | '/(auth)/login/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
@@ -78,14 +92,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginIndexRouteImport;
       parentRoute: typeof authRouteRoute;
     };
+    '/(auth)/forgot-password/': {
+      id: '/(auth)/forgot-password/';
+      path: '/forgot-password';
+      fullPath: '/forgot-password';
+      preLoaderRoute: typeof authForgotPasswordIndexRouteImport;
+      parentRoute: typeof authRouteRoute;
+    };
   }
 }
 
 interface authRouteRouteChildren {
+  authForgotPasswordIndexRoute: typeof authForgotPasswordIndexRoute;
   authLoginIndexRoute: typeof authLoginIndexRoute;
 }
 
 const authRouteRouteChildren: authRouteRouteChildren = {
+  authForgotPasswordIndexRoute: authForgotPasswordIndexRoute,
   authLoginIndexRoute: authLoginIndexRoute,
 };
 

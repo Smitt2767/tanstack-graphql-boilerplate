@@ -1,6 +1,7 @@
 import { useTransition } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -76,7 +77,15 @@ export default function LoginForm() {
             name='password'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('common.form.labels.password')}</FormLabel>
+                <div className='flex items-center justify-between'>
+                  <FormLabel>{t('common.form.labels.password')}</FormLabel>
+                  <Link
+                    to='/forgot-password'
+                    className='text-muted-foreground hover:text-foreground text-sm hover:underline'
+                  >
+                    {t('pages.login.forgotPasswordLink')}
+                  </Link>
+                </div>
                 <FormControl>
                   <PasswordInput
                     placeholder={t('common.form.placeholders.password')}
