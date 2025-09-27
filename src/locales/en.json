@@ -68,6 +68,12 @@
       "subtitle": "Page Not Found",
       "description": "Sorry, the page you are looking for does not exist or has been moved. Please check the URL for typos, or return to the homepage. If you believe this is an error, feel free to contact support.",
       "goHome": "Go Home"
+    },
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     }
   }
 }
