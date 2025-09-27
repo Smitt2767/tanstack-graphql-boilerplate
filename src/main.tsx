@@ -11,6 +11,7 @@ import Providers from '@/providers/index.tsx';
 import reportWebVitals from '@/reportWebVitals.ts';
 
 import Loader from './components/loader';
+import usePermissions from './hooks/permissions/use-permissions';
 import { router } from './lib/router';
 import { useAuth } from './providers/auth-provider';
 
@@ -19,6 +20,7 @@ const rootElement = document.getElementById('app');
 
 function InnerApp() {
   const auth = useAuth();
+  const permissions = usePermissions();
 
   if (auth.isLoading) {
     return (
@@ -28,7 +30,7 @@ function InnerApp() {
     );
   }
 
-  return <RouterProvider router={router} context={{ auth }} />;
+  return <RouterProvider router={router} context={{ auth, permissions }} />;
 }
 
 if (rootElement && !rootElement.innerHTML) {
