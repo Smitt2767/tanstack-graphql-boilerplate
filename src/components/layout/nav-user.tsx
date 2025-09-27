@@ -1,3 +1,5 @@
+import { useTransition } from 'react';
+
 import { Bell, ChevronsUpDown, LogOut, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -20,16 +22,25 @@ import {
 } from '@/components/ui/sidebar';
 import { Route } from '@/routes/(main)';
 
+import Spinner from '../spinner';
+
 export function NavUser() {
   const { auth } = Route.useRouteContext();
   const { isMobile } = useSidebar();
   const { t } = useTranslation();
+  const [isPending, startTransition] = useTransition();
 
   const { user, isAuthenticated } = auth;
   if (!isAuthenticated) return null;
 
   const userName = [user.firstName, user.lastName].filter(Boolean).join(' ');
   const initials = getInitials(user.firstName, user.lastName);
+
+  const handleLogout = () => {
+    startTransition(async () => {
+      await auth.logout();
+    });
+  };
 
   return (
     <SidebarMenu>
@@ -89,8 +100,8 @@ export function NavUser() {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut />
+            <DropdownMenuItem disabled={isPending} onClick={handleLogout}>
+              {isPending ? <Spinner /> : <LogOut />}
               {t('components.layout.sidebar.logout')}
             </DropdownMenuItem>
           </DropdownMenuContent>
