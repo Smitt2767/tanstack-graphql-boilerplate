@@ -20,7 +20,7 @@ const rootElement = document.getElementById('app')
 function InnerApp() {
   const auth = useAuth()
 
-  if (auth.status === 'loading') {
+  if (auth.isLoading) {
     return (
       <div className='flex min-h-screen flex-col'>
         <Loader />

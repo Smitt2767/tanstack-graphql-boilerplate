@@ -27,12 +27,24 @@ type AuthState =
   | {
       status: 'loading'
       user: null
+      isLoading: true
+      isAuthenticated: false
+      isUnauthenticated: false
     }
   | {
       status: 'authenticated'
       user: UserFragmentFragment
+      isLoading: false
+      isAuthenticated: true
+      isUnauthenticated: false
     }
-  | { status: 'unauthenticated'; user: null }
+  | {
+      status: 'unauthenticated'
+      user: null
+      isLoading: false
+      isAuthenticated: false
+      isUnauthenticated: true
+    }
 
 export type AuthContext = AuthState & {
   login: (data: {
@@ -45,10 +57,15 @@ export type AuthContext = AuthState & {
 
 const AuthContext = createContext<AuthContext | null>(null)
 
-const initialState: AuthState = {
+const getLoadingState = (): AuthState => ({
   status: 'loading',
   user: null,
-}
+  isLoading: true,
+  isAuthenticated: false,
+  isUnauthenticated: false,
+})
+
+const initialState: AuthState = getLoadingState()
 
 export default function AuthProvider({ children }: AuthProviderProps) {
   const [state, setState] = useState(initialState)
@@ -56,9 +73,30 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const loginMutation = useLoginMutation()
   const logoutMutation = useLogoutMutation()
 
+  const setLoadingState = () => setState(getLoadingState())
+
+  const setAuthenticatedState = (user: UserFragmentFragment) =>
+    setState({
+      status: 'authenticated',
+      user,
+      isLoading: false,
+      isAuthenticated: true,
+      isUnauthenticated: false,
+    })
+
+  const setUnauthenticatedState = () =>
+    setState({
+      status: 'unauthenticated',
+      user: null,
+      isLoading: false,
+      isAuthenticated: false,
+      isUnauthenticated: true,
+    })
+
   useEffect(() => {
     ;(async () => {
       try {
+        setLoadingState()
         const accessToken = Storage.get('accessToken', z.string())
         if (!accessToken) throw new Error()
 
@@ -66,17 +104,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
         if (!me) throw new Error()
 
-        setState({
-          status: 'authenticated',
-          user: me,
-        })
+        setAuthenticatedState(me)
       } catch {
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
-        setState({
-          status: 'unauthenticated',
-          user: null,
-        })
+        setUnauthenticatedState()
       }
     })()
   }, [queryClient])
@@ -95,21 +127,13 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         Storage.set('accessToken', token)
         Storage.set('refreshToken', refreshToken)
 
-        setState(prev => ({
-          ...prev,
-          status: 'authenticated',
-          user,
-        }))
+        setAuthenticatedState(user)
 
         router.navigate({ to: data.redirectTo ?? '/' })
       } catch {
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
-        setState(prev => ({
-          ...prev,
-          status: 'unauthenticated',
-          user: null,
-        }))
+        setUnauthenticatedState()
       }
     },
     [loginMutation],
@@ -123,11 +147,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         queryClient.clear()
         Storage.remove('accessToken')
         Storage.remove('refreshToken')
-        setState(prev => ({
-          ...prev,
-          status: 'unauthenticated',
-          user: null,
-        }))
+        setUnauthenticatedState()
 
         router.navigate({ to: data.redirectTo ?? '/login' })
       }

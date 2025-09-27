@@ -26,7 +26,7 @@ export function createRouteGuard(config: RouteConfig) {
     const { type, redirectTo } = config
 
     if (type === 'private') {
-      if (auth.status === 'unauthenticated') {
+      if (auth.isUnauthenticated) {
         throw redirect({
           to: redirectTo ?? '/login',
           ...(location.href !== '/' && {
@@ -39,7 +39,7 @@ export function createRouteGuard(config: RouteConfig) {
     }
 
     if (type === 'public') {
-      if (auth.status === 'authenticated') {
+      if (auth.isAuthenticated) {
         throw redirect({
           to: redirectTo ?? '/',
         })
