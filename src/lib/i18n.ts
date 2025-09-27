@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import en from '../locales/en.json';
 import hi from '../locales/hi.json';
+import { router } from './router';
 import Storage from './storage';
 
 const resources = {
@@ -47,6 +48,7 @@ i18n.use(initReactI18next).init({
 // Listen for language changes and save to storage
 i18n.on('languageChanged', lng => {
   saveLanguageToStorage(lng);
+  router.invalidate();
 });
 
 // Export the t function for use outside React components
