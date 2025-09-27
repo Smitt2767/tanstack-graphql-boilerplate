@@ -1,35 +1,35 @@
-import i18n from 'i18next'
-import { initReactI18next } from 'react-i18next'
-import { z } from 'zod'
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import { z } from 'zod';
 
-import en from '../locales/en.json'
-import Storage from './storage'
+import en from '../locales/en.json';
+import Storage from './storage';
 
 const resources = {
   en: {
     translation: en,
   },
-}
+};
 
 // Language schema for validation
-const languageSchema = z.enum(['en'])
+const languageSchema = z.enum(['en']);
 
 // Get stored language with fallback to default 'en'
 const getStoredLanguage = (): string => {
   // Check if user has manually selected a language
-  const storedLanguage = Storage.get('language', languageSchema)
+  const storedLanguage = Storage.get('language', languageSchema);
   if (storedLanguage) {
-    return storedLanguage
+    return storedLanguage;
   }
 
   // Default to English
-  return 'en'
-}
+  return 'en';
+};
 
 // Save language to storage
 export const saveLanguageToStorage = (language: string) => {
-  Storage.set('language', language)
-}
+  Storage.set('language', language);
+};
 
 i18n.use(initReactI18next).init({
   resources,
@@ -38,14 +38,14 @@ i18n.use(initReactI18next).init({
   interpolation: {
     escapeValue: false,
   },
-})
+});
 
 // Listen for language changes and save to storage
 i18n.on('languageChanged', lng => {
-  saveLanguageToStorage(lng)
-})
+  saveLanguageToStorage(lng);
+});
 
 // Export the t function for use outside React components
-export const t = i18n.t.bind(i18n)
+export const t = i18n.t.bind(i18n);
 
-export default i18n
+export default i18n;

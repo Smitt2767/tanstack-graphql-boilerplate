@@ -1,10 +1,10 @@
-import type { ClassValue } from 'clsx'
+import type { ClassValue } from 'clsx';
 
-import { clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
 /**
@@ -13,11 +13,11 @@ export function cn(...inputs: ClassValue[]) {
  * @returns The parsed JSON object or null if parsing fails or input is null/empty
  */
 export const getParsedData = (value: string | null) => {
-  if (!value) return null
+  if (!value) return null;
 
   try {
-    return JSON.parse(value)
+    return JSON.parse(value);
   } catch {
-    return null
+    return null;
   }
-}
+};

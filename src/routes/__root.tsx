@@ -1,19 +1,19 @@
-import { TanstackDevtools } from '@tanstack/react-devtools'
+import { TanstackDevtools } from '@tanstack/react-devtools';
 import {
   createRootRouteWithContext,
   HeadContent,
   Outlet,
-} from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { useTranslation } from 'react-i18next'
-import { toast, Toaster } from 'sonner'
-import { useRegisterSW } from 'virtual:pwa-register/react'
+} from '@tanstack/react-router';
+import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
+import { useTranslation } from 'react-i18next';
+import { toast, Toaster } from 'sonner';
+import { useRegisterSW } from 'virtual:pwa-register/react';
 
-import type { RouterContext } from '@/types'
-import { t } from '@/lib/i18n'
+import type { RouterContext } from '@/types';
+import { t } from '@/lib/i18n';
 
 function RootLayout() {
-  const { t: tComponent } = useTranslation()
+  const { t: tComponent } = useTranslation();
 
   const { updateServiceWorker } = useRegisterSW({
     onNeedRefresh() {
@@ -22,15 +22,15 @@ function RootLayout() {
         action: {
           label: tComponent('app.serviceWorker.reloadLabel'),
           onClick: () => {
-            updateServiceWorker(true)
+            updateServiceWorker(true);
           },
         },
         duration: Infinity,
         position: 'top-center',
         id: 'app-new-version-available',
-      })
+      });
     },
-  })
+  });
 
   return (
     <>
@@ -53,7 +53,7 @@ function RootLayout() {
         ]}
       />
     </>
-  )
+  );
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -127,6 +127,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
           href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap',
         },
       ],
-    }
+    };
   },
-})
+});

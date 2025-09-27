@@ -1,8 +1,8 @@
-import type { ZodSchema } from 'zod'
+import type { ZodSchema } from 'zod';
 
-import { getParsedData } from './utils'
+import { getParsedData } from './utils';
 
-type ItemKey = 'theme' | 'accessToken' | 'refreshToken' | 'language'
+type ItemKey = 'theme' | 'accessToken' | 'refreshToken' | 'language';
 
 /**
  * Utility class for interacting with localStorage using type-safe methods.
@@ -22,12 +22,12 @@ class Storage {
    * ```
    */
   static get<T>(key: ItemKey, schema: ZodSchema<T>): T | null {
-    const unsafeData = getParsedData(localStorage.getItem(key))
-    const { success, data } = schema.safeParse(unsafeData)
+    const unsafeData = getParsedData(localStorage.getItem(key));
+    const { success, data } = schema.safeParse(unsafeData);
 
-    if (!success) return null
+    if (!success) return null;
 
-    return data
+    return data;
   }
 
   /**
@@ -42,7 +42,7 @@ class Storage {
    * ```
    */
   static set<K extends ItemKey>(key: K, value: unknown) {
-    localStorage.setItem(key, JSON.stringify(value))
+    localStorage.setItem(key, JSON.stringify(value));
   }
 
   /**
@@ -55,8 +55,8 @@ class Storage {
    * ```
    */
   static remove(key: ItemKey) {
-    localStorage.removeItem(key)
+    localStorage.removeItem(key);
   }
 }
 
-export default Storage
+export default Storage;

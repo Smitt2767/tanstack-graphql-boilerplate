@@ -1,8 +1,8 @@
-import type { CodegenConfig } from '@graphql-codegen/cli'
+import type { CodegenConfig } from '@graphql-codegen/cli';
 
-import { config } from 'dotenv'
+import { config } from 'dotenv';
 
-config({ path: '.env' })
+config({ path: '.env' });
 
 export default {
   schema: {
@@ -33,4 +33,4 @@ export default {
     },
   },
   ignoreNoDocuments: true,
-} satisfies CodegenConfig
+} satisfies CodegenConfig;

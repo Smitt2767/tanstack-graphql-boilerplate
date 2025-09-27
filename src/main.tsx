@@ -1,43 +1,43 @@
-import ReactDOM from 'react-dom/client'
+import ReactDOM from 'react-dom/client';
 
-import { RouterProvider } from '@tanstack/react-router'
+import { RouterProvider } from '@tanstack/react-router';
 
 // Import the generated route tree
 
-import '@/lib/i18n'
-import '@/styles.css'
+import '@/lib/i18n';
+import '@/styles.css';
 
-import Providers from '@/providers/index.tsx'
-import reportWebVitals from '@/reportWebVitals.ts'
+import Providers from '@/providers/index.tsx';
+import reportWebVitals from '@/reportWebVitals.ts';
 
-import Loader from './components/loader'
-import { router } from './lib/router'
-import { useAuth } from './providers/auth-provider'
+import Loader from './components/loader';
+import { router } from './lib/router';
+import { useAuth } from './providers/auth-provider';
 
 // Render the app
-const rootElement = document.getElementById('app')
+const rootElement = document.getElementById('app');
 
 function InnerApp() {
-  const auth = useAuth()
+  const auth = useAuth();
 
   if (auth.isLoading) {
     return (
       <div className='flex min-h-screen flex-col'>
         <Loader />
       </div>
-    )
+    );
   }
 
-  return <RouterProvider router={router} context={{ auth }} />
+  return <RouterProvider router={router} context={{ auth }} />;
 }
 
 if (rootElement && !rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement)
+  const root = ReactDOM.createRoot(rootElement);
   root.render(
     <Providers>
       <InnerApp />
     </Providers>,
-  )
+  );
 }
 
-reportWebVitals()
+reportWebVitals();

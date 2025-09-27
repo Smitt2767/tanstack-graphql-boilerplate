@@ -3,7 +3,7 @@
 /** @type {import('prettier').Config} */
 const config = {
   // Core formatting
-  semi: false,
+  semi: true,
   singleQuote: true,
   trailingComma: 'all',
   tabWidth: 2,
@@ -95,6 +95,6 @@ const config = {
       },
     },
   ],
-}
+};
 
-export default config
+export default config;

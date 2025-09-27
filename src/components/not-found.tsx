@@ -1,11 +1,11 @@
-import { Link } from '@tanstack/react-router'
-import { ArrowLeftIcon } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { Link } from '@tanstack/react-router';
+import { ArrowLeftIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-import { Button } from './ui/button'
+import { Button } from './ui/button';
 
 export default function NotFound() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <div className='mx-auto flex max-w-lg grow items-center justify-center p-2 text-2xl'>
@@ -23,5 +23,5 @@ export default function NotFound() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

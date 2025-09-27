@@ -1,91 +1,91 @@
-import type { GraphQLError } from 'node_modules/graphql-request/build/legacy/helpers/types'
+import type { GraphQLError } from 'node_modules/graphql-request/build/legacy/helpers/types';
 
-import { GraphQLClient } from 'graphql-request'
-import { toast } from 'sonner'
-import z from 'zod'
+import { GraphQLClient } from 'graphql-request';
+import { toast } from 'sonner';
+import z from 'zod';
 
-import type { SdkFunctionWrapper } from '@/types/__generated__/graphql'
-import { env } from '@/lib/env'
-import { getSdk } from '@/types/__generated__/graphql'
+import type { SdkFunctionWrapper } from '@/types/__generated__/graphql';
+import { env } from '@/lib/env';
+import { getSdk } from '@/types/__generated__/graphql';
 
-import Storage from './storage'
+import Storage from './storage';
 
-let refreshTokenPromise: Promise<void> | null = null
+let refreshTokenPromise: Promise<void> | null = null;
 
 const refreshToken = () => {
   if (refreshTokenPromise) {
-    return refreshTokenPromise
+    return refreshTokenPromise;
   }
 
   refreshTokenPromise = (async () => {
     try {
-      const token = Storage.get('refreshToken', z.string())
-      if (!token) throw new Error('Session expired')
+      const token = Storage.get('refreshToken', z.string());
+      if (!token) throw new Error('Session expired');
 
       const { refreshToken } = await getSdk(graphqlClient).RefreshToken({
         data: {
           refreshToken: token,
         },
-      })
+      });
 
-      if (!refreshToken?.accessToken) throw new Error('Invalid token')
-      Storage.set('accessToken', refreshToken.accessToken)
+      if (!refreshToken?.accessToken) throw new Error('Invalid token');
+      Storage.set('accessToken', refreshToken.accessToken);
     } finally {
-      refreshTokenPromise = null
+      refreshTokenPromise = null;
     }
-  })()
+  })();
 
-  return refreshTokenPromise
-}
+  return refreshTokenPromise;
+};
 
 const withResponseWrapper: SdkFunctionWrapper = async <T>(
   action: () => Promise<T>,
 ): Promise<T> => {
   try {
-    const response = await action()
-    return response
+    const response = await action();
+    return response;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (errorResponse: any) {
     if ('response' in errorResponse) {
-      const error = errorResponse.response.errors?.[0] as GraphQLError
+      const error = errorResponse.response.errors?.[0] as GraphQLError;
 
       if (error) {
-        const code = error.extensions?.code
+        const code = error.extensions?.code;
 
         switch (code) {
           case 'INVALID_TOKEN': {
             try {
-              await refreshToken()
-              return await action()
+              await refreshToken();
+              return await action();
             } catch {
-              Storage.remove('accessToken')
-              Storage.remove('refreshToken')
-              window.location.href = '/'
+              Storage.remove('accessToken');
+              Storage.remove('refreshToken');
+              window.location.href = '/';
             }
 
-            break
+            break;
           }
           default: {
-            toast.error(error.message)
+            toast.error(error.message);
           }
         }
       } else {
-        toast.error(errorResponse.message)
+        toast.error(errorResponse.message);
       }
     }
 
-    return errorResponse
+    return errorResponse;
   }
-}
+};
 
 export const graphqlClient = new GraphQLClient(env.VITE_GRAPHQL_SERVER_URL, {
   headers() {
-    const accessToken = Storage.get('accessToken', z.string())
+    const accessToken = Storage.get('accessToken', z.string());
     return {
       'Content-Type': 'application/json',
       ...(accessToken && { authorization: `Bearer ${accessToken}` }),
-    }
+    };
   },
-})
+});
 
-export const api = getSdk(graphqlClient, withResponseWrapper)
+export const api = getSdk(graphqlClient, withResponseWrapper);

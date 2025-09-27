@@ -1,12 +1,12 @@
-import type { ReactElement } from 'react'
+import type { ReactElement } from 'react';
 
-import { I18nextProvider } from 'react-i18next'
+import { I18nextProvider } from 'react-i18next';
 
-import i18n from '@/lib/i18n'
-import QueryProvider from '@/providers/query-provider'
-import ThemeProvider from '@/providers/theme-provider'
+import i18n from '@/lib/i18n';
+import QueryProvider from '@/providers/query-provider';
+import ThemeProvider from '@/providers/theme-provider';
 
-import AuthProvider from './auth-provider'
+import AuthProvider from './auth-provider';
 
 export default function Providers({ children }: { children: ReactElement }) {
   return (
@@ -17,5 +17,5 @@ export default function Providers({ children }: { children: ReactElement }) {
         </AuthProvider>
       </QueryProvider>
     </I18nextProvider>
-  )
+  );
 }

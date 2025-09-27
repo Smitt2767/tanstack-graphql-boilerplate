@@ -1,8 +1,8 @@
-import { Loader2Icon } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { Loader2Icon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Loader() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   return (
     <div className='mx-auto mt-8 flex grow flex-col items-center justify-center gap-2'>
@@ -11,5 +11,5 @@ export default function Loader() {
         {t('components.loader.loading')}
       </p>
     </div>
-  )
+  );
 }

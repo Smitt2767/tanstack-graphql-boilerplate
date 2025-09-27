@@ -1,8 +1,8 @@
-import type { QueryClient } from '@tanstack/react-query'
+import type { QueryClient } from '@tanstack/react-query';
 
-import type { AuthContext } from '@/providers/auth-provider'
+import type { AuthContext } from '@/providers/auth-provider';
 
 export type RouterContext = {
-  queryClient: QueryClient
-  auth: AuthContext
-}
+  queryClient: QueryClient;
+  auth: AuthContext;
+};

@@ -1,29 +1,29 @@
-import type { ParsedLocation } from '@tanstack/react-router'
+import type { ParsedLocation } from '@tanstack/react-router';
 
-import { redirect } from '@tanstack/react-router'
+import { redirect } from '@tanstack/react-router';
 
-import type { RouterContext } from '@/types'
+import type { RouterContext } from '@/types';
 
-export type RouteType = 'public' | 'private'
+export type RouteType = 'public' | 'private';
 
 export interface RouteConfig {
-  type: RouteType
-  redirectTo?: string
+  type: RouteType;
+  redirectTo?: string;
 }
 
 export interface RouteGuardOptions {
-  redirectTo?: string
+  redirectTo?: string;
 }
 
 interface BeforeLoadContext {
-  context: RouterContext
-  location: ParsedLocation
+  context: RouterContext;
+  location: ParsedLocation;
 }
 
 export function createRouteGuard(config: RouteConfig) {
   return ({ context, location }: BeforeLoadContext) => {
-    const { auth } = context
-    const { type, redirectTo } = config
+    const { auth } = context;
+    const { type, redirectTo } = config;
 
     if (type === 'private') {
       if (auth.isUnauthenticated) {
@@ -34,7 +34,7 @@ export function createRouteGuard(config: RouteConfig) {
               redirectTo: location.href,
             },
           }),
-        })
+        });
       }
     }
 
@@ -42,14 +42,14 @@ export function createRouteGuard(config: RouteConfig) {
       if (auth.isAuthenticated) {
         throw redirect({
           to: redirectTo ?? '/',
-        })
+        });
       }
     }
-  }
+  };
 }
 
 export const requireAuth = (options: RouteGuardOptions = {}) =>
-  createRouteGuard({ type: 'private', ...options })
+  createRouteGuard({ type: 'private', ...options });
 
 export const requireGuest = (options: RouteGuardOptions = {}) =>
-  createRouteGuard({ type: 'public', ...options })
+  createRouteGuard({ type: 'public', ...options });

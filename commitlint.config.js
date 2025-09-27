@@ -26,6 +26,6 @@ const config = {
     'subject-full-stop': [2, 'never', '.'],
     'header-max-length': [2, 'always', 200],
   },
-}
+};
 
-export default config
+export default config;

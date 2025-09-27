@@ -1,33 +1,33 @@
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
-import type { ErrorComponentProps } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router';
 
-import { useQueryErrorResetBoundary } from '@tanstack/react-query'
-import { Link, useRouter } from '@tanstack/react-router'
-import { AlertTriangleIcon } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useQueryErrorResetBoundary } from '@tanstack/react-query';
+import { Link, useRouter } from '@tanstack/react-router';
+import { AlertTriangleIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-import { env } from '@/lib/env'
+import { env } from '@/lib/env';
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from './ui/accordion'
-import { Alert, AlertDescription, AlertTitle } from './ui/alert'
-import { Button } from './ui/button'
+} from './ui/accordion';
+import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { Button } from './ui/button';
 
 function Error({ error }: ErrorComponentProps) {
-  const { t } = useTranslation()
-  const router = useRouter()
-  const isDev = env.VITE_NODE_ENV !== 'production'
+  const { t } = useTranslation();
+  const router = useRouter();
+  const isDev = env.VITE_NODE_ENV !== 'production';
 
-  const queryClientErrorBoundary = useQueryErrorResetBoundary()
+  const queryClientErrorBoundary = useQueryErrorResetBoundary();
 
   useEffect(() => {
-    queryClientErrorBoundary.reset()
-  }, [queryClientErrorBoundary])
+    queryClientErrorBoundary.reset();
+  }, [queryClientErrorBoundary]);
 
   return (
     <div className='mt-8 flex items-center justify-center p-4'>
@@ -43,7 +43,7 @@ function Error({ error }: ErrorComponentProps) {
           <Button
             className='w-full'
             onClick={() => {
-              router.invalidate()
+              router.invalidate();
             }}
           >
             {t('components.error.tryAgain')}
@@ -78,7 +78,7 @@ function Error({ error }: ErrorComponentProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default Error
+export default Error;

@@ -1,6 +1,6 @@
-import { gql } from 'graphql-request'
+import { gql } from 'graphql-request';
 
-import { USER_FRAGMENT } from './fragments'
+import { USER_FRAGMENT } from './fragments';
 
 export const LOGIN = gql`
   ${USER_FRAGMENT}
@@ -14,7 +14,7 @@ export const LOGIN = gql`
       refreshToken
     }
   }
-`
+`;
 
 export const LOGOUT = gql`
   mutation LogoutAdminUser {
@@ -22,7 +22,7 @@ export const LOGOUT = gql`
       message
     }
   }
-`
+`;
 
 export const REFRESH_TOKEN = gql`
   mutation RefreshToken($data: RefreshTokenInput!) {
@@ -30,4 +30,4 @@ export const REFRESH_TOKEN = gql`
       accessToken
     }
   }
-`
+`;

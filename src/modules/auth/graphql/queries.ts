@@ -1,6 +1,6 @@
-import { gql } from 'graphql-request'
+import { gql } from 'graphql-request';
 
-import { USER_FRAGMENT } from './fragments'
+import { USER_FRAGMENT } from './fragments';
 
 export const GET_CURRENT_USER = gql`
   ${USER_FRAGMENT}
@@ -9,4 +9,4 @@ export const GET_CURRENT_USER = gql`
       ...UserFragment
     }
   }
-`
+`;
