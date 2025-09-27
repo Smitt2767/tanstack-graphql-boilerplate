@@ -143,6 +143,8 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     async (data = {}) => {
       try {
         await logoutMutation.mutateAsync();
+      } catch {
+        //
       } finally {
         queryClient.clear();
         Storage.remove('accessToken');
