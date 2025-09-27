@@ -14,6 +14,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from './ui/breadcrumb';
+import { Card, CardContent } from './ui/card';
 
 const PAGE_ACTIONS_ID = 'page-actions';
 
@@ -99,12 +100,20 @@ export function PageActions({
   );
 }
 
-export type PageContentProps = React.ComponentProps<'div'> & {
-  children: React.ReactNode;
+export type PageContentProps = React.ComponentProps<typeof Card> & {
+  children?: React.ReactNode;
 };
 
-export function PageContent({ className, ...props }: PageContentProps) {
-  return <div className={cn('grow', className)} {...props} />;
+export function PageContent({
+  className,
+  children,
+  ...props
+}: PageContentProps) {
+  return (
+    <Card className={cn('grow', className)} {...props}>
+      <CardContent>{children}</CardContent>
+    </Card>
+  );
 }
 
 export type PageBreadcrumbItem = {

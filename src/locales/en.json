@@ -10,6 +10,9 @@
     }
   },
   "common": {
+    "actions": {
+      "create": "Create"
+    },
     "form": {
       "labels": {
         "email": "Email",
@@ -49,6 +52,14 @@
       "meta": {
         "title": "Forgot Password",
         "description": "Reset your password to regain access to your account"
+      }
+    },
+    "home": {
+      "title": "Dashboard",
+      "description": "Welcome to your dashboard",
+      "meta": {
+        "title": "Home",
+        "description": "Main dashboard page"
       }
     }
   },
