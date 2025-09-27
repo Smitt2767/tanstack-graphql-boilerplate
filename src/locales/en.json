@@ -53,6 +53,15 @@
     }
   },
   "components": {
+    "layout": {
+      "sidebar": {
+        "menus": {
+          "profile": "Profile",
+          "notifications": "Notifications"
+        },
+        "logout": "Log out"
+      }
+    },
     "error": {
       "title": "Something went wrong!",
       "description": "An unexpected error has occurred. Please try again later.",

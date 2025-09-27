@@ -53,6 +53,15 @@
     }
   },
   "components": {
+    "layout": {
+      "sidebar": {
+        "menus": {
+          "profile": "प्रोफ़ाइल",
+          "notifications": "सूचनाएं"
+        },
+        "logout": "लॉग आउट"
+      }
+    },
     "error": {
       "title": "कुछ गलत हुआ!",
       "description": "एक अप्रत्याशित त्रुटि हुई है। कृपया बाद में पुनः प्रयास करें।",

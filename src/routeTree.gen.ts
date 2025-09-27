@@ -9,11 +9,11 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index';
-import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
+import { Route as mainRouteRouteImport } from './routes/(main)/route';
 import { Route as authRouteRouteImport } from './routes/(auth)/route';
 import { Route as mainIndexRouteImport } from './routes/(main)/index';
-import { Route as mainRouteRouteImport } from './routes/(main)/route';
+import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
+import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index';
 
 const mainRouteRoute = mainRouteRouteImport.update({
   id: '/(main)',

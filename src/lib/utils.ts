@@ -21,3 +21,25 @@ export const getParsedData = (value: string | null) => {
     return null;
   }
 };
+
+/**
+ * Returns the initials from the provided string arguments.
+ * Accepts multiple strings (e.g., first name, last name), ignores empty or non-string values,
+ * and returns up to two uppercase initials.
+ *
+ * @param {...(string | undefined | null)} args - The strings to extract initials from.
+ * @returns {string} The concatenated initials (up to 2 characters).
+ *
+ * @example
+ * getInitials('John', 'Doe'); // "JD"
+ * getInitials('alice', ''); // "A"
+ * getInitials('Bob', null, 'Smith'); // "BS"
+ * getInitials(); // ""
+ */
+export function getInitials(...args: (string | undefined | null)[]): string {
+  return args
+    .filter(arg => typeof arg === 'string' && arg.trim())
+    .map(arg => (arg as string).trim()[0].toUpperCase())
+    .slice(0, 2)
+    .join('');
+}
