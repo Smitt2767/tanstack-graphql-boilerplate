@@ -11,7 +11,11 @@ import enTranslations from './src/locales/en.json';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    tanstackRouter({ autoCodeSplitting: true, target: 'react' }),
+    tanstackRouter({
+      autoCodeSplitting: true,
+      target: 'react',
+      semicolons: true,
+    }),
     viteReact(),
     tailwindcss(),
     VitePWA({
