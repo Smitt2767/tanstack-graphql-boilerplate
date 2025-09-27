@@ -9,19 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as authRouteRouteImport } from './routes/(auth)/route';
-import { Route as IndexRouteImport } from './routes/index';
-import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
 import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index';
+import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
+import { Route as authRouteRouteImport } from './routes/(auth)/route';
+import { Route as mainIndexRouteImport } from './routes/(main)/index';
+import { Route as mainRouteRouteImport } from './routes/(main)/route';
 
+const mainRouteRoute = mainRouteRouteImport.update({
+  id: '/(main)',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
   getParentRoute: () => rootRouteImport,
 } as any);
-const IndexRoute = IndexRouteImport.update({
+const mainIndexRoute = mainIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => mainRouteRoute,
 } as any);
 const authLoginIndexRoute = authLoginIndexRouteImport.update({
   id: '/login/',
@@ -35,19 +40,20 @@ const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
 } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof authRouteRouteWithChildren;
+  '/': typeof mainIndexRoute;
   '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof authRouteRouteWithChildren;
+  '/': typeof mainIndexRoute;
   '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
   '/(auth)': typeof authRouteRouteWithChildren;
+  '/(main)': typeof mainRouteRouteWithChildren;
+  '/(main)/': typeof mainIndexRoute;
   '/(auth)/forgot-password/': typeof authForgotPasswordIndexRoute;
   '/(auth)/login/': typeof authLoginIndexRoute;
 }
@@ -58,19 +64,27 @@ export interface FileRouteTypes {
   to: '/' | '/forgot-password' | '/login';
   id:
     | '__root__'
-    | '/'
     | '/(auth)'
+    | '/(main)'
+    | '/(main)/'
     | '/(auth)/forgot-password/'
     | '/(auth)/login/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
   authRouteRoute: typeof authRouteRouteWithChildren;
+  mainRouteRoute: typeof mainRouteRouteWithChildren;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(main)': {
+      id: '/(main)';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof mainRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/(auth)': {
       id: '/(auth)';
       path: '/';
@@ -78,12 +92,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/': {
-      id: '/';
+    '/(main)/': {
+      id: '/(main)/';
       path: '/';
       fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
+      preLoaderRoute: typeof mainIndexRouteImport;
+      parentRoute: typeof mainRouteRoute;
     };
     '/(auth)/login/': {
       id: '/(auth)/login/';
@@ -116,9 +130,21 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 );
 
+interface mainRouteRouteChildren {
+  mainIndexRoute: typeof mainIndexRoute;
+}
+
+const mainRouteRouteChildren: mainRouteRouteChildren = {
+  mainIndexRoute: mainIndexRoute,
+};
+
+const mainRouteRouteWithChildren = mainRouteRoute._addFileChildren(
+  mainRouteRouteChildren,
+);
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   authRouteRoute: authRouteRouteWithChildren,
+  mainRouteRoute: mainRouteRouteWithChildren,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
