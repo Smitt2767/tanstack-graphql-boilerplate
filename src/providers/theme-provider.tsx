@@ -11,11 +11,10 @@ import type { ReactNode } from 'react';
 
 import z from 'zod';
 
+import type { Theme } from '@/types';
 import Storage from '@/lib/storage';
 
-const themes = ['dark', 'light', 'system'] as const;
-
-type Theme = (typeof themes)[number];
+export const themes = ['dark', 'light', 'system'] as const;
 
 type ThemeProviderProps = {
   children: ReactNode;

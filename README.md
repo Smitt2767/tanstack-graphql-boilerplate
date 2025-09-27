@@ -8,7 +8,7 @@ A modern React application built with TanStack Router, Vite, TypeScript, and Tai
 - 🚀 **TanStack Router** - Type-safe file-based routing
 - 📱 **PWA Ready** - Service worker and offline support
 - 🎨 **Tailwind CSS** - Utility-first styling
-- 🌙 **Dark Mode** - Theme switching with next-themes
+- 🌙 **Dark Mode** - Theme switching with custom theme-provider
 - 🧪 **Vitest** - Fast unit testing
 - 📏 **ESLint & Prettier** - Code linting and formatting
 - 🔍 **TypeScript** - Static type checking

@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
@@ -25,14 +26,19 @@ export function LanguageToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={() => changeLanguage('en')}>
-          <span className='mr-2 text-base'>🇺🇸</span>
-          {t('components.language.english')}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeLanguage('hi')}>
-          <span className='mr-2 text-base'>🇮🇳</span>
-          {t('components.language.hindi')}
-        </DropdownMenuItem>
+        <DropdownMenuRadioGroup
+          value={i18n.language}
+          onValueChange={changeLanguage}
+        >
+          <DropdownMenuRadioItem value='en'>
+            <span>🇺🇸</span>
+            {t('components.language.english')}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value='hi'>
+            <span>🇮🇳</span>
+            {t('components.language.hindi')}
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

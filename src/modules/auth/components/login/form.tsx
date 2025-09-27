@@ -77,15 +77,7 @@ export default function LoginForm() {
             name='password'
             render={({ field }) => (
               <FormItem>
-                <div className='flex items-center justify-between'>
-                  <FormLabel>{t('common.form.labels.password')}</FormLabel>
-                  <Link
-                    to='/forgot-password'
-                    className='text-muted-foreground hover:text-foreground text-sm hover:underline'
-                  >
-                    {t('pages.login.forgotPasswordLink')}
-                  </Link>
-                </div>
+                <FormLabel>{t('common.form.labels.password')}</FormLabel>
                 <FormControl>
                   <PasswordInput
                     placeholder={t('common.form.placeholders.password')}
@@ -100,6 +92,14 @@ export default function LoginForm() {
             {isPending && <Spinner />}
             {t('pages.login.loginButton')}
           </Button>
+          <div className='text-center'>
+            <Link
+              to='/forgot-password'
+              className='text-muted-foreground hover:text-foreground text-sm hover:underline'
+            >
+              {t('pages.login.forgotPasswordLink')}
+            </Link>
+          </div>
         </div>
       </form>
     </Form>

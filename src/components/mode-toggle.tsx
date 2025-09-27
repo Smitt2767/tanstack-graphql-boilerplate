@@ -1,17 +1,19 @@
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import type { Theme } from '@/types';
 import { useTheme } from '@/providers/theme-provider';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
 export function ModeToggle() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { t } = useTranslation();
 
   return (
@@ -24,18 +26,23 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          <Sun className='mr-2 h-4 w-4' />
-          {t('components.theme.light')}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          <Moon className='mr-2 h-4 w-4' />
-          {t('components.theme.dark')}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          <Monitor className='mr-2 h-4 w-4' />
-          {t('components.theme.system')}
-        </DropdownMenuItem>
+        <DropdownMenuRadioGroup
+          value={theme}
+          onValueChange={value => setTheme(value as Theme)}
+        >
+          <DropdownMenuRadioItem value='light'>
+            <Sun />
+            {t('components.theme.light')}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value='dark'>
+            <Moon />
+            {t('components.theme.dark')}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value='system'>
+            <Monitor />
+            {t('components.theme.system')}
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

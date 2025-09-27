@@ -26,7 +26,7 @@ function RouteComponent() {
             </div>
             {t('app.title')}
           </div>
-          <div className='flex gap-2'>
+          <div>
             <LanguageToggle />
             <ModeToggle />
           </div>
