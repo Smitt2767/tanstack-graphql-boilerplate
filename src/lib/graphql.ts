@@ -40,9 +40,20 @@ const refreshToken = () => {
 
 const withResponseWrapper: SdkFunctionWrapper = async <T>(
   action: () => Promise<T>,
+  _operationName: string,
+  operationType?: string,
 ): Promise<T> => {
   try {
     const response = await action();
+
+    if (operationType === 'mutation' && typeof response === 'object') {
+      const responseObj = response as Record<string, { message?: string }>;
+      const firstKey = Object.keys(responseObj)[0];
+      if (firstKey && responseObj[firstKey]?.message) {
+        toast.success(responseObj[firstKey].message);
+      }
+    }
+
     return response;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (errorResponse: any) {
