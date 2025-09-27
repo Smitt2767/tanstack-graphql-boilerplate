@@ -13,6 +13,7 @@ export const router = createRouter({
   context: {
     queryClient,
     auth: undefined!,
+    permissions: undefined!,
   },
   defaultPreload: 'intent',
   scrollRestoration: true,
