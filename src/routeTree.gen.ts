@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as mainRouteRouteImport } from './routes/(main)/route';
 import { Route as authRouteRouteImport } from './routes/(auth)/route';
 import { Route as mainIndexRouteImport } from './routes/(main)/index';
+import { Route as statusUnauthorizedRouteImport } from './routes/(status)/unauthorized';
 import { Route as authLoginIndexRouteImport } from './routes/(auth)/login/index';
 import { Route as authForgotPasswordIndexRouteImport } from './routes/(auth)/forgot-password/index';
 
@@ -28,6 +29,11 @@ const mainIndexRoute = mainIndexRouteImport.update({
   path: '/',
   getParentRoute: () => mainRouteRoute,
 } as any);
+const statusUnauthorizedRoute = statusUnauthorizedRouteImport.update({
+  id: '/(status)/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const authLoginIndexRoute = authLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
@@ -41,11 +47,13 @@ const authForgotPasswordIndexRoute = authForgotPasswordIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof mainIndexRoute;
+  '/unauthorized': typeof statusUnauthorizedRoute;
   '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof mainIndexRoute;
+  '/unauthorized': typeof statusUnauthorizedRoute;
   '/forgot-password': typeof authForgotPasswordIndexRoute;
   '/login': typeof authLoginIndexRoute;
 }
@@ -53,19 +61,21 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/(auth)': typeof authRouteRouteWithChildren;
   '/(main)': typeof mainRouteRouteWithChildren;
+  '/(status)/unauthorized': typeof statusUnauthorizedRoute;
   '/(main)/': typeof mainIndexRoute;
   '/(auth)/forgot-password/': typeof authForgotPasswordIndexRoute;
   '/(auth)/login/': typeof authLoginIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/forgot-password' | '/login';
+  fullPaths: '/' | '/unauthorized' | '/forgot-password' | '/login';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/forgot-password' | '/login';
+  to: '/' | '/unauthorized' | '/forgot-password' | '/login';
   id:
     | '__root__'
     | '/(auth)'
     | '/(main)'
+    | '/(status)/unauthorized'
     | '/(main)/'
     | '/(auth)/forgot-password/'
     | '/(auth)/login/';
@@ -74,6 +84,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren;
   mainRouteRoute: typeof mainRouteRouteWithChildren;
+  statusUnauthorizedRoute: typeof statusUnauthorizedRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -98,6 +109,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/';
       preLoaderRoute: typeof mainIndexRouteImport;
       parentRoute: typeof mainRouteRoute;
+    };
+    '/(status)/unauthorized': {
+      id: '/(status)/unauthorized';
+      path: '/unauthorized';
+      fullPath: '/unauthorized';
+      preLoaderRoute: typeof statusUnauthorizedRouteImport;
+      parentRoute: typeof rootRouteImport;
     };
     '/(auth)/login/': {
       id: '/(auth)/login/';
@@ -145,6 +163,7 @@ const mainRouteRouteWithChildren = mainRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
   mainRouteRoute: mainRouteRouteWithChildren,
+  statusUnauthorizedRoute: statusUnauthorizedRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
