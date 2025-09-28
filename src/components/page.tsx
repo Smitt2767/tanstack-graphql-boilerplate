@@ -111,7 +111,7 @@ export function PageContent({
 }: PageContentProps) {
   return (
     <Card className={cn('grow', className)} {...props}>
-      <CardContent>{children}</CardContent>
+      <CardContent className='flex grow flex-col'>{children}</CardContent>
     </Card>
   );
 }
