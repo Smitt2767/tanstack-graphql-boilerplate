@@ -6,7 +6,11 @@ import { api } from '@/lib/graphql';
 export default function useForgotPasswordMutation() {
   return useMutation({
     mutationFn(data: ForgotPasswordAdminMutationVariables['data']) {
-      return api.ForgotPasswordAdmin({ data });
+      return api.ForgotPasswordAdmin({
+        data: {
+          email: data.email,
+        },
+      });
     },
   });
 }

@@ -6,7 +6,12 @@ import { api } from '@/lib/graphql';
 export default function useLoginMutation() {
   return useMutation({
     mutationFn(data: LoginAdminUserMutationVariables['data']) {
-      return api.LoginAdminUser({ data });
+      return api.LoginAdminUser({
+        data: {
+          email: data.email,
+          password: data.password,
+        },
+      });
     },
   });
 }

@@ -24,6 +24,7 @@ import { loginSchema } from '../../schema';
 
 export default function LoginForm() {
   const [isPending, startTransition] = useTransition();
+  const { redirectTo } = Route.useSearch();
 
   const { auth } = Route.useRouteContext();
 
@@ -39,7 +40,7 @@ export default function LoginForm() {
 
   const onSubmit = (values: LoginValues) => {
     startTransition(async () => {
-      await auth.login(values);
+      await auth.login({ ...values, redirectTo });
     });
   };
 
