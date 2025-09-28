@@ -1341,6 +1341,26 @@ export type MeQueryVariables = Exact<{ [key: string]: never }>;
 
 export type MeQuery = { me?: UserFragmentFragment | null };
 
+export type AdminsQueryVariables = Exact<{
+  filter?: InputMaybe<AdminsFilterInput>;
+  sort?: InputMaybe<
+    Array<InputMaybe<AdminsSortInput>> | InputMaybe<AdminsSortInput>
+  >;
+}>;
+
+export type AdminsQuery = {
+  admins?: {
+    count?: number | null;
+    data?: Array<{
+      id?: string | null;
+      firstName?: string | null;
+      lastName?: string | null;
+      email?: string | null;
+      profileImage?: string | null;
+    } | null> | null;
+  } | null;
+};
+
 export const UserFragmentFragmentDoc = gql`
   fragment UserFragment on User {
     id
@@ -1392,6 +1412,20 @@ export const MeDocument = gql`
     }
   }
   ${UserFragmentFragmentDoc}
+`;
+export const AdminsDocument = gql`
+  query Admins($filter: AdminsFilterInput, $sort: [AdminsSortInput]) {
+    admins(filter: $filter, sort: $sort) {
+      count
+      data {
+        id
+        firstName
+        lastName
+        email
+        profileImage
+      }
+    }
+  }
 `;
 
 export type SdkFunctionWrapper = <T>(
@@ -1499,6 +1533,24 @@ export function getSdk(
             signal,
           }),
         'Me',
+        'query',
+        variables,
+      );
+    },
+    Admins(
+      variables?: AdminsQueryVariables,
+      requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit['signal'],
+    ): Promise<AdminsQuery> {
+      return withWrapper(
+        wrappedRequestHeaders =>
+          client.request<AdminsQuery>({
+            document: AdminsDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
+          }),
+        'Admins',
         'query',
         variables,
       );

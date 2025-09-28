@@ -6,12 +6,12 @@ import { t } from '@/lib/i18n';
 import { requireGuest } from '@/lib/route-guards';
 import LoginForm from '@/modules/auth/components/login/form';
 
-const redirectSearchSchema = z.object({
+const searchSchema = z.object({
   redirectTo: z.string().optional(),
 });
 
 export const Route = createFileRoute('/(auth)/login/')({
-  validateSearch: zodValidator(redirectSearchSchema),
+  validateSearch: zodValidator(searchSchema),
   component: RouteComponent,
   beforeLoad: requireGuest(),
   head: () => ({
