@@ -13,5 +13,8 @@ export default function useLoginMutation() {
         },
       });
     },
+    meta: {
+      showSuccessToast: false,
+    },
   });
 }

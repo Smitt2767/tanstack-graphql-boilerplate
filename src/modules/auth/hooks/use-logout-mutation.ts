@@ -7,5 +7,9 @@ export default function useLogoutMutation() {
     mutationFn() {
       return api.LogoutAdminUser();
     },
+    meta: {
+      showSuccessToast: false,
+      showErrorToast: false,
+    },
   });
 }

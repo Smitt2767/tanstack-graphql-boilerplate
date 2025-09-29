@@ -1,7 +1,6 @@
 import type { GraphQLError } from 'node_modules/graphql-request/build/legacy/helpers/types';
 
 import { GraphQLClient } from 'graphql-request';
-import { toast } from 'sonner';
 import z from 'zod';
 
 import type { SdkFunctionWrapper } from '@/types/__generated__/graphql';
@@ -41,19 +40,10 @@ const refreshToken = () => {
 const withResponseWrapper: SdkFunctionWrapper = async <T>(
   action: () => Promise<T>,
   _operationName: string,
-  operationType?: string,
+  _operationType?: string,
 ): Promise<T> => {
   try {
     const response = await action();
-
-    if (operationType === 'mutation' && typeof response === 'object') {
-      const responseObj = response as Record<string, { message?: string }>;
-      const firstKey = Object.keys(responseObj)[0];
-      if (firstKey && responseObj[firstKey]?.message) {
-        toast.success(responseObj[firstKey].message);
-      }
-    }
-
     return response;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (errorResponse: any) {
@@ -76,16 +66,11 @@ const withResponseWrapper: SdkFunctionWrapper = async <T>(
 
             break;
           }
-          default: {
-            toast.error(error.message);
-          }
         }
-      } else {
-        toast.error(errorResponse.message);
       }
     }
 
-    return errorResponse;
+    throw errorResponse;
   }
 };
 
