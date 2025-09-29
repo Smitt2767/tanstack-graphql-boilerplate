@@ -1,3 +1,5 @@
+import { useCallback } from 'react';
+
 import type { ChangeEvent } from 'react';
 
 import { SearchIcon } from 'lucide-react';
@@ -38,32 +40,38 @@ export default function Users() {
     },
   });
 
+  const setSearch = useCallback(
+    (value: Partial<typeof search>) => {
+      navigate({
+        search: prev => ({ ...prev, ...value }),
+        replace: true,
+      });
+    },
+    [navigate],
+  );
+
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
-    navigate({
-      search: prev => ({ ...prev, search: e.target.value }),
+    setSearch({
+      search: e.target.value,
     });
   };
 
   const handleStatus = (value: string) => {
-    navigate({
-      search: prev => ({ ...prev, status: value }),
+    setSearch({
+      status: value as (typeof search)['status'],
     });
   };
 
   return (
     <div className='flex grow flex-col gap-4'>
       <div className='flex items-center gap-2'>
-        <div className='relative'>
-          <Input
-            defaultValue={search.search}
-            className='peer max-w-xs ps-9'
-            placeholder='Search'
-            onChange={handleSearch}
-          />
-          <div className='text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50'>
-            <SearchIcon size={16} aria-hidden='true' />
-          </div>
-        </div>
+        <Input
+          defaultValue={search.search}
+          className='max-w-xs'
+          placeholder='Search'
+          onChange={handleSearch}
+          suffix={<SearchIcon size={16} aria-hidden='true' />}
+        />
         <Select defaultValue={search.status} onValueChange={handleStatus}>
           <SelectTrigger>
             <SelectValue placeholder='Status' />
