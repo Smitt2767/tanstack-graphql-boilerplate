@@ -44,6 +44,12 @@ export default function Users() {
     });
   };
 
+  const handleStatus = (value: string) => {
+    navigate({
+      search: prev => ({ ...prev, status: value }),
+    });
+  };
+
   return (
     <div className='flex grow flex-col gap-4'>
       <div className='flex items-center gap-2'>
@@ -58,7 +64,7 @@ export default function Users() {
             <SearchIcon size={16} aria-hidden='true' />
           </div>
         </div>
-        <Select>
+        <Select defaultValue={search.status} onValueChange={handleStatus}>
           <SelectTrigger>
             <SelectValue placeholder='Status' />
           </SelectTrigger>
