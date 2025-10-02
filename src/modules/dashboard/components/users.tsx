@@ -23,22 +23,7 @@ export default function Users() {
 
   const search = useDebounce($search);
 
-  useAdmins({
-    variables: {
-      filter: {
-        skip: (search.page - 1) * search.limit,
-        limit: search.limit,
-        search: search.search,
-        isActive: search.status ? search.status === 'active' : undefined,
-      },
-      sort: [
-        {
-          sortBy: search.sortBy,
-          sortOn: search.sortOn,
-        },
-      ],
-    },
-  });
+  useAdmins({ search });
 
   const setSearch = useCallback(
     (value: Partial<typeof search>) => {
