@@ -1,4 +1,4 @@
-import { TanstackDevtools } from '@tanstack/react-devtools';
+import { TanStackDevtools } from '@tanstack/react-devtools';
 import {
   createRootRouteWithContext,
   HeadContent,
@@ -41,7 +41,7 @@ function RootLayout() {
         </main>
       </div>
       <Toaster closeButton />
-      <TanstackDevtools
+      <TanStackDevtools
         config={{
           position: 'bottom-left',
         }}
