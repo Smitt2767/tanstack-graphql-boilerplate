@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from '@tanstack/react-router';
-import { ArrowLeftIcon } from 'lucide-react';
+import { ArrowLeftIcon, MailIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +13,11 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
 import type { ForgotPasswordValues } from '../../schema';
 
@@ -64,10 +68,15 @@ export default function ForgotPasswordForm() {
               <FormItem>
                 <FormLabel>{t('common.form.labels.email')}</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder={t('common.form.placeholders.email')}
-                    {...field}
-                  />
+                  <InputGroup>
+                    <InputGroupInput
+                      placeholder={t('common.form.placeholders.email')}
+                      {...field}
+                    />
+                    <InputGroupAddon>
+                      <MailIcon />
+                    </InputGroupAddon>
+                  </InputGroup>
                 </FormControl>
                 <FormMessage />
               </FormItem>
