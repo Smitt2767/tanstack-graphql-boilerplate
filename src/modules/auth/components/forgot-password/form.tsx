@@ -4,7 +4,6 @@ import { ArrowLeftIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import Spinner from '@/components/spinner';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -15,6 +14,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
 import type { ForgotPasswordValues } from '../../schema';
 
 import useForgotPasswordMutation from '../../hooks/use-forgot-password-mutation';

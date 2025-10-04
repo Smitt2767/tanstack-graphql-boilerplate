@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Route } from '@/routes/(main)';
 
-import Spinner from '../spinner';
+import { Spinner } from '../ui/spinner';
 
 export function NavUser() {
   const { auth } = Route.useRouteContext();

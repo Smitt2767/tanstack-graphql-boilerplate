@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils';
 import { APP_IDS } from '@/constants';
 
 import Portal from './portal';
-import Spinner from './spinner';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -15,6 +14,7 @@ import {
   BreadcrumbSeparator,
 } from './ui/breadcrumb';
 import { Card, CardContent } from './ui/card';
+import { Spinner } from './ui/spinner';
 
 const PAGE_ACTIONS_ID = 'page-actions';
 
