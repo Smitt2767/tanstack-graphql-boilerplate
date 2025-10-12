@@ -22,7 +22,7 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
-import { Route } from '@/routes/(auth)/login';
+import { Route } from '@/routes/_auth/login';
 import type { LoginValues } from '../../schema';
 
 import { loginSchema } from '../../schema';

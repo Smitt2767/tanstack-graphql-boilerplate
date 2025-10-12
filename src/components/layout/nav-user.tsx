@@ -20,7 +20,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Route } from '@/routes/(main)';
+import { Route } from '@/routes/_main';
 
 import { Spinner } from '../ui/spinner';
 

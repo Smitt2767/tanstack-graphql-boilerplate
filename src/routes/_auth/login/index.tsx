@@ -10,7 +10,7 @@ const redirectSearchSchema = z.object({
   redirectTo: z.string().optional(),
 });
 
-export const Route = createFileRoute('/(auth)/login/')({
+export const Route = createFileRoute('/_auth/login/')({
   validateSearch: zodValidator(redirectSearchSchema),
   component: RouteComponent,
   beforeLoad: requireGuest(),

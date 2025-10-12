@@ -5,7 +5,7 @@ import { LanguageToggle } from '@/components/language-toggle';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Logo, LogoFull } from '@/assets/icons';
 
-export const Route = createFileRoute('/(auth)')({
+export const Route = createFileRoute('/_auth')({
   component: RouteComponent,
 });
 

@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { t } from '@/lib/i18n';
 import Unauthorized from '@/components/unauthorized';
 
-export const Route = createFileRoute('/(status)/unauthorized')({
+export const Route = createFileRoute('/_status/unauthorized')({
   component: RouteComponent,
   head: () => ({
     meta: [

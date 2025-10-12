@@ -4,7 +4,7 @@ import Header from '@/components/layout/header';
 import { Sidebar } from '@/components/layout/sidebar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
-export const Route = createFileRoute('/(main)')({
+export const Route = createFileRoute('/_main')({
   component: RouteComponent,
 });
 

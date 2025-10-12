@@ -15,7 +15,7 @@ import {
 } from '@/components/page';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/(main)/')({
+export const Route = createFileRoute('/_main/')({
   beforeLoad: requireAuth(),
   component: RouteComponent,
   head: () => ({

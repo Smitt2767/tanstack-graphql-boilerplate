@@ -4,7 +4,7 @@ import { t } from '@/lib/i18n';
 import { requireGuest } from '@/lib/route-guards';
 import ForgotPasswordForm from '@/modules/auth/components/forgot-password/form';
 
-export const Route = createFileRoute('/(auth)/forgot-password/')({
+export const Route = createFileRoute('/_auth/forgot-password/')({
   beforeLoad: requireGuest(),
   component: RouteComponent,
   head: () => ({
