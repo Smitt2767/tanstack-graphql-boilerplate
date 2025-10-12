@@ -51,6 +51,11 @@ export const queryClient = new QueryClient({
       }
     },
   }),
+  defaultOptions: {
+    queries: {
+      staleTime: 1000, // 1s,
+    },
+  },
 });
 
 export default function QueryProvider({
