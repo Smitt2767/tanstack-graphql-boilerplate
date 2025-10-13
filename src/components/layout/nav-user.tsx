@@ -1,5 +1,6 @@
 import { useTransition } from 'react';
 
+import { getRouteApi } from '@tanstack/react-router';
 import { Bell, ChevronsUpDown, LogOut, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -20,9 +21,10 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Route } from '@/routes/_main';
 
 import { Spinner } from '../ui/spinner';
+
+const Route = getRouteApi('/_main');
 
 export function NavUser() {
   const { auth } = Route.useRouteContext();

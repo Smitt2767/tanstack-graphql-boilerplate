@@ -1,7 +1,7 @@
 import { useTransition } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link } from '@tanstack/react-router';
+import { getRouteApi, Link } from '@tanstack/react-router';
 import { MailIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -22,10 +22,11 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
-import { Route } from '@/routes/_auth/login';
 import type { LoginValues } from '../../schema';
 
 import { loginSchema } from '../../schema';
+
+const Route = getRouteApi('/_auth/login/');
 
 export default function LoginForm() {
   const [isPending, startTransition] = useTransition();
