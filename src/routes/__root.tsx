@@ -36,9 +36,7 @@ function RootLayout() {
     <>
       <HeadContent />
       <div className='flex min-h-screen flex-col'>
-        <main className='grid grow'>
-          <Outlet />
-        </main>
+        <Outlet />
       </div>
       <Toaster closeButton />
       <TanStackDevtools
