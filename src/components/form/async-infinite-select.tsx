@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
 
-import type React from 'react';
-
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 import useDebounce from '@/hooks/use-debounce';
 import { useRefValue } from '@/hooks/use-ref-value';
-import type { Option, ValueProps } from './combo-box';
+import type { ComboBoxProps, Option, ValueProps } from './combo-box';
 
 import ComboBox from './combo-box';
 
@@ -36,15 +34,17 @@ type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
   dataSelector: (data: TQueryData) => TData[];
   countSelector: (data: TQueryData) => number;
   limit?: number;
-  placeholder?: string;
-  searchPlaceholder?: string;
-  renderOption?: (option: TData) => React.ReactNode;
-  classNames?: {
-    input?: string;
-    popover?: string;
-  };
 } & SearchProps<TQueryData> &
-  ValueProps<TData>;
+  ValueProps<TData> &
+  Pick<
+    ComboBoxProps<TData>,
+    | 'filterOptions'
+    | 'extraOptions'
+    | 'placeholder'
+    | 'searchPlaceholder'
+    | 'renderOption'
+    | 'classNames'
+  >;
 
 export default function AsyncInfiniteSelect<
   TQueryData = unknown,
