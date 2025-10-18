@@ -54,16 +54,16 @@ type SearchProps<TQueryData> =
       }) => Promise<TQueryData>;
     };
 
-type ValueProps =
+type ValueProps<TData extends Option = Option> =
   | {
       multiple?: false;
-      value?: null | Option;
-      onValueChange?: (value: null | Option) => void;
+      value?: null | TData;
+      onValueChange?: (value: null | TData) => void;
     }
   | {
       multiple: true;
-      value?: Option[];
-      onValueChange?: (value: Option[]) => void;
+      value?: TData[];
+      onValueChange?: (value: TData[]) => void;
       overflowBehavior?: OverflowBehavior;
     };
 
@@ -74,14 +74,13 @@ type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
   limit?: number;
   placeholder?: string;
   searchPlaceholder?: string;
-
   renderOption?: (option: TData) => React.ReactNode;
   classNames?: {
     input?: string;
     popover?: string;
   };
 } & SearchProps<TQueryData> &
-  ValueProps;
+  ValueProps<TData>;
 
 export default function AsyncInfiniteSelect<
   TQueryData = unknown,
@@ -156,7 +155,7 @@ export default function AsyncInfiniteSelect<
     } else return option.label;
   };
 
-  const handleValueChange = (newValue: Option) => {
+  const handleValueChange = (newValue: TData) => {
     if (multiple) {
       if (value.some(item => item.value === newValue.value)) {
         const updatedValue = value.filter(
@@ -190,7 +189,7 @@ export default function AsyncInfiniteSelect<
           aria-expanded={open}
           className={cn(
             'justify-between',
-            !value && 'text-muted-foreground',
+            !value.length && 'text-muted-foreground',
             classNames?.input,
             multiple && 'h-auto min-h-9',
           )}
@@ -268,24 +267,24 @@ export default function AsyncInfiniteSelect<
   );
 }
 
-function SingleValue({
+function SingleValue<TData extends Option = Option>({
   value,
   placeholder = 'Select',
 }: {
-  value: Option | null;
+  value: TData | null;
   placeholder: string;
 }) {
   return value ? value.label : placeholder;
 }
 
-function MultipleValue({
+function MultipleValue<TData extends Option = Option>({
   value,
   onValueChange,
   placeholder = 'Select',
   overflowBehavior = 'wrap',
 }: {
-  value: Option[];
-  onValueChange: (value: Option) => void;
+  value: TData[];
+  onValueChange: (value: TData) => void;
   placeholder: string;
   overflowBehavior?: OverflowBehavior;
 }) {
