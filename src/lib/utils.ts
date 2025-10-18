@@ -43,3 +43,24 @@ export function getInitials(...args: (string | undefined | null)[]): string {
     .slice(0, 2)
     .join('');
 }
+
+/**
+ * Creates a new array with the specified count, filled with the results of calling
+ * a provided function or, if no function is given, with undefined values.
+ *
+ * @param {number} count - The number of elements to generate.
+ * @param {(index: number) => T} [fn] - Optional. A function that returns the value for each index.
+ * @returns {T[]} The generated array.
+ *
+ * @example
+ * loop(3); // [undefined, undefined, undefined]
+ * loop(3, i => i * 2); // [0, 2, 4]
+ */
+export function loop<T = undefined>(
+  count: number,
+  fn?: (index: number) => T,
+): T[] {
+  return Array.from({ length: count }, (_, i) =>
+    fn ? fn(i) : (undefined as T),
+  );
+}

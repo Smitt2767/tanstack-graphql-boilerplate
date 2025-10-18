@@ -29,7 +29,10 @@ type SearchProps<TQueryData> =
       }) => Promise<TQueryData>;
     };
 
-type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
+type AsyncInfiniteSelectProps<
+  TQueryData = unknown,
+  TData extends Option = Option,
+> = {
   queryKey: string[];
   dataSelector: (data: TQueryData) => TData[];
   countSelector: (data: TQueryData) => number;
@@ -44,12 +47,14 @@ type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
     | 'searchPlaceholder'
     | 'renderOption'
     | 'classNames'
+    | 'notFound'
+    | 'loadingSkeleton'
   >;
 
 export default function AsyncInfiniteSelect<
   TQueryData = unknown,
   TData extends Option = Option,
->(props: AsyncSelectProps<TQueryData, TData>) {
+>(props: AsyncInfiniteSelectProps<TQueryData, TData>) {
   const {
     queryKey: queryKey$,
     fetcher,
@@ -61,6 +66,7 @@ export default function AsyncInfiniteSelect<
 
   const dataSelectorRef = useRefValue(dataSelector);
 
+  const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
   const debounceSearch = useDebounce(search);
@@ -91,6 +97,9 @@ export default function AsyncInfiniteSelect<
 
         return null;
       },
+      enabled(query) {
+        return open && !query.state.data?.pages.length;
+      },
     });
 
   const options = useMemo(
@@ -100,14 +109,16 @@ export default function AsyncInfiniteSelect<
 
   return (
     <ComboBox<TData>
+      isInfinite
       options={options}
       allowSearch={allowSearch}
       hasMoreOptions={hasNextPage}
       searchValue={search}
-      onSearchValueChange={setSearch}
       isLoading={isLoading}
       isLoadingMore={isFetchingNextPage}
-      isInfinite
+      shouldFilter={false}
+      onSearchValueChange={setSearch}
+      onOpenChange={setOpen}
       onInViewChange={() => fetchNextPage()}
       {...props}
     />

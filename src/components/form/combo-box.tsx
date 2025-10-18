@@ -7,10 +7,12 @@ import {
   useState,
 } from 'react';
 
+import type { ReactNode } from 'react';
+
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from 'lucide-react';
 import { InView } from 'react-intersection-observer';
 
-import { cn } from '@/lib/utils';
+import { cn, loop } from '@/lib/utils';
 import { useRefValue } from '@/hooks/use-ref-value';
 
 import { Badge } from '../ui/badge';
@@ -24,6 +26,7 @@ import {
   CommandList,
 } from '../ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { Skeleton } from '../ui/skeleton';
 import { Spinner } from '../ui/spinner';
 
 export type Option = {
@@ -68,6 +71,11 @@ export type ComboBoxProps<TData extends Option = Option> = {
   isLoading?: boolean;
   extraOptions?: TData[];
   filterOptions?: (data: TData) => boolean;
+  shouldFilter?: boolean;
+  notFound?: ReactNode;
+  loadingSkeleton?: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 } & InfiniteOptionsProps &
   ValueProps<TData>;
 
@@ -86,6 +94,9 @@ export default function ComboBox<TData extends Option = Option>(
     isInfinite,
     hasMoreOptions,
     extraOptions,
+    shouldFilter,
+    loadingSkeleton = <Skeleton className='h-5 w-3/4' />,
+    notFound = 'No data found.',
     filterOptions,
     onSearchValueChange,
     renderOption,
@@ -102,9 +113,15 @@ export default function ComboBox<TData extends Option = Option>(
   }, [props.value, multiple]);
 
   const [value, setValue] = useState(getValue);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(props.open);
 
   useEffect(() => setValue(getValue), [getValue]);
+  useEffect(() => setOpen(props.open), [props.open]);
+
+  const handleOpenChange = (open: boolean) => {
+    setOpen(open);
+    props?.onOpenChange?.(open);
+  };
 
   const handleValueChange = (newValue: TData) => {
     if (multiple) {
@@ -127,7 +144,7 @@ export default function ComboBox<TData extends Option = Option>(
         setValue([newValue]);
         props.onValueChange?.(newValue);
       }
-      setOpen(false);
+      handleOpenChange(false);
     }
   };
 
@@ -152,7 +169,7 @@ export default function ComboBox<TData extends Option = Option>(
   }, [props.options, extraOptions]);
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <Button
           variant='outline'
@@ -183,7 +200,7 @@ export default function ComboBox<TData extends Option = Option>(
         </Button>
       </PopoverTrigger>
       <PopoverContent align='start' className={cn('p-0', classNames?.popover)}>
-        <Command shouldFilter={false}>
+        <Command shouldFilter={shouldFilter}>
           {allowSearch && (
             <CommandInput
               value={searchValue}
@@ -192,26 +209,32 @@ export default function ComboBox<TData extends Option = Option>(
             />
           )}
           <CommandList>
-            <CommandEmpty>No data found.</CommandEmpty>
+            <CommandEmpty>{notFound}</CommandEmpty>
             <CommandGroup>
-              {options.map(option => {
-                const isSelected = value.some(
-                  item => item.value === option.value,
-                );
+              {isLoading
+                ? loop(10).map(key => (
+                    <CommandItem disabled key={key}>
+                      {loadingSkeleton}
+                    </CommandItem>
+                  ))
+                : options.map(option => {
+                    const isSelected = value.some(
+                      item => item.value === option.value,
+                    );
 
-                return (
-                  <CommandItem
-                    key={option.value}
-                    value={option.value}
-                    onSelect={() => {
-                      handleValueChange(option);
-                    }}
-                  >
-                    <span className='truncate'>{getOption(option)}</span>
-                    {isSelected && <CheckIcon className='ml-auto size-4' />}
-                  </CommandItem>
-                );
-              })}
+                    return (
+                      <CommandItem
+                        key={option.value}
+                        value={option.value}
+                        onSelect={() => {
+                          handleValueChange(option);
+                        }}
+                      >
+                        <span className='truncate'>{getOption(option)}</span>
+                        {isSelected && <CheckIcon className='ml-auto size-4' />}
+                      </CommandItem>
+                    );
+                  })}
               {isInfinite && (
                 <>
                   {isLoadingMore && (
