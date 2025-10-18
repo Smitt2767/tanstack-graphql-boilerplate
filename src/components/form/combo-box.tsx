@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -10,6 +11,7 @@ import { CheckIcon, ChevronsUpDownIcon, XIcon } from 'lucide-react';
 import { InView } from 'react-intersection-observer';
 
 import { cn } from '@/lib/utils';
+import { useRefValue } from '@/hooks/use-ref-value';
 
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
@@ -64,6 +66,8 @@ export type ComboBoxProps<TData extends Option = Option> = {
     popover?: string;
   };
   isLoading?: boolean;
+  extraOptions?: TData[];
+  filterOptions?: (data: TData) => boolean;
 } & InfiniteOptionsProps &
   ValueProps<TData>;
 
@@ -78,14 +82,17 @@ export default function ComboBox<TData extends Option = Option>(
     searchPlaceholder = 'Search',
     isLoading,
     searchValue,
-    options,
     isLoadingMore,
     isInfinite,
     hasMoreOptions,
+    extraOptions,
+    filterOptions,
     onSearchValueChange,
     renderOption,
     onInViewChange,
   } = props;
+
+  const filterOptionsRef = useRefValue(filterOptions);
 
   const getValue = useCallback(() => {
     if (multiple) {
@@ -129,6 +136,20 @@ export default function ComboBox<TData extends Option = Option>(
       return renderOption(option);
     } else return option.label;
   };
+
+  const options = useMemo(() => {
+    let newData = [...props.options];
+
+    if (extraOptions && extraOptions.length > 0) {
+      newData = [...extraOptions, ...newData];
+    }
+
+    if (filterOptionsRef.current) {
+      newData = newData.filter(filterOptionsRef.current);
+    }
+
+    return newData;
+  }, [props.options, extraOptions]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
