@@ -44,44 +44,44 @@ export type InfiniteOptionsProps = {
   onInViewChange?: () => void;
 };
 
-export type ValueProps<TData extends Option = Option> =
+export type ValueProps<TOption extends Option = Option> =
   | {
       multiple?: false;
-      value?: null | TData;
-      onValueChange?: (value: null | TData) => void;
+      value?: null | TOption;
+      onValueChange?: (value: null | TOption) => void;
     }
   | {
       multiple: true;
-      value?: TData[];
-      onValueChange?: (value: TData[]) => void;
+      value?: TOption[];
+      onValueChange?: (value: TOption[]) => void;
       overflowBehavior?: OverflowBehavior;
     };
 
-export type ComboBoxProps<TData extends Option = Option> = {
+export type ComboBoxProps<TOption extends Option = Option> = {
   allowSearch?: boolean;
   searchValue?: string;
   onSearchValueChange?: (value: string) => void;
-  options: TData[];
+  options: TOption[];
   placeholder?: string;
   searchPlaceholder?: string;
-  renderOption?: (option: TData) => React.ReactNode;
+  renderOption?: (option: TOption) => React.ReactNode;
   classNames?: {
     input?: string;
     popover?: string;
   };
   isLoading?: boolean;
-  extraOptions?: TData[];
-  filterOptions?: (data: TData) => boolean;
+  extraOptions?: TOption[];
+  filterOptions?: (data: TOption) => boolean;
   shouldFilter?: boolean;
   notFound?: ReactNode;
   loadingSkeleton?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 } & InfiniteOptionsProps &
-  ValueProps<TData>;
+  ValueProps<TOption>;
 
-export default function ComboBox<TData extends Option = Option>(
-  props: ComboBoxProps<TData>,
+export default function ComboBox<TOption extends Option = Option>(
+  props: ComboBoxProps<TOption>,
 ) {
   const { t } = useTranslation();
 
@@ -126,7 +126,7 @@ export default function ComboBox<TData extends Option = Option>(
     props?.onOpenChange?.(open);
   };
 
-  const handleValueChange = (newValue: TData) => {
+  const handleValueChange = (newValue: TOption) => {
     if (multiple) {
       if (value.some(item => item.value === newValue.value)) {
         const updatedValue = value.filter(
@@ -151,7 +151,7 @@ export default function ComboBox<TData extends Option = Option>(
     }
   };
 
-  const getOption = (option: TData) => {
+  const getOption = (option: TOption) => {
     if (renderOption) {
       return renderOption(option);
     } else return option.label;
@@ -268,24 +268,24 @@ export default function ComboBox<TData extends Option = Option>(
   );
 }
 
-function SingleValue<TData extends Option = Option>({
+function SingleValue<TOption extends Option = Option>({
   value,
   placeholder = 'Select',
 }: {
-  value: TData | null;
+  value: TOption | null;
   placeholder: string;
 }) {
   return value ? value.label : placeholder;
 }
 
-function MultipleValue<TData extends Option = Option>({
+function MultipleValue<TOption extends Option = Option>({
   value,
   onValueChange,
   placeholder = 'Select',
   overflowBehavior = 'wrap',
 }: {
-  value: TData[];
-  onValueChange: (value: TData) => void;
+  value: TOption[];
+  onValueChange: (value: TOption) => void;
   placeholder: string;
   overflowBehavior?: OverflowBehavior;
 }) {

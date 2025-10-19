@@ -18,13 +18,13 @@ type SearchProps<TQueryData> =
       fetcher: (options: { search: string }) => Promise<TQueryData>;
     };
 
-type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
+type AsyncSelectProps<TQueryData = unknown, TOption extends Option = Option> = {
   queryKey: string[];
-  dataSelector: (data: TQueryData) => TData[];
+  dataSelector: (data: TQueryData) => TOption[];
 } & SearchProps<TQueryData> &
-  ValueProps<TData> &
+  ValueProps<TOption> &
   Pick<
-    ComboBoxProps<TData>,
+    ComboBoxProps<TOption>,
     | 'filterOptions'
     | 'extraOptions'
     | 'placeholder'
@@ -37,8 +37,8 @@ type AsyncSelectProps<TQueryData = unknown, TData extends Option = Option> = {
 
 export default function AsyncSelect<
   TQueryData = unknown,
-  TData extends Option = Option,
->(props: AsyncSelectProps<TQueryData, TData>) {
+  TOption extends Option = Option,
+>(props: AsyncSelectProps<TQueryData, TOption>) {
   const { queryKey: queryKey$, fetcher, dataSelector, allowSearch } = props;
 
   const dataSelectorRef = useRefValue(dataSelector);
@@ -74,7 +74,7 @@ export default function AsyncSelect<
   );
 
   return (
-    <ComboBox<TData>
+    <ComboBox<TOption>
       options={options}
       allowSearch={allowSearch}
       searchValue={search}

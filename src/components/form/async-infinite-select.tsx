@@ -31,16 +31,16 @@ type SearchProps<TQueryData> =
 
 type AsyncInfiniteSelectProps<
   TQueryData = unknown,
-  TData extends Option = Option,
+  TOption extends Option = Option,
 > = {
   queryKey: string[];
-  dataSelector: (data: TQueryData) => TData[];
+  dataSelector: (data: TQueryData) => TOption[];
   countSelector: (data: TQueryData) => number;
   limit?: number;
 } & SearchProps<TQueryData> &
-  ValueProps<TData> &
+  ValueProps<TOption> &
   Pick<
-    ComboBoxProps<TData>,
+    ComboBoxProps<TOption>,
     | 'filterOptions'
     | 'extraOptions'
     | 'placeholder'
@@ -53,8 +53,8 @@ type AsyncInfiniteSelectProps<
 
 export default function AsyncInfiniteSelect<
   TQueryData = unknown,
-  TData extends Option = Option,
->(props: AsyncInfiniteSelectProps<TQueryData, TData>) {
+  TOption extends Option = Option,
+>(props: AsyncInfiniteSelectProps<TQueryData, TOption>) {
   const {
     queryKey: queryKey$,
     fetcher,
@@ -108,7 +108,7 @@ export default function AsyncInfiniteSelect<
   );
 
   return (
-    <ComboBox<TData>
+    <ComboBox<TOption>
       isInfinite
       options={options}
       allowSearch={allowSearch}
