@@ -113,6 +113,12 @@
       "toggle": "भाषा बदलें",
       "english": "English",
       "hindi": "हिंदी"
+    },
+    "comboBox": {
+      "placeholder": "चुनें",
+      "searchPlaceholder": "खोजें",
+      "notFound": "कोई डेटा नहीं मिला।",
+      "loading": "लोड हो रहा है..."
     }
   }
 }

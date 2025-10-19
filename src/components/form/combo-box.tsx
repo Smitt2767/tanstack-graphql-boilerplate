@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { InView } from 'react-intersection-observer';
 
 import { cn, loop } from '@/lib/utils';
@@ -82,12 +83,14 @@ export type ComboBoxProps<TData extends Option = Option> = {
 export default function ComboBox<TData extends Option = Option>(
   props: ComboBoxProps<TData>,
 ) {
+  const { t } = useTranslation();
+
   const {
     allowSearch,
     multiple,
     classNames,
-    placeholder = 'Select',
-    searchPlaceholder = 'Search',
+    placeholder = t('components.comboBox.placeholder'),
+    searchPlaceholder = t('components.comboBox.searchPlaceholder'),
     isLoading,
     searchValue,
     isLoadingMore,
@@ -96,7 +99,7 @@ export default function ComboBox<TData extends Option = Option>(
     extraOptions,
     shouldFilter,
     loadingSkeleton = <Skeleton className='h-5 w-3/4' />,
-    notFound = 'No data found.',
+    notFound = t('components.comboBox.notFound'),
     filterOptions,
     onSearchValueChange,
     renderOption,

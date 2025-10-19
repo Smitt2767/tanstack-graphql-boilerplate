@@ -113,6 +113,12 @@
       "toggle": "Change language",
       "english": "English",
       "hindi": "हिंदी"
+    },
+    "comboBox": {
+      "placeholder": "Select",
+      "searchPlaceholder": "Search",
+      "notFound": "No data found.",
+      "loading": "Loading..."
     }
   }
 }
