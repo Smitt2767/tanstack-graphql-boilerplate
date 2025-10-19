@@ -2,8 +2,6 @@ import ReactDOM from 'react-dom/client';
 
 import { RouterProvider } from '@tanstack/react-router';
 
-// Import the generated route tree
-
 import '@/lib/i18n';
 import '@/styles.css';
 
