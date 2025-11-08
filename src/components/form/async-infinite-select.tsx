@@ -97,9 +97,7 @@ export default function AsyncInfiniteSelect<
 
         return null;
       },
-      enabled(query) {
-        return open && !query.state.data?.pages.length;
-      },
+      enabled: open,
     });
 
   const options = useMemo(

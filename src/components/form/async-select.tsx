@@ -63,9 +63,7 @@ export default function AsyncSelect<
       }
       return fetcher();
     },
-    enabled(query) {
-      return open && !query.state.data;
-    },
+    enabled: open,
   });
 
   const options = useMemo(
